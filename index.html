@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio hybrid ASCII × Hermes oleh Nama Anda — AI, web development, dan visualisasi data.">
+  <meta name="theme-color" content="#0a0d24">
+  <title>Nama Anda — ASCII × Hermes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000f2'/%3E%3Cpath d='M14 46V18h8l20 20V18h8v28h-8L22 26v20z' fill='%23f2f2f2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hermes.css">
+  <link rel="stylesheet" href="hybrid.css">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("portfolio-hybrid-theme") || "dark";
+    } catch {}
+  </script>
+  <script src="hybrid.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Skip to content</a>
+  <div class="site-frame" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner section-shell">
+      <div class="header-meta"><span>HYBRID EDITION</span><span>ASCII × HERMES</span></div>
+      <a class="brand" href="#beranda" aria-label="Kembali ke beranda"><span>Nama Anda</span><span>ASCII × Hermes</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu"><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a href="#proyek">Work</a>
+        <a href="#tentang">About</a>
+        <a href="#kontak">Contact</a>
+        <a href="#terminal">Terminal</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Ganti tema" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="hero section-shell" id="beranda">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ASCII × HERMES / HYBRID EDITION</p>
+        <h1>The Builder<br>Behind<br><span>The Ideas<span class="ascii-cursor">_</span></span></h1>
+        <p class="hero-description">Saya <strong>Nama Anda</strong> — merancang dan membangun pengalaman digital yang memadukan logika, data, dan rasa ingin tahu.</p>
+        <p class="hero-tagline"><span class="prompt-mark">&gt;</span> <span class="typed-text" aria-hidden="true"></span><span class="sr-only">Membangun ide menjadi produk digital yang berguna.</span><i class="terminal-cursor" aria-hidden="true"></i></p>
+        <div class="hero-actions">
+          <a class="button button--primary" href="#proyek">View selected work <span aria-hidden="true">↗</span></a>
+          <a class="button button--secondary" href="#kontak">Start a conversation</a>
+        </div>
+        <div class="system-strip reveal">
+          <p class="system-strip__label"><span class="prompt-mark">$</span> CURRENTLY_EXPLORING</p>
+          <div class="system-tabs" role="group" aria-label="Fokus saat ini">
+            <button class="system-tab active" type="button" data-focus="ai" aria-pressed="true">AI_SYSTEMS</button>
+            <button class="system-tab" type="button" data-focus="web" aria-pressed="false">WEB_EXPERIENCES</button>
+            <button class="system-tab" type="button" data-focus="data" aria-pressed="false">DATA_STORIES</button>
+          </div>
+          <p class="system-strip__status" id="focus-status"><span class="status-dot" aria-hidden="true"></span> Building thoughtful tools that help people learn.</p>
+        </div>
+      </div>
+
+      <div class="hero-terminal reveal">
+        <div class="terminal-window">
+          <div class="terminal-titlebar">
+            <span class="window-controls" aria-hidden="true">[o] [ ] [x]</span>
+            <span>oracle.ansi — hybrid_render</span>
+            <span>80×24</span>
+          </div>
+          <div class="terminal-content">
+            <div class="ascii-rays" aria-hidden="true"></div>
+            <p class="terminal-path"><span class="prompt-mark">$</span> ./oracle --style hermes --render ascii</p>
+            <pre class="oracle-ascii" aria-label="Ilustrasi ASCII robot bersayap">
+                 \   |   /
+                  \  |  /
+                   '.|.'
+                .----------------.
+             .-'  .------------.  '-.
+            /    /   .------.   \    \
+           |    |   /  o  o  \   |    |
+           |    |  |    __    |  |    |
+           |    |  |   [AI]   |  |    |
+            \    \  \   (__)  /  /    /
+             '-.  '------------'  .-'
+                '----------------'
+             .--------------------.
+          .-'  /                    \  '-.
+         /____/______________________\____\
+              |   |     |     |   |
+              |___|_____|_____|___|
+
+            .--.                     .--.
+          .'    '.                 .'    '.
+         /        '.             .'        \
+        |           '-----------'           |
+         \                               /
+          '.                           .'
+            '-------------------------'
+            </pre>
+            <div class="terminal-result"><span>[ OK ]</span> ascii_oracle_rendered</div>
+            <div class="terminal-meta"><span>LAYOUT .... HERMES</span><span>RENDER .... ASCII</span><span>MODE ...... CURIOUS</span></div>
+          </div>
+          <div class="terminal-statusbar"><span>NORMAL</span><span>utf-8</span><span>hybrid / v1.0</span></div>
+        </div>
+        <div class="availability-tag"><span class="status-dot" aria-hidden="true"></span> [ OPEN_TO_WORK ]</div>
+      </div>
+    </section>
+
+    <div class="hybrid-marquee" aria-hidden="true">
+      <div class="hybrid-marquee__track">
+        <span>while (curious) { learn(); build(); improve(); }</span>
+        <span>+-----------------------------+</span>
+        <span>ASCII × HERMES / HYBRID EDITION</span>
+        <span>+-----------------------------+</span>
+        <span>while (curious) { learn(); build(); improve(); }</span>
+        <span>+-----------------------------+</span>
+        <span>ASCII × HERMES / HYBRID EDITION</span>
+        <span>+-----------------------------+</span>
+      </div>
+    </div>
+
+    <section class="work section-shell" id="proyek">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker">SELECTED WORK / INDEX</p>
+          <h2>Work with<br><span>intent<span class="ascii-cursor">_</span></span></h2>
+        </div>
+        <div class="section-aside">
+          <p>Eksplorasi tentang bagaimana teknologi dapat membuat belajar, bekerja, dan menciptakan sesuatu menjadi lebih baik.</p>
+          <div class="project-filters" role="group" aria-label="Filter proyek">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card reveal" data-category="ai">
+          <button class="project-visual project-visual--ai" type="button" data-project="edu" aria-label="Lihat detail EduAI Study Companion">
+            <pre aria-hidden="true">      [ N01 ]          [ N02 ]
+           \              /
+            \            /
+             [ N03 ]--[ N04 ]
+            /   \      /   \
+        [ N05 ] [ N06 ] [ N07 ]
+           |       |       |
+        [ input ][ hidden ][ output ]</pre>
+            <span class="visual-index">01 / AI</span>
+            <span class="visual-filename">neural_network.ansi</span>
+          </button>
+          <div class="project-info">
+            <p class="project-category">#1 CONNECT · AI & EDUCATION</p>
+            <h3>EduAI Study Companion</h3>
+            <p>Asisten belajar interaktif yang memandu pengguna memahami konsep melalui pertanyaan, bukan sekadar jawaban instan.</p>
+            <ul class="tag-list"><li>Python</li><li>LLM</li><li>FastAPI</li></ul>
+            <button class="project-link" type="button" data-project="edu">View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="web">
+          <button class="project-visual project-visual--web" type="button" data-project="campus" aria-label="Lihat detail Campus Explorer">
+            <pre aria-hidden="true">      +---------+       +---------+
+      | BLOCK A |-------| BLOCK B |
+      +----+----+       +----+----+
+           |                 |
+      +----+----+       +----+----+
+      | LIBRARY |-------|  LAB    |
+      +---------+       +---------+
+           ^                 ^
+        [ you_are_here ]  [ destination ]</pre>
+            <span class="visual-index">02 / WEB</span>
+            <span class="visual-filename">campus_map.ansi</span>
+          </button>
+          <div class="project-info">
+            <p class="project-category">#2 EXPLORE · WEB EXPERIENCE</p>
+            <h3>Campus Explorer</h3>
+            <p>Peta kampus digital untuk menemukan gedung, fasilitas, dan ruang favorit dengan lebih cepat.</p>
+            <ul class="tag-list"><li>JavaScript</li><li>Leaflet</li><li>UI/UX</li></ul>
+            <button class="project-link" type="button" data-project="campus">View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="data">
+          <button class="project-visual project-visual--data" type="button" data-project="math" aria-label="Lihat detail Linear Algebra Lab">
+            <pre aria-hidden="true">     y
+     ^        / v2
+     |       /
+     |      /
+     |     /________________&gt; x
+     |    /
+     |   / v1
+     +----------------------------
+       [ visualize the invisible ]</pre>
+            <span class="visual-index">03 / DATA</span>
+            <span class="visual-filename">vector_space.ansi</span>
+          </button>
+          <div class="project-info">
+            <p class="project-category">#3 UNDERSTAND · DATA VISUALIZATION</p>
+            <h3>Linear Algebra Lab</h3>
+            <p>Eksperimen visual untuk memahami vektor, basis, dan transformasi linear melalui gerakan langsung.</p>
+            <ul class="tag-list"><li>NumPy</li><li>Canvas</li><li>Python</li></ul>
+            <button class="project-link" type="button" data-project="math">View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="tentang">
+      <div class="section-shell about-grid">
+        <div class="about-heading reveal">
+          <p class="section-kicker">PROFILE / ABOUT</p>
+          <h2>A curious mind.<br>A practical<br><span>approach<span class="ascii-cursor">_</span></span></h2>
+          <pre class="about-ascii" aria-hidden="true">       .--------.
+      /  .------.  \
+     |  /  .--.  \  |
+     |  |  |  |  |  |
+      \  \  '--'  /  /
+       '--------'
+       /|      |\
+      /_|______|_\
+         |    |
+        _|    |_</pre>
+        </div>
+        <div class="about-copy reveal">
+          <p class="about-lead">Saya percaya teknologi terbaik bukan yang paling rumit, tetapi yang paling memahami manusia yang menggunakannya.</p>
+          <p>Perjalanan saya berawal dari rasa ingin tahu tentang data dan kecerdasan buatan. Kini, saya mengeksplorasi cara memadukan keduanya dengan desain yang bersih dan kode yang terstruktur.</p>
+          <p>Di luar proyek, saya senang mempelajari hal baru, membagikan catatan, dan mengubah ide yang abstrak menjadi sesuatu yang bisa dicoba.</p>
+          <div class="capabilities">
+            <p class="capabilities-title">CAPABILITIES.CONFIG</p>
+            <ul>
+              <li><span>01</span> AI & Machine Learning <b>Python · TensorFlow</b></li>
+              <li><span>02</span> Web Experiences <b>JavaScript · React</b></li>
+              <li><span>03</span> Backend Systems <b>FastAPI · SQL</b></li>
+              <li><span>04</span> Design & Tools <b>Figma · Git</b></li>
+            </ul>
+          </div>
+          <blockquote>+------------------------------------------+<br>| "Stay curious. Keep building."            |<br>+------------------------------------------+</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section-shell" aria-labelledby="process-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker">METHOD / PROCESS</p>
+          <h2 id="process-title">From question<br><span>to product<span class="ascii-cursor">_</span></span></h2>
+        </div>
+        <p class="section-aside">Proses yang sederhana, terbuka, dan berfokus pada hasil yang benar-benar berguna.</p>
+      </div>
+      <ol class="process-grid">
+        <li class="process-item reveal">
+          <span class="process-number">01</span>
+          <pre class="process-ascii" aria-hidden="true">   .-----.
+  /       \
+ |  ?  ?  |
+  \       /
+   '-----'</pre>
+          <p class="process-label">DISCOVER</p>
+          <h3>Pahami</h3>
+          <p>Menggali masalah, kebutuhan pengguna, dan tujuan sebelum menulis kode.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-number">02</span>
+          <pre class="process-ascii" aria-hidden="true">   +-----+
+   | { } |
+   | /+\ |
+   +-----+</pre>
+          <p class="process-label">BUILD</p>
+          <h3>Bangun</h3>
+          <p>Membuat prototipe cepat, lalu mengembangkannya menjadi solusi yang utuh.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-number">03</span>
+          <pre class="process-ascii" aria-hidden="true">   .-----.
+   \  |  /
+    \ | /
+     \|/
+      V</pre>
+          <p class="process-label">REFINE</p>
+          <h3>Sempurnakan</h3>
+          <p>Menguji, mendengar masukan, dan merapikan detail sampai nyaman digunakan.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact" id="kontak">
+      <div class="section-shell contact-grid">
+        <div class="contact-copy reveal">
+          <p class="section-kicker">CONTACT / OPEN CHANNEL</p>
+          <h2>Have an idea?<br>Let's give it<br><span>form<span class="ascii-cursor">_</span></span></h2>
+          <p>Punya proyek, pertanyaan, atau kolaborasi? Mari mulai percakapan.</p>
+          <div class="contact-ascii" aria-hidden="true">   +-----------------------+
+   |  hello@namanda.com     |
+   +-----------+-----------+
+               |
+          \    |    /
+           \   |   /
+            \  |  /
+             \ | /
+              \|/
+               V</div>
+          <a class="contact-email" href="mailto:hello@namanda.com">hello@namanda.com <span aria-hidden="true">↗</span></a>
+          <button class="copy-button" type="button" data-copy-email="hello@namanda.com">Copy email</button>
+        </div>
+        <form class="contact-form reveal" id="contact-form">
+          <div class="form-heading"><span>START A CONVERSATION</span><span>01 — 03</span></div>
+          <label><span>Your name</span><input type="text" name="name" placeholder="Nama Anda" autocomplete="name" required></label>
+          <label><span>Email address</span><input type="email" name="email" placeholder="nama@email.com" autocomplete="email" required></label>
+          <label><span>Tell me about the idea</span><textarea name="message" rows="4" placeholder="Saya ingin membuat..." required></textarea></label>
+          <button class="button button--primary form-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Opens your default email application.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="playground section-shell" id="terminal" aria-labelledby="playground-title">
+      <div class="playground-heading reveal">
+        <div>
+          <p class="section-kicker">INTERACTIVE / TERMINAL</p>
+          <h2 id="playground-title">Try the terminal<span class="ascii-cursor">_</span></h2>
+        </div>
+        <p>Ketik <code>help</code> untuk melihat daftar perintah.</p>
+      </div>
+      <div class="interactive-terminal reveal">
+        <div class="terminal-titlebar">
+          <span class="window-controls" aria-hidden="true">[o] [ ] [x]</span>
+          <span>visitor@portfolio: ~ — hybrid_shell</span>
+          <span>bash</span>
+        </div>
+        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-label="Hasil perintah terminal">
+          <div class="output-line output-line--muted">Last login: today from 127.0.0.1</div>
+          <div class="output-line">Welcome to the ASCII × Hermes portfolio. Type <span class="output-green">help</span> to begin.</div>
+        </div>
+        <form class="terminal-input-row" id="terminal-form">
+          <label class="sr-only" for="command-input">Perintah terminal</label>
+          <span class="terminal-prompt" aria-hidden="true">visitor@portfolio:~$</span>
+          <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="type a command...">
+        </form>
+        <div class="terminal-statusbar"><span>READY</span><span>utf-8</span><span>press / to focus</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="footer-brand" href="#beranda">Nama Anda<span>®</span></a>
+    <p>Built with curiosity <span aria-hidden="true">✦</span> <span id="current-year">2026</span></p>
+    <div class="footer-links"><a href="hermes/">Hermes</a><a href="ascii/">ASCII</a><a href="classic/">Classic</a><a href="#beranda">Back to top ↑</a></div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Tutup detail proyek">×</button>
+    <p class="dialog-category" id="dialog-category"></p>
+    <h2 id="dialog-title"></h2>
+    <p class="dialog-description" id="dialog-description"></p>
+    <div class="dialog-detail"><h3>THE CHALLENGE</h3><p id="dialog-challenge"></p></div>
+    <div class="dialog-detail"><h3>THE APPROACH</h3><p id="dialog-solution"></p></div>
+    <ul class="tag-list" id="dialog-tags" aria-label="Teknologi yang digunakan"></ul>
+    <button class="dialog-close-bottom" type="button">Close case study</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

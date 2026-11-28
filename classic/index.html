@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Nama Anda — AI, web development, dan pengolahan data.">
+  <meta name="theme-color" content="#f3f1e9">
+  <title>Nama Anda — Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23151515'/%3E%3Cpath d='M18 46V18h7l14 18V18h7v28h-7L25 28v18z' fill='%23caff48'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#beranda" aria-label="Kembali ke beranda">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>Nama Anda<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+      <a href="#beranda" class="active">Beranda</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a class="header-cta" href="#kontak">Mari ngobrol <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="konten">
+    <section class="hero section-shell" id="beranda">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AI & Computer Science</p>
+        <h1>Ide yang baik,<br><span>dibuat nyata.</span></h1>
+        <p class="hero-description">Saya <strong>Nama Anda</strong>, pengembang yang menikmati perjalanan dari pertanyaan sederhana menjadi produk digital yang berguna.</p>
+        <div class="hero-actions">
+          <a class="button button--dark" href="#proyek">Lihat proyek <span aria-hidden="true">↓</span></a>
+          <a class="button button--ghost" href="#tentang">Kenali saya <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="hero-meta">
+          <div>
+            <dt>Fokus</dt>
+            <dd>AI, Web & Data</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Terbuka untuk kolaborasi</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-art reveal" aria-label="Visual kreatif AI, web, dan data">
+        <div class="art-panel">
+          <div class="art-panel__top">
+            <span>CREATIVE STACK</span>
+            <span>© 2026</span>
+          </div>
+          <div class="art-orbit" aria-hidden="true">
+            <span class="orbit orbit--one"></span>
+            <span class="orbit orbit--two"></span>
+            <span class="orbit-dot orbit-dot--one"></span>
+            <span class="orbit-dot orbit-dot--two"></span>
+            <svg class="art-star" viewBox="0 0 200 200" fill="none">
+              <path d="M100 4L113 64L164 28L136 87L196 100L136 113L164 172L113 136L100 196L87 136L36 172L64 113L4 100L64 87L36 28L87 64L100 4Z" fill="currentColor"/>
+              <circle cx="100" cy="100" r="25" fill="#151515"/>
+            </svg>
+          </div>
+          <div class="art-panel__bottom">
+            <span class="art-code">&lt;idea /&gt;</span>
+            <span>Think. Build. Improve.</span>
+          </div>
+        </div>
+        <div class="floating-note floating-note--top">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <span>Selalu penasaran</span>
+        </div>
+        <div class="floating-note floating-note--bottom">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Ready to collaborate</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>DESAIN</span><i>✦</i><span>KODE</span><i>✦</i><span>DATA</span><i>✦</i><span>KECERDASAN BUATAN</span><i>✦</i>
+        <span>DESAIN</span><i>✦</i><span>KODE</span><i>✦</i><span>DATA</span><i>✦</i><span>KECERDASAN BUATAN</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="projects section-shell" id="proyek">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker"><span>01</span> Proyek pilihan</p>
+          <h2>Karya yang dibuat<br>dengan <em>tujuan.</em></h2>
+        </div>
+        <p class="section-intro">Eksplorasi tentang bagaimana teknologi dapat membuat belajar, bekerja, dan menciptakan sesuatu menjadi lebih baik.</p>
+      </div>
+
+      <div class="project-filters reveal" role="group" aria-label="Filter proyek">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Semua <span>03</span></button>
+        <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI <span>01</span></button>
+        <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web <span>01</span></button>
+        <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data <span>01</span></button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card reveal" data-category="ai">
+          <button class="project-visual visual--edu" type="button" data-project="edu" aria-label="Lihat detail EduAI Study Companion">
+            <span class="visual-label">AI / EDUCATION</span>
+            <span class="mini-window">
+              <span class="mini-window__bar"><i></i><i></i><i></i></span>
+              <span class="mini-chat">
+                <span class="chat-bubble chat-bubble--user">Jelaskan vektor biasa.</span>
+                <span class="chat-bubble chat-bubble--ai"><b>AI</b> Bayangkan vektor sebagai anak panah...</span>
+              </span>
+            </span>
+            <span class="visual-corner">01</span>
+          </button>
+          <div class="project-info">
+            <p class="project-category">AI · Pendidikan</p>
+            <h3>EduAI Study Companion</h3>
+            <p>Asisten belajar interaktif yang membantu memahami konsep melalui pertanyaan, bukan sekadar jawaban.</p>
+            <ul class="tag-list" aria-label="Teknologi yang digunakan">
+              <li>Python</li>
+              <li>LLM</li>
+              <li>FastAPI</li>
+            </ul>
+            <button class="text-link" type="button" data-project="edu">Lihat detail <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="web">
+          <button class="project-visual visual--campus" type="button" data-project="campus" aria-label="Lihat detail Campus Explorer">
+            <span class="visual-label">WEB / EXPERIENCE</span>
+            <span class="campus-map">
+              <span class="map-pin map-pin--one">A</span>
+              <span class="map-pin map-pin--two">B</span>
+              <span class="map-pin map-pin--three">C</span>
+              <span class="map-route"></span>
+            </span>
+            <span class="mini-window mini-window--campus">
+              <span class="mini-window__bar"><i></i><i></i><i></i></span>
+              <span class="campus-title">Temukan ruangmu.</span>
+              <span class="campus-search">Cari gedung atau fasilitas <b>⌕</b></span>
+            </span>
+            <span class="visual-corner">02</span>
+          </button>
+          <div class="project-info">
+            <p class="project-category">Web · Pengalaman Pengguna</p>
+            <h3>Campus Explorer</h3>
+            <p>Peta kampus digital untuk menemukan gedung, fasilitas, dan ruang favorit dengan lebih cepat.</p>
+            <ul class="tag-list" aria-label="Teknologi yang digunakan">
+              <li>JavaScript</li>
+              <li>Leaflet</li>
+              <li>UI/UX</li>
+            </ul>
+            <button class="text-link" type="button" data-project="campus">Lihat detail <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-category="data">
+          <button class="project-visual visual--math" type="button" data-project="math" aria-label="Lihat detail Linear Algebra Lab">
+            <span class="visual-label">DATA / VISUALIZATION</span>
+            <span class="coordinate-plane" aria-hidden="true">
+              <span class="axis axis--x"></span>
+              <span class="axis axis--y"></span>
+              <span class="vector vector--one"></span>
+              <span class="vector vector--two"></span>
+              <span class="point point--one"></span>
+              <span class="point point--two"></span>
+              <span class="math-label math-label--one">v₁</span>
+              <span class="math-label math-label--two">v₂</span>
+            </span>
+            <span class="math-card">
+              <small>VECTOR SPACE</small>
+              <strong>A + B = C</strong>
+              <span>Visual learning, clearer thinking.</span>
+            </span>
+            <span class="visual-corner">03</span>
+          </button>
+          <div class="project-info">
+            <p class="project-category">Data · Visualisasi</p>
+            <h3>Linear Algebra Lab</h3>
+            <p>Eksperimen visual untuk memahami transformasi, basis, dan ruang vektor melalui gerakan langsung.</p>
+            <ul class="tag-list" aria-label="Teknologi yang digunakan">
+              <li>NumPy</li>
+              <li>Canvas</li>
+              <li>Python</li>
+            </ul>
+            <button class="text-link" type="button" data-project="math">Lihat detail <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="tentang">
+      <div class="section-shell about-grid">
+        <div class="about-heading reveal">
+          <p class="section-kicker section-kicker--light"><span>02</span> Tentang saya</p>
+          <h2>Lebih dari<br>sekadar <em>baris kode.</em></h2>
+          <div class="about-stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="stamp-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/>
+              </defs>
+              <text><textPath href="#stamp-circle">CURIOUS MIND · BUILDER AT HEART · </textPath></text>
+              <path d="M60 34L67 53L86 60L67 67L60 86L53 67L34 60L53 53Z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="about-lead">Saya percaya teknologi terbaik bukan yang paling rumit, tetapi yang paling memahami manusia yang menggunakannya.</p>
+          <p>Perjalanan saya berawal dari rasa ingin tahu tentang data dan kecerdasan buatan. Kini, saya mengeksplorasi cara memadukan keduanya dengan desain yang bersih dan kode yang terstruktur.</p>
+          <p>Di luar proyek, saya senang mempelajari hal baru, membagikan catatan, dan mengubah ide yang tadinya abstrak menjadi sesuatu yang bisa dicoba.</p>
+          <div class="skills-block">
+            <p class="skills-title">Toolkit saya</p>
+            <ul class="skill-list">
+              <li><span aria-hidden="true">↗</span> Python</li>
+              <li><span aria-hidden="true">↗</span> JavaScript</li>
+              <li><span aria-hidden="true">↗</span> React</li>
+              <li><span aria-hidden="true">↗</span> FastAPI</li>
+              <li><span aria-hidden="true">↗</span> SQL</li>
+              <li><span aria-hidden="true">↗</span> TensorFlow</li>
+              <li><span aria-hidden="true">↗</span> Git</li>
+              <li><span aria-hidden="true">↗</span> Figma</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section-shell" aria-labelledby="process-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="section-kicker"><span>03</span> Cara saya berkarya</p>
+          <h2 id="process-title">Dari bertanya<br>sampai <em>bekerja.</em></h2>
+        </div>
+        <p class="section-intro">Proses yang sederhana, terbuka, dan berfokus pada hasil yang benar-benar berguna.</p>
+      </div>
+      <ol class="process-list">
+        <li class="process-item reveal">
+          <span class="process-number">01</span>
+          <div class="process-icon process-icon--discover" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h3>Pahami</h3>
+          <p>Menggali masalah, kebutuhan pengguna, dan tujuan sebelum menulis kode.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-number">02</span>
+          <div class="process-icon process-icon--build" aria-hidden="true"><span>&lt;/&gt;</span></div>
+          <h3>Bangun</h3>
+          <p>Membuat prototipe yang cepat, lalu mengembangkannya menjadi solusi yang utuh.</p>
+        </li>
+        <li class="process-item reveal">
+          <span class="process-number">03</span>
+          <div class="process-icon process-icon--refine" aria-hidden="true"><span>✓</span></div>
+          <h3>Sempurnakan</h3>
+          <p>Menguji, mendengar masukan, dan merapikan detail sampai nyaman digunakan.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact section-shell" id="kontak">
+      <div class="contact-card reveal">
+        <div class="contact-copy">
+          <p class="section-kicker section-kicker--light"><span>04</span> Mulai percakapan</p>
+          <h2>Punya ide menarik?<br><em>Mari wujudkan.</em></h2>
+          <p>Saya terbuka untuk proyek, kolaborasi, atau sekadar bertukar ide tentang teknologi dan desain.</p>
+          <div class="contact-actions">
+            <a class="button button--lime" href="mailto:hello@namanda.com">hello@namanda.com <span aria-hidden="true">↗</span></a>
+            <button class="copy-button" type="button" data-copy-email="hello@namanda.com" aria-label="Salin alamat email">Salin email</button>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <label>
+              <span>Nama</span>
+              <input type="text" name="name" placeholder="Nama Anda" autocomplete="name" required>
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="nama@email.com" autocomplete="email" required>
+            </label>
+          </div>
+          <label>
+            <span>Ceritakan ide Anda</span>
+            <textarea name="message" rows="4" placeholder="Saya ingin membuat..." required></textarea>
+          </label>
+          <button class="button button--dark form-submit" type="submit">Kirim via email <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Formulir ini akan membuka aplikasi email di perangkat Anda.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand brand--footer" href="#beranda">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>Nama Anda<span class="brand-dot">.</span></span>
+    </a>
+    <p>Dibuat dengan rasa ingin tahu <span aria-hidden="true">✦</span> <span id="current-year">2026</span></p>
+    <a class="back-to-top" href="#beranda">Kembali ke atas <span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Tutup detail proyek">×</button>
+    <p class="dialog-category" id="dialog-category"></p>
+    <h2 id="dialog-title"></h2>
+    <p class="dialog-description" id="dialog-description"></p>
+    <div class="dialog-detail">
+      <h3>Tantangan</h3>
+      <p id="dialog-challenge"></p>
+    </div>
+    <div class="dialog-detail">
+      <h3>Pendekatan</h3>
+      <p id="dialog-solution"></p>
+    </div>
+    <ul class="tag-list tag-list--dialog" id="dialog-tags" aria-label="Teknologi yang digunakan"></ul>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
