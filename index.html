@@ -135,19 +135,48 @@
         </div>
         <div class="section-aside">
           <p>Kumpulan proyek web, AI tooling, dan machine learning yang saya bangun untuk belajar dari masalah nyata dan menghasilkan sesuatu yang berguna.</p>
-          <div class="project-filters" role="group" aria-label="Filter proyek">
-            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI</button>
-            <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
-            <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
+          <div class="project-controls">
+            <div class="project-filters" role="group" aria-label="Filter proyek">
+              <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI</button>
+              <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
+              <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
+            </div>
+            <div class="project-navigation" role="group" aria-label="Navigasi proyek">
+              <button class="project-nav" id="project-prev" type="button" aria-label="Lihat proyek sebelumnya" aria-controls="project-grid" disabled><span aria-hidden="true">&lt;</span></button>
+              <span class="project-counter" id="project-counter" aria-live="polite">01 — 03 / 04</span>
+              <button class="project-nav" id="project-next" type="button" aria-label="Lihat proyek berikutnya" aria-controls="project-grid"><span aria-hidden="true">&gt;</span></button>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="project-grid">
-        <article class="project-card reveal" data-category="web">
-          <button class="project-visual project-visual--web" type="button" data-project="codequest" aria-label="Lihat detail CodeQuest">
-            <pre aria-hidden="true">+-----------------------------+
+      <div class="project-carousel" id="project-carousel">
+        <div class="project-grid" id="project-grid" data-columns="3" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Daftar proyek. Gunakan tombol panah untuk bergeser.">
+          <article class="project-card reveal" data-category="data">
+            <button class="project-visual project-visual--data" type="button" data-project="scout" aria-label="Lihat detail Scout Young Player">
+              <pre aria-hidden="true">+-----------------------------+
+| &gt; scout young player       |
+| [ 18,207 players scanned ]  |
+| [ 1,983 young players ]     |
+| [ age &lt;= 21 ][ pot &gt;= 75 ]  |
+| [ filter ][ compare ][ test]|
++-----------------------------+</pre>
+              <span class="visual-index">01 / DATA</span>
+              <span class="visual-filename">fifa19_young.csv</span>
+            </button>
+            <div class="project-info">
+              <p class="project-category">#1 CAMPUS · FOOTBALL DATA TOOL</p>
+              <h3>Scout Young Player</h3>
+              <p>CLI Python untuk membantu scout menemukan pemain muda berbakat dari dataset FIFA 19 melalui pencarian, filter, sorting manual, dan komparasi.</p>
+              <ul class="tag-list"><li>Python</li><li>CSV</li><li>OOP</li><li>Unit Test</li></ul>
+              <button class="project-link" type="button" data-project="scout">View case study <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <button class="project-visual project-visual--web" type="button" data-project="codequest" aria-label="Lihat detail CodeQuest">
+              <pre aria-hidden="true">+-----------------------------+
 | &gt; learn      &gt; practice     |
 | &gt; build      &gt; ship         |
 +-----------------------------+
@@ -155,21 +184,21 @@
 | [ progress saved locally ]  |
 | [ offline ready ]           |
 +-----------------------------+</pre>
-            <span class="visual-index">01 / WEB</span>
-            <span class="visual-filename">codequest.local</span>
-          </button>
-          <div class="project-info">
-            <p class="project-category">#1 BUILD · WEB & EDUCATION</p>
-            <h3>CodeQuest</h3>
-            <p>Platform belajar coding gratis berbahasa Indonesia dengan 61 kursus, 427 pelajaran, editor lokal, progres offline, dan PWA.</p>
-            <ul class="tag-list"><li>JavaScript</li><li>PWA</li><li>Local-first</li></ul>
-            <button class="project-link" type="button" data-project="codequest">View case study <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
+              <span class="visual-index">02 / WEB</span>
+              <span class="visual-filename">codequest.local</span>
+            </button>
+            <div class="project-info">
+              <p class="project-category">#2 BUILD · WEB & EDUCATION</p>
+              <h3>CodeQuest</h3>
+              <p>Platform belajar coding gratis berbahasa Indonesia dengan 61 kursus, 427 pelajaran, editor lokal, progres offline, dan PWA.</p>
+              <ul class="tag-list"><li>JavaScript</li><li>PWA</li><li>Local-first</li></ul>
+              <button class="project-link" type="button" data-project="codequest">View case study <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
 
-        <article class="project-card reveal" data-category="ai">
-          <button class="project-visual project-visual--ai" type="button" data-project="satellite" aria-label="Lihat detail Satellite Anomaly Copilot">
-            <pre aria-hidden="true">       .        *        .
+          <article class="project-card reveal" data-category="ai">
+            <button class="project-visual project-visual--ai" type="button" data-project="satellite" aria-label="Lihat detail Satellite Anomaly Copilot">
+              <pre aria-hidden="true">       .        *        .
    .          [ SAT ]          .
         .               .
      sensor ..... 23.4 C
@@ -178,21 +207,21 @@
      [ anomaly detected ]
        |__ explain __|
        |__ action ____|</pre>
-            <span class="visual-index">02 / AI</span>
-            <span class="visual-filename">telemetry.ansi</span>
-          </button>
-          <div class="project-info">
-            <p class="project-category">#2 DETECT · AI & TELEMETRY</p>
-            <h3>Satellite Anomaly Copilot</h3>
-            <p>Copilot yang mendeteksi anomali telemetry satelit, menjelaskan penyebabnya, dan merekomendasikan tindakan operator.</p>
-            <ul class="tag-list"><li>Python</li><li>scikit-learn</li><li>LLM</li></ul>
-            <button class="project-link" type="button" data-project="satellite">View case study <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
+              <span class="visual-index">03 / AI</span>
+              <span class="visual-filename">telemetry.ansi</span>
+            </button>
+            <div class="project-info">
+              <p class="project-category">#3 DETECT · AI & TELEMETRY</p>
+              <h3>Satellite Anomaly Copilot</h3>
+              <p>Copilot yang mendeteksi anomali telemetry satelit, menjelaskan penyebabnya, dan merekomendasikan tindakan operator.</p>
+              <ul class="tag-list"><li>Python</li><li>scikit-learn</li><li>LLM</li></ul>
+              <button class="project-link" type="button" data-project="satellite">View case study <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
 
-        <article class="project-card reveal" data-category="data">
-          <button class="project-visual project-visual--data" type="button" data-project="fraud" aria-label="Lihat detail Credit Card Fraud Detection">
-            <pre aria-hidden="true">normal   |||||||||||| 98.33%
+          <article class="project-card reveal" data-category="data">
+            <button class="project-visual project-visual--data" type="button" data-project="fraud" aria-label="Lihat detail Credit Card Fraud Detection">
+              <pre aria-hidden="true">normal   |||||||||||| 98.33%
 fraud    ||              1.67%
         +-------------------+
 ROC     |          ____   |
@@ -200,17 +229,18 @@ ROC     |          ____   |
 AUC     |  ____            |
         +-------------------+
           rank ensemble</pre>
-            <span class="visual-index">03 / DATA</span>
-            <span class="visual-filename">fraud_detection.ansi</span>
-          </button>
-          <div class="project-info">
-            <p class="project-category">#3 CLASSIFY · MACHINE LEARNING</p>
-            <h3>Credit Card Fraud Detection</h3>
-            <p>Eksperimen deteksi penipuan kartu kredit dengan feature engineering out-of-fold dan ensemble LightGBM + XGBoost.</p>
-            <ul class="tag-list"><li>Python</li><li>LightGBM</li><li>XGBoost</li></ul>
-            <button class="project-link" type="button" data-project="fraud">View case study <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
+              <span class="visual-index">04 / DATA</span>
+              <span class="visual-filename">fraud_detection.ansi</span>
+            </button>
+            <div class="project-info">
+              <p class="project-category">#4 CLASSIFY · MACHINE LEARNING</p>
+              <h3>Credit Card Fraud Detection</h3>
+              <p>Eksperimen deteksi penipuan kartu kredit dengan feature engineering out-of-fold dan ensemble LightGBM + XGBoost.</p>
+              <ul class="tag-list"><li>Python</li><li>LightGBM</li><li>XGBoost</li></ul>
+              <button class="project-link" type="button" data-project="fraud">View case study <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 

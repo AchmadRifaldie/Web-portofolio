@@ -7,12 +7,27 @@ const themeToggle = document.querySelector(".theme-toggle");
 const dialog = document.querySelector("#project-dialog");
 const filterButtons = [...document.querySelectorAll(".filter-button")];
 const projectCards = [...document.querySelectorAll(".project-card")];
+const projectCarousel = document.querySelector("#project-carousel");
+const projectGrid = document.querySelector("#project-grid");
+const projectPrev = document.querySelector("#project-prev");
+const projectNext = document.querySelector("#project-next");
+const projectCounter = document.querySelector("#project-counter");
 const systemTabs = [...document.querySelectorAll(".system-tab")];
 const focusStatus = document.querySelector("#focus-status");
 
 const projects = {
+  scout: {
+    category: "#1 CAMPUS · FOOTBALL DATA TOOL",
+    title: "Scout Young Player",
+    description: "CLI Python untuk membantu scout sepak bola menemukan pemain muda berbakat dari dataset FIFA 19 melalui pencarian nama, filter gabungan, sorting manual, dan komparasi pemain.",
+    challenge: "Dataset FIFA 19 berisi 18.207 pemain, sementara scouting hanya membutuhkan pemain muda berpotensi tinggi yang mudah dicari, disaring, dan dibandingkan.",
+    solution: "Memotong dataset menjadi 1.988 pemain berumur ≤21 dengan potential ≥75, memvalidasi baris saat loading, lalu membangun pencarian nama, filter gabungan, Selection Sort manual, dan slot komparasi memakai standard library Python.",
+    result: "Proyek final exam selesai dengan 1.983 pemain valid dimuat, 5 baris rusak dilewati, 19 unit test, dan alur scouting end-to-end di terminal.",
+    tags: ["Python", "CSV", "OOP", "Unit Test"],
+    repoUrl: "https://github.com/Fuckinsomnia/Scout-Young-Player"
+  },
   codequest: {
-    category: "#1 BUILD · WEB & EDUCATION",
+    category: "#2 BUILD · WEB & EDUCATION",
     title: "CodeQuest",
     description: "Platform belajar coding gratis berbahasa Indonesia dengan alur Learn → Practice → Build, editor yang berjalan di perangkat, dan progres yang tersimpan lokal.",
     challenge: "Materi coding sering tersebar, mengharuskan akun, atau bergantung pada koneksi. Tujuannya adalah membuat pengalaman belajar mandiri yang tetap berjalan dari browser dan HP.",
@@ -23,7 +38,7 @@ const projects = {
     repoUrl: "https://github.com/Fuckinsomnia/codequest"
   },
   satellite: {
-    category: "#2 DETECT · AI & TELEMETRY",
+    category: "#3 DETECT · AI & TELEMETRY",
     title: "Satellite Anomaly Copilot",
     description: "Copilot yang mendeteksi anomali pada telemetry satelit, menjelaskan temuan dalam bahasa sederhana, dan merekomendasikan tindakan operator.",
     challenge: "Telemetry satelit terus-menerus menghasilkan data dalam volume besar. Membaca angka mentah secara manual membuat anomali mudah terlewat dan diagnosis membutuhkan keahlian khusus.",
@@ -33,7 +48,7 @@ const projects = {
     repoUrl: "https://github.com/Fuckinsomnia/satellite-anomaly-copilot"
   },
   fraud: {
-    category: "#3 CLASSIFY · MACHINE LEARNING",
+    category: "#4 CLASSIFY · MACHINE LEARNING",
     title: "Credit Card Fraud Detection",
     description: "Solusi machine learning untuk kompetisi Kaggle Playground Series s6e11 dengan fokus pada class imbalance, pencegahan data leakage, dan ensemble model.",
     challenge: "Dataset memiliki ketimpangan kelas ekstrem: 98,33% transaksi normal dan hanya 1,67% penipuan. Model perlu membedakan kasus langka tanpa membocorkan informasi ke fold validasi.",
@@ -140,6 +155,78 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
+function getVisibleProjects() {
+  return projectCards.filter((card) => !card.hidden);
+}
+
+function getVisibleProjectLimit() {
+  if (window.matchMedia("(max-width: 760px)").matches) return 1;
+  if (window.matchMedia("(max-width: 980px)").matches) return 2;
+  return 3;
+}
+
+function updateProjectNavigation() {
+  const visibleProjects = getVisibleProjects();
+  const maxScroll = Math.max(0, projectCarousel.scrollWidth - projectCarousel.clientWidth);
+  const atStart = projectCarousel.scrollLeft <= 2;
+  const atEnd = maxScroll - projectCarousel.scrollLeft <= 2;
+  const canMove = maxScroll > 2;
+
+  projectPrev.disabled = !canMove || atStart;
+  projectNext.disabled = !canMove || atEnd;
+
+  if (!visibleProjects.length) {
+    projectCounter.textContent = "00 / 00";
+    return;
+  }
+
+  const carouselLeft = projectCarousel.getBoundingClientRect().left;
+  const firstVisibleIndex = visibleProjects.findIndex((card) => card.getBoundingClientRect().right > carouselLeft + 2);
+  const startIndex = Math.max(0, firstVisibleIndex);
+  const columns = Number(projectGrid.dataset.columns) || 1;
+  const endIndex = Math.min(startIndex + columns, visibleProjects.length);
+  const format = (value) => String(value).padStart(2, "0");
+
+  projectCounter.textContent = `${format(startIndex + 1)} — ${format(endIndex)} / ${format(visibleProjects.length)}`;
+}
+
+function updateProjectCarousel(reset = false) {
+  const visibleProjects = getVisibleProjects();
+  const columns = Math.min(getVisibleProjectLimit(), visibleProjects.length) || 1;
+  const gap = Number.parseFloat(window.getComputedStyle(projectGrid).columnGap) || 0;
+  const width = projectCarousel.clientWidth;
+
+  projectGrid.dataset.columns = String(columns);
+  if (width > 0) {
+    const columnWidth = (width - gap * (columns - 1)) / columns;
+    projectGrid.style.setProperty("--project-column-width", `${columnWidth}px`);
+  }
+  if (reset) projectCarousel.scrollLeft = 0;
+  updateProjectNavigation();
+}
+
+function moveProjectCarousel(direction) {
+  const visibleProjects = getVisibleProjects();
+  const columns = Number(projectGrid.dataset.columns) || 1;
+  const gap = Number.parseFloat(window.getComputedStyle(projectGrid).columnGap) || 0;
+  const cardWidth = visibleProjects[0]?.getBoundingClientRect().width || projectCarousel.clientWidth;
+  const step = (cardWidth + gap) * Math.min(columns, visibleProjects.length);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  projectCarousel.scrollBy({ left: direction * step, behavior: reducedMotion ? "auto" : "smooth" });
+}
+
+projectPrev.addEventListener("click", () => moveProjectCarousel(-1));
+projectNext.addEventListener("click", () => moveProjectCarousel(1));
+projectCarousel.addEventListener("scroll", updateProjectNavigation, { passive: true });
+projectCarousel.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  moveProjectCarousel(event.key === "ArrowLeft" ? -1 : 1);
+});
+window.addEventListener("resize", () => updateProjectCarousel());
+updateProjectCarousel();
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
@@ -152,6 +239,7 @@ filterButtons.forEach((button) => {
     projectCards.forEach((card) => {
       card.hidden = filter !== "all" && card.dataset.category !== filter;
     });
+    updateProjectCarousel(true);
   });
 });
 
@@ -281,7 +369,7 @@ function runCommand(rawCommand) {
 
   switch (command.toLowerCase()) {
     case "help":
-      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  date       -> current date\n  hermes     -> pure Hermes version\n  ascii      -> pure ASCII version\n  classic    -> original classic version\n  home       -> back to top\n  clear      -> clear terminal");
+      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  date       -> current date\n  hermes     -> pure Hermes version\n  ascii      -> pure ASCII version\n  classic    -> original classic version\n  home       -> back to top\n  clear      -> clear terminal");
       break;
     case "whoami":
       printLine("Achmad Rifaldi — AI student & self-taught builder\nArtificial Intelligence @ Universitas Cakrawala\nLearning by building. Focused on AI tooling, automation, and useful software.");
@@ -290,8 +378,9 @@ function runCommand(rawCommand) {
       printLine("AI / ML ..... [python] [scikit-learn]\nWEB ......... [javascript] [pwa]\nAI TOOLING .. [llm] [rag] [ollama]\nWORKFLOW .... [git] [github] [vscode]");
       break;
     case "projects":
-      printLine("01_codequest ......... local-first coding education\n02_satellite ......... telemetry anomaly copilot\n03_fraud ............. credit card fraud detection");
+      printLine("01_scout ............. football scouting CLI\n02_codequest ......... local-first coding education\n03_satellite ......... telemetry anomaly copilot\n04_fraud ............. credit card fraud detection");
       break;
+    case "scout":
     case "codequest":
     case "satellite":
     case "fraud": {
