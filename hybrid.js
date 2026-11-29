@@ -4,7 +4,6 @@ const siteNav = document.querySelector(".site-nav");
 const navLinks = [...document.querySelectorAll(".site-nav a")];
 const progressBar = document.querySelector(".scroll-progress");
 const themeToggle = document.querySelector(".theme-toggle");
-const toast = document.querySelector("#toast");
 const dialog = document.querySelector("#project-dialog");
 const filterButtons = [...document.querySelectorAll(".filter-button")];
 const projectCards = [...document.querySelectorAll(".project-card")];
@@ -12,46 +11,44 @@ const systemTabs = [...document.querySelectorAll(".system-tab")];
 const focusStatus = document.querySelector("#focus-status");
 
 const projects = {
-  edu: {
-    category: "#1 CONNECT · AI & EDUCATION",
-    title: "EduAI Study Companion",
-    description: "Asisten belajar interaktif yang membantu mahasiswa memahami konsep melalui pertanyaan, penjelasan bertahap, dan latihan yang menyesuaikan ritme belajar.",
-    challenge: "Materi yang padat sering terasa seperti jawaban instan tanpa pemahaman mendalam. Tujuannya adalah membuat pengalaman belajar yang terasa seperti didampingi tutor yang sabar.",
-    solution: "Menggabungkan pemahaman konteks, pertanyaan pemandu, dan antarmuka percakapan yang sederhana. Setiap penjelasan dipecah menjadi langkah kecil agar pengguna dapat mengikuti dan mencoba sendiri.",
-    tags: ["Python", "LLM", "FastAPI", "Prompt Design"]
+  codequest: {
+    category: "#1 BUILD · WEB & EDUCATION",
+    title: "CodeQuest",
+    description: "Platform belajar coding gratis berbahasa Indonesia dengan alur Learn → Practice → Build, editor yang berjalan di perangkat, dan progres yang tersimpan lokal.",
+    challenge: "Materi coding sering tersebar, mengharuskan akun, atau bergantung pada koneksi. Tujuannya adalah membuat pengalaman belajar mandiri yang tetap berjalan dari browser dan HP.",
+    solution: "Membangun 61 kursus dan 427 pelajaran dengan editor Python, JavaScript, SQLite, HTML, dan CSS; menambahkan progres lokal, validasi latihan, guided projects, serta PWA yang dapat dipakai offline.",
+    result: "61 kursus, 427 pelajaran, 5 editor runtime, dan dukungan PWA offline dalam satu aplikasi tanpa akun, iklan, atau backend.",
+    tags: ["JavaScript", "PWA", "Local-first", "Education"],
+    liveUrl: "https://fuckinsomnia.github.io/codequest/",
+    repoUrl: "https://github.com/Fuckinsomnia/codequest"
   },
-  campus: {
-    category: "#2 EXPLORE · WEB EXPERIENCE",
-    title: "Campus Explorer",
-    description: "Peta kampus digital yang memudahkan mahasiswa baru menemukan gedung, fasilitas, dan tempat favorit di sekitar kampus.",
-    challenge: "Informasi lokasi kampus biasanya tersebar dan tidak selalu mudah dipahami. Pengguna membutuhkan cara cepat untuk menjawab pertanyaan sederhana: di mana tempat itu?",
-    solution: "Menyusun peta interaktif dengan pencarian, kategori fasilitas, penanda lokasi, dan tampilan yang tetap nyaman digunakan di ponsel.",
-    tags: ["JavaScript", "Leaflet", "UI/UX", "Responsive Design"]
+  satellite: {
+    category: "#2 DETECT · AI & TELEMETRY",
+    title: "Satellite Anomaly Copilot",
+    description: "Copilot yang mendeteksi anomali pada telemetry satelit, menjelaskan temuan dalam bahasa sederhana, dan merekomendasikan tindakan operator.",
+    challenge: "Telemetry satelit terus-menerus menghasilkan data dalam volume besar. Membaca angka mentah secara manual membuat anomali mudah terlewat dan diagnosis membutuhkan keahlian khusus.",
+    solution: "Menggabungkan simulasi telemetry NumPy, rolling-window feature engineering dengan pandas, Isolation Forest, penjelasan IBM Granite melalui watsonx.ai, dan dashboard Streamlit.",
+    result: "Prototipe end-to-end dari data mentah hingga deteksi, penjelasan, dan rekomendasi; precision, recall, dan F1 diukur terhadap ground-truth simulasi.",
+    tags: ["Python", "scikit-learn", "Streamlit", "LLM"],
+    repoUrl: "https://github.com/Fuckinsomnia/satellite-anomaly-copilot"
   },
-  math: {
-    category: "#3 UNDERSTAND · DATA VISUALIZATION",
-    title: "Linear Algebra Lab",
-    description: "Eksperimen visual untuk menjelaskan vektor, basis, dan transformasi linear melalui objek yang dapat digerakkan langsung di layar.",
-    challenge: "Konsep aljabar linear sering kali terlalu abstrak ketika hanya disampaikan melalui rumus dan gambar statis.",
-    solution: "Menerjemahkan operasi matematis menjadi representasi visual interaktif, sehingga perubahan pada vektor dan matriks dapat langsung diamati hasilnya.",
-    tags: ["NumPy", "Canvas", "Python", "Data Visualization"]
+  fraud: {
+    category: "#3 CLASSIFY · MACHINE LEARNING",
+    title: "Credit Card Fraud Detection",
+    description: "Solusi machine learning untuk kompetisi Kaggle Playground Series s6e11 dengan fokus pada class imbalance, pencegahan data leakage, dan ensemble model.",
+    challenge: "Dataset memiliki ketimpangan kelas ekstrem: 98,33% transaksi normal dan hanya 1,67% penipuan. Model perlu membedakan kasus langka tanpa membocorkan informasi ke fold validasi.",
+    solution: "Menerapkan target encoding out-of-fold, composite risk features, 10-fold cross-validation, serta rank averaging dari 10 LightGBM dan 10 XGBoost.",
+    result: "Public leaderboard ROC-AUC terbaik yang tercatat di README: 0.94785, dengan peringkat #584 pada iterasi shallow trees ensemble.",
+    tags: ["Python", "LightGBM", "XGBoost", "Kaggle"],
+    repoUrl: "https://github.com/Fuckinsomnia/kaggle-credit-card-fraud-s6e11"
   }
 };
 
 const focusMessages = {
-  ai: "Building thoughtful tools that help people learn.",
-  web: "Designing clear, fast, and human digital experiences.",
-  data: "Turning complex systems into visual stories."
+  ai: "Exploring local-first AI apps, agents, and RAG workflows.",
+  web: "Building clear, useful web experiences that work offline.",
+  data: "Learning machine learning through measurable experiments."
 };
-
-let toastTimer;
-
-function showToast(message) {
-  window.clearTimeout(toastTimer);
-  toast.textContent = message;
-  toast.classList.add("show");
-  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
-}
 
 function updateThemeButton() {
   const light = root.dataset.theme === "light";
@@ -100,15 +97,16 @@ function updateScrollState() {
   const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
   progressBar.style.transform = `scaleX(${Math.min(progress, 1)})`;
 
+  const sectionLinks = navLinks.filter((link) => link.getAttribute("href").startsWith("#"));
   let current = "beranda";
-  navLinks.forEach((link) => {
-    const href = link.getAttribute("href");
-    if (!href.startsWith("#")) return;
-    const section = document.querySelector(href);
+  sectionLinks.forEach((link) => {
+    const section = document.querySelector(link.getAttribute("href"));
     if (section && section.getBoundingClientRect().top <= 150) current = section.id;
   });
 
-  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = "kontak";
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+    current = sectionLinks.at(-1).getAttribute("href").slice(1);
+  }
 
   navLinks.forEach((link) => {
     const active = link.getAttribute("href") === `#${current}`;
@@ -177,12 +175,29 @@ function openProject(projectKey) {
   document.querySelector("#dialog-description").textContent = project.description;
   document.querySelector("#dialog-challenge").textContent = project.challenge;
   document.querySelector("#dialog-solution").textContent = project.solution;
+  document.querySelector("#dialog-result").textContent = project.result;
 
   const tagList = document.querySelector("#dialog-tags");
   tagList.replaceChildren(...project.tags.map((tag) => {
     const item = document.createElement("li");
     item.textContent = tag;
     return item;
+  }));
+
+  const actions = document.querySelector("#dialog-actions");
+  const links = [
+    project.liveUrl && { label: "Live demo", url: project.liveUrl },
+    { label: "Source code", url: project.repoUrl }
+  ].filter(Boolean);
+
+  actions.replaceChildren(...links.map(({ label, url }) => {
+    const link = document.createElement("a");
+    link.className = "dialog-action";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = `${label} ↗`;
+    return link;
   }));
 
   dialog.showModal();
@@ -207,44 +222,11 @@ dialog.addEventListener("click", (event) => {
   if (outside) dialog.close();
 });
 
-async function copyEmail(email) {
-  try {
-    await navigator.clipboard.writeText(email);
-    showToast("Email copied to clipboard.");
-  } catch {
-    const temporary = document.createElement("textarea");
-    temporary.value = email;
-    temporary.setAttribute("readonly", "");
-    temporary.style.position = "fixed";
-    temporary.style.opacity = "0";
-    document.body.appendChild(temporary);
-    temporary.select();
-    const copied = document.execCommand("copy");
-    temporary.remove();
-    showToast(copied ? "Email copied to clipboard." : `Copy manually: ${email}`);
-  }
-}
-
-document.querySelector("[data-copy-email]").addEventListener("click", (event) => {
-  copyEmail(event.currentTarget.dataset.copyEmail);
-});
-
-document.querySelector("#contact-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const name = String(data.get("name")).trim();
-  const email = String(data.get("email")).trim();
-  const message = String(data.get("message")).trim();
-  const subject = encodeURIComponent(`Portfolio collaboration — ${name}`);
-  const body = encodeURIComponent(`Hello Nama Anda,\n\n${message}\n\nRegards,\n${name}\n${email}`);
-  window.location.href = `mailto:hello@namanda.com?subject=${subject}&body=${body}`;
-});
-
 const typedText = document.querySelector(".typed-text");
 const phrases = [
-  "Membangun ide menjadi produk digital.",
-  "Belajar dari data, menciptakan dengan kode.",
-  "ASCII soul. Hermes composition."
+  "Membangun AI tooling yang praktis.",
+  "Belajar dengan kode, data, dan eksperimen.",
+  "Learn. Build. Ship. Repeat."
 ];
 
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -299,28 +281,31 @@ function runCommand(rawCommand) {
 
   switch (command.toLowerCase()) {
     case "help":
-      printLine("available commands:\n  whoami    -> about me\n  skills    -> my toolkit\n  projects  -> selected work\n  contact   -> how to reach me\n  date      -> current date\n  hermes    -> pure Hermes version\n  ascii     -> pure ASCII version\n  classic   -> original classic version\n  home      -> back to top\n  clear     -> clear terminal");
+      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  date       -> current date\n  hermes     -> pure Hermes version\n  ascii      -> pure ASCII version\n  classic    -> original classic version\n  home       -> back to top\n  clear      -> clear terminal");
       break;
     case "whoami":
-      printLine("Nama Anda — AI & Computer Science\nASCII soul. Hermes composition. Building useful things with code, data, and design.");
+      printLine("Achmad Rifaldi — AI student & self-taught builder\nArtificial Intelligence @ Universitas Cakrawala\nLearning by building. Focused on AI tooling, automation, and useful software.");
       break;
     case "skills":
-      printLine("AI / ML ..... [python] [tensorflow]\nWEB ......... [javascript] [react]\nBACKEND ..... [fastapi] [sql]\nTOOLS ....... [git] [figma]");
+      printLine("AI / ML ..... [python] [scikit-learn]\nWEB ......... [javascript] [pwa]\nAI TOOLING .. [llm] [rag] [ollama]\nWORKFLOW .... [git] [github] [vscode]");
       break;
     case "projects":
-      printLine("01_eduai .......... AI study companion\n02_campus ......... interactive campus map\n03_math_lab ........ linear algebra visualizer");
+      printLine("01_codequest ......... local-first coding education\n02_satellite ......... telemetry anomaly copilot\n03_fraud ............. credit card fraud detection");
       break;
-    case "eduai":
-    case "campus":
-    case "math":
-    case "math_lab": {
-      const key = command.toLowerCase().startsWith("campus") ? "campus" : command.toLowerCase().startsWith("math") ? "math" : "edu";
+    case "codequest":
+    case "satellite":
+    case "fraud": {
+      const key = command.toLowerCase();
       openProject(key);
       printLine(`[ opening ${projects[key].title} ]`, "output-green");
       break;
     }
+    case "github":
+      printLine("[ opening github.com/Fuckinsomnia ]", "output-green");
+      window.open("https://github.com/Fuckinsomnia", "_blank", "noopener,noreferrer");
+      break;
     case "contact":
-      printLine("email: hello@namanda.com\nstatus: open_to_collaborate");
+      printLine("github: https://github.com/Fuckinsomnia\nstatus: open_to_collaborate");
       break;
     case "date":
       printLine(new Date().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" }));
@@ -332,7 +317,7 @@ function runCommand(rawCommand) {
       window.location.href = `${command}/`;
       break;
     case "home":
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       printLine("[ returning to ./home ]", "output-green");
       break;
     case "clear":
@@ -368,9 +353,10 @@ commandInput.addEventListener("keydown", (event) => {
 document.addEventListener("keydown", (event) => {
   const target = event.target;
   const typing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable;
-  if (event.key === "/" && !typing && !dialog.open) {
+  if (event.key === "/" && !typing && !dialog.open && !event.ctrlKey && !event.metaKey && !event.altKey) {
     event.preventDefault();
     commandInput.focus();
+    commandInput.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
   }
 });
 

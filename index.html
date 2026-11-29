@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio hybrid ASCII × Hermes oleh Nama Anda — AI, web development, dan visualisasi data.">
+  <meta name="description" content="Portofolio Achmad Rifaldi — mahasiswa Artificial Intelligence dan self-taught builder yang fokus pada AI tooling, automation, web development, dan machine learning.">
+  <meta name="author" content="Achmad Rifaldi">
   <meta name="theme-color" content="#0a0d24">
-  <title>Nama Anda — ASCII × Hermes</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000f2'/%3E%3Cpath d='M14 46V18h8l20 20V18h8v28h-8L22 26v20z' fill='%23f2f2f2'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Achmad Rifaldi — AI & Software Developer">
+  <meta property="og:description" content="Learning by building. Kumpulan proyek AI tooling, automation, web, dan machine learning oleh Achmad Rifaldi.">
+  <meta name="twitter:card" content="summary">
+  <title>Achmad Rifaldi — AI & Software Developer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0d24'/%3E%3Cpath d='M16 46V18h9l15 16V18h8v28h-8L25 30v16z' fill='%231b1bff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,24 +21,26 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem("portfolio-hybrid-theme") || "dark";
     } catch {}
+    document.documentElement.classList.add("js");
   </script>
   <script src="hybrid.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#konten">Skip to content</a>
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
   <div class="site-frame" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner section-shell">
-      <div class="header-meta"><span>HYBRID EDITION</span><span>ASCII × HERMES</span></div>
-      <a class="brand" href="#beranda" aria-label="Kembali ke beranda"><span>Nama Anda</span><span>ASCII × Hermes</span></a>
+      <div class="header-meta"><span>PORTFOLIO / 2026</span><span>AI × SOFTWARE</span></div>
+      <a class="brand" href="#beranda" aria-label="Kembali ke beranda"><span>Rifaldi</span><span>AI × Software</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
         <a href="#proyek">Work</a>
         <a href="#tentang">About</a>
         <a href="#kontak">Contact</a>
         <a href="#terminal">Terminal</a>
+        <a href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer" aria-label="Buka profil GitHub di tab baru">GitHub ↗</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Ganti tema" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
     </div>
@@ -42,22 +49,22 @@
   <main id="konten">
     <section class="hero section-shell" id="beranda">
       <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="eyebrow-line"></span> ASCII × HERMES / HYBRID EDITION</p>
-        <h1>The Builder<br>Behind<br><span>The Ideas<span class="ascii-cursor">_</span></span></h1>
-        <p class="hero-description">Saya <strong>Nama Anda</strong> — merancang dan membangun pengalaman digital yang memadukan logika, data, dan rasa ingin tahu.</p>
-        <p class="hero-tagline"><span class="prompt-mark">&gt;</span> <span class="typed-text" aria-hidden="true"></span><span class="sr-only">Membangun ide menjadi produk digital yang berguna.</span><i class="terminal-cursor" aria-hidden="true"></i></p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> ACHMAD RIFALDI / AI & SOFTWARE</p>
+        <h1>Learning.<br>Building.<br><span>Shipping_</span></h1>
+        <p class="hero-description">Saya <strong>Achmad Rifaldi</strong> — mahasiswa Artificial Intelligence dan self-taught builder yang fokus pada AI tooling, automation, dan software development.</p>
+        <p class="hero-tagline"><span class="prompt-mark">&gt;</span> <span class="typed-text" aria-hidden="true"></span><span class="sr-only">Belajar dengan membangun, lalu membagikan hasilnya.</span><i class="terminal-cursor" aria-hidden="true"></i></p>
         <div class="hero-actions">
           <a class="button button--primary" href="#proyek">View selected work <span aria-hidden="true">↗</span></a>
-          <a class="button button--secondary" href="#kontak">Start a conversation</a>
+          <a class="button button--secondary" href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer">Explore GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <div class="system-strip reveal">
           <p class="system-strip__label"><span class="prompt-mark">$</span> CURRENTLY_EXPLORING</p>
           <div class="system-tabs" role="group" aria-label="Fokus saat ini">
-            <button class="system-tab active" type="button" data-focus="ai" aria-pressed="true">AI_SYSTEMS</button>
+            <button class="system-tab active" type="button" data-focus="ai" aria-pressed="true">AI_TOOLING</button>
             <button class="system-tab" type="button" data-focus="web" aria-pressed="false">WEB_EXPERIENCES</button>
-            <button class="system-tab" type="button" data-focus="data" aria-pressed="false">DATA_STORIES</button>
+            <button class="system-tab" type="button" data-focus="data" aria-pressed="false">ML_EXPERIMENTS</button>
           </div>
-          <p class="system-strip__status" id="focus-status"><span class="status-dot" aria-hidden="true"></span> Building thoughtful tools that help people learn.</p>
+          <p class="system-strip__status" id="focus-status"><span class="status-dot" aria-hidden="true"></span> Building local-first AI tools and practical web experiences.</p>
         </div>
       </div>
 
@@ -65,13 +72,13 @@
         <div class="terminal-window">
           <div class="terminal-titlebar">
             <span class="window-controls" aria-hidden="true">[o] [ ] [x]</span>
-            <span>oracle.ansi — hybrid_render</span>
+            <span>rifaldi.ansi — portfolio_render</span>
             <span>80×24</span>
           </div>
           <div class="terminal-content">
             <div class="ascii-rays" aria-hidden="true"></div>
-            <p class="terminal-path"><span class="prompt-mark">$</span> ./oracle --style hermes --render ascii</p>
-            <pre class="oracle-ascii" aria-label="Ilustrasi ASCII robot bersayap">
+            <p class="terminal-path"><span class="prompt-mark">$</span> ./rifaldi --style hermes --render ascii</p>
+            <pre class="oracle-ascii" aria-hidden="true">
                  \   |   /
                   \  |  /
                    '.|.'
@@ -98,24 +105,24 @@
           '.                           .'
             '-------------------------'
             </pre>
-            <div class="terminal-result"><span>[ OK ]</span> ascii_oracle_rendered</div>
-            <div class="terminal-meta"><span>LAYOUT .... HERMES</span><span>RENDER .... ASCII</span><span>MODE ...... CURIOUS</span></div>
+            <div class="terminal-result"><span>[ OK ]</span> portfolio_rendered</div>
+            <div class="terminal-meta"><span>LAYOUT .... HYBRID</span><span>RENDER .... ASCII</span><span>MODE ...... BUILD & SHIP</span></div>
           </div>
-          <div class="terminal-statusbar"><span>NORMAL</span><span>utf-8</span><span>hybrid / v1.0</span></div>
+          <div class="terminal-statusbar"><span>NORMAL</span><span>utf-8</span><span>hybrid / 2026</span></div>
         </div>
-        <div class="availability-tag"><span class="status-dot" aria-hidden="true"></span> [ OPEN_TO_WORK ]</div>
+        <div class="availability-tag"><span class="status-dot" aria-hidden="true"></span> [ OPEN_TO_COLLABORATE ]</div>
       </div>
     </section>
 
     <div class="hybrid-marquee" aria-hidden="true">
       <div class="hybrid-marquee__track">
-        <span>while (curious) { learn(); build(); improve(); }</span>
+        <span>while (learning) { build(); ship(); improve(); }</span>
         <span>+-----------------------------+</span>
-        <span>ASCII × HERMES / HYBRID EDITION</span>
+        <span>ACHMAD RIFALDI / AI × SOFTWARE</span>
         <span>+-----------------------------+</span>
-        <span>while (curious) { learn(); build(); improve(); }</span>
+        <span>while (learning) { build(); ship(); improve(); }</span>
         <span>+-----------------------------+</span>
-        <span>ASCII × HERMES / HYBRID EDITION</span>
+        <span>ACHMAD RIFALDI / AI × SOFTWARE</span>
         <span>+-----------------------------+</span>
       </div>
     </div>
@@ -124,10 +131,10 @@
       <div class="section-heading reveal">
         <div>
           <p class="section-kicker">SELECTED WORK / INDEX</p>
-          <h2>Work with<br><span>intent<span class="ascii-cursor">_</span></span></h2>
+          <h2>Selected<br><span>builds_</span></h2>
         </div>
         <div class="section-aside">
-          <p>Eksplorasi tentang bagaimana teknologi dapat membuat belajar, bekerja, dan menciptakan sesuatu menjadi lebih baik.</p>
+          <p>Kumpulan proyek web, AI tooling, dan machine learning yang saya bangun untuk belajar dari masalah nyata dan menghasilkan sesuatu yang berguna.</p>
           <div class="project-filters" role="group" aria-label="Filter proyek">
             <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
             <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI</button>
@@ -138,71 +145,70 @@
       </div>
 
       <div class="project-grid">
-        <article class="project-card reveal" data-category="ai">
-          <button class="project-visual project-visual--ai" type="button" data-project="edu" aria-label="Lihat detail EduAI Study Companion">
-            <pre aria-hidden="true">      [ N01 ]          [ N02 ]
-           \              /
-            \            /
-             [ N03 ]--[ N04 ]
-            /   \      /   \
-        [ N05 ] [ N06 ] [ N07 ]
-           |       |       |
-        [ input ][ hidden ][ output ]</pre>
-            <span class="visual-index">01 / AI</span>
-            <span class="visual-filename">neural_network.ansi</span>
+        <article class="project-card reveal" data-category="web">
+          <button class="project-visual project-visual--web" type="button" data-project="codequest" aria-label="Lihat detail CodeQuest">
+            <pre aria-hidden="true">+-----------------------------+
+| &gt; learn      &gt; practice     |
+| &gt; build      &gt; ship         |
++-----------------------------+
+| [ 61 courses ][ 427 lessons]|
+| [ progress saved locally ]  |
+| [ offline ready ]           |
++-----------------------------+</pre>
+            <span class="visual-index">01 / WEB</span>
+            <span class="visual-filename">codequest.local</span>
           </button>
           <div class="project-info">
-            <p class="project-category">#1 CONNECT · AI & EDUCATION</p>
-            <h3>EduAI Study Companion</h3>
-            <p>Asisten belajar interaktif yang memandu pengguna memahami konsep melalui pertanyaan, bukan sekadar jawaban instan.</p>
-            <ul class="tag-list"><li>Python</li><li>LLM</li><li>FastAPI</li></ul>
-            <button class="project-link" type="button" data-project="edu">View case study <span aria-hidden="true">↗</span></button>
+            <p class="project-category">#1 BUILD · WEB & EDUCATION</p>
+            <h3>CodeQuest</h3>
+            <p>Platform belajar coding gratis berbahasa Indonesia dengan 61 kursus, 427 pelajaran, editor lokal, progres offline, dan PWA.</p>
+            <ul class="tag-list"><li>JavaScript</li><li>PWA</li><li>Local-first</li></ul>
+            <button class="project-link" type="button" data-project="codequest">View case study <span aria-hidden="true">↗</span></button>
           </div>
         </article>
 
-        <article class="project-card reveal" data-category="web">
-          <button class="project-visual project-visual--web" type="button" data-project="campus" aria-label="Lihat detail Campus Explorer">
-            <pre aria-hidden="true">      +---------+       +---------+
-      | BLOCK A |-------| BLOCK B |
-      +----+----+       +----+----+
-           |                 |
-      +----+----+       +----+----+
-      | LIBRARY |-------|  LAB    |
-      +---------+       +---------+
-           ^                 ^
-        [ you_are_here ]  [ destination ]</pre>
-            <span class="visual-index">02 / WEB</span>
-            <span class="visual-filename">campus_map.ansi</span>
+        <article class="project-card reveal" data-category="ai">
+          <button class="project-visual project-visual--ai" type="button" data-project="satellite" aria-label="Lihat detail Satellite Anomaly Copilot">
+            <pre aria-hidden="true">       .        *        .
+   .          [ SAT ]          .
+        .               .
+     sensor ..... 23.4 C
+     voltage .... 28.1 V
+     current ..... 1.82 A
+     [ anomaly detected ]
+       |__ explain __|
+       |__ action ____|</pre>
+            <span class="visual-index">02 / AI</span>
+            <span class="visual-filename">telemetry.ansi</span>
           </button>
           <div class="project-info">
-            <p class="project-category">#2 EXPLORE · WEB EXPERIENCE</p>
-            <h3>Campus Explorer</h3>
-            <p>Peta kampus digital untuk menemukan gedung, fasilitas, dan ruang favorit dengan lebih cepat.</p>
-            <ul class="tag-list"><li>JavaScript</li><li>Leaflet</li><li>UI/UX</li></ul>
-            <button class="project-link" type="button" data-project="campus">View case study <span aria-hidden="true">↗</span></button>
+            <p class="project-category">#2 DETECT · AI & TELEMETRY</p>
+            <h3>Satellite Anomaly Copilot</h3>
+            <p>Copilot yang mendeteksi anomali telemetry satelit, menjelaskan penyebabnya, dan merekomendasikan tindakan operator.</p>
+            <ul class="tag-list"><li>Python</li><li>scikit-learn</li><li>LLM</li></ul>
+            <button class="project-link" type="button" data-project="satellite">View case study <span aria-hidden="true">↗</span></button>
           </div>
         </article>
 
         <article class="project-card reveal" data-category="data">
-          <button class="project-visual project-visual--data" type="button" data-project="math" aria-label="Lihat detail Linear Algebra Lab">
-            <pre aria-hidden="true">     y
-     ^        / v2
-     |       /
-     |      /
-     |     /________________&gt; x
-     |    /
-     |   / v1
-     +----------------------------
-       [ visualize the invisible ]</pre>
+          <button class="project-visual project-visual--data" type="button" data-project="fraud" aria-label="Lihat detail Credit Card Fraud Detection">
+            <pre aria-hidden="true">normal   |||||||||||| 98.33%
+fraud    ||              1.67%
+        +-------------------+
+ROC     |          ____   |
+        |      ____        |
+AUC     |  ____            |
+        +-------------------+
+          rank ensemble</pre>
             <span class="visual-index">03 / DATA</span>
-            <span class="visual-filename">vector_space.ansi</span>
+            <span class="visual-filename">fraud_detection.ansi</span>
           </button>
           <div class="project-info">
-            <p class="project-category">#3 UNDERSTAND · DATA VISUALIZATION</p>
-            <h3>Linear Algebra Lab</h3>
-            <p>Eksperimen visual untuk memahami vektor, basis, dan transformasi linear melalui gerakan langsung.</p>
-            <ul class="tag-list"><li>NumPy</li><li>Canvas</li><li>Python</li></ul>
-            <button class="project-link" type="button" data-project="math">View case study <span aria-hidden="true">↗</span></button>
+            <p class="project-category">#3 CLASSIFY · MACHINE LEARNING</p>
+            <h3>Credit Card Fraud Detection</h3>
+            <p>Eksperimen deteksi penipuan kartu kredit dengan feature engineering out-of-fold dan ensemble LightGBM + XGBoost.</p>
+            <ul class="tag-list"><li>Python</li><li>LightGBM</li><li>XGBoost</li></ul>
+            <button class="project-link" type="button" data-project="fraud">View case study <span aria-hidden="true">↗</span></button>
           </div>
         </article>
       </div>
@@ -212,7 +218,7 @@
       <div class="section-shell about-grid">
         <div class="about-heading reveal">
           <p class="section-kicker">PROFILE / ABOUT</p>
-          <h2>A curious mind.<br>A practical<br><span>approach<span class="ascii-cursor">_</span></span></h2>
+          <h2>Curious by default.<br>Practical by<br><span>choice_</span></h2>
           <pre class="about-ascii" aria-hidden="true">       .--------.
       /  .------.  \
      |  /  .--.  \  |
@@ -225,19 +231,21 @@
         _|    |_</pre>
         </div>
         <div class="about-copy reveal">
-          <p class="about-lead">Saya percaya teknologi terbaik bukan yang paling rumit, tetapi yang paling memahami manusia yang menggunakannya.</p>
-          <p>Perjalanan saya berawal dari rasa ingin tahu tentang data dan kecerdasan buatan. Kini, saya mengeksplorasi cara memadukan keduanya dengan desain yang bersih dan kode yang terstruktur.</p>
-          <p>Di luar proyek, saya senang mempelajari hal baru, membagikan catatan, dan mengubah ide yang abstrak menjadi sesuatu yang bisa dicoba.</p>
+          <p class="about-lead">Cara terbaik memahami teknologi adalah membangunnya sendiri.</p>
+          <p>Saya Achmad Rifaldi, mahasiswa Artificial Intelligence di Universitas Cakrawala. Saya fokus membangun AI tooling, automation, dan software yang praktis.</p>
+          <p>Saat ini saya mengeksplorasi local-first AI apps dengan Ollama, RAG dan agent design, serta memperdalam dasar machine learning lewat proyek nyata.</p>
           <div class="capabilities">
             <p class="capabilities-title">CAPABILITIES.CONFIG</p>
             <ul>
-              <li><span>01</span> AI & Machine Learning <b>Python · TensorFlow</b></li>
-              <li><span>02</span> Web Experiences <b>JavaScript · React</b></li>
-              <li><span>03</span> Backend Systems <b>FastAPI · SQL</b></li>
-              <li><span>04</span> Design & Tools <b>Figma · Git</b></li>
+              <li><span>01</span> AI & Machine Learning <b>Python · scikit-learn</b></li>
+              <li><span>02</span> Web & Local-first <b>JavaScript · PWA</b></li>
+              <li><span>03</span> AI Tooling <b>LLM · RAG · Ollama</b></li>
+              <li><span>04</span> Workflow <b>Git · GitHub · VS Code</b></li>
             </ul>
           </div>
-          <blockquote>+------------------------------------------+<br>| "Stay curious. Keep building."            |<br>+------------------------------------------+</blockquote>
+          <blockquote>+------------------------------------------+
+| learn(); build(); ship(); repeat;         |
++------------------------------------------+</blockquote>
         </div>
       </div>
     </section>
@@ -246,9 +254,9 @@
       <div class="section-heading reveal">
         <div>
           <p class="section-kicker">METHOD / PROCESS</p>
-          <h2 id="process-title">From question<br><span>to product<span class="ascii-cursor">_</span></span></h2>
+          <h2 id="process-title">Learn. Build.<br><span>Ship_</span></h2>
         </div>
-        <p class="section-aside">Proses yang sederhana, terbuka, dan berfokus pada hasil yang benar-benar berguna.</p>
+        <p class="section-aside">Proses sederhana: mulai dari masalah nyata, buat versi yang bisa dicoba, lalu perbaiki lewat pengujian dan masukan.</p>
       </div>
       <ol class="process-grid">
         <li class="process-item reveal">
@@ -258,9 +266,9 @@
  |  ?  ?  |
   \       /
    '-----'</pre>
-          <p class="process-label">DISCOVER</p>
-          <h3>Pahami</h3>
-          <p>Menggali masalah, kebutuhan pengguna, dan tujuan sebelum menulis kode.</p>
+          <p class="process-label">LEARN</p>
+          <h3>Pelajari</h3>
+          <p>Pahami masalah, pengguna, dan batasan sebelum memilih teknologi.</p>
         </li>
         <li class="process-item reveal">
           <span class="process-number">02</span>
@@ -270,7 +278,7 @@
    +-----+</pre>
           <p class="process-label">BUILD</p>
           <h3>Bangun</h3>
-          <p>Membuat prototipe cepat, lalu mengembangkannya menjadi solusi yang utuh.</p>
+          <p>Buat prototipe kecil yang benar-benar bisa dijalankan dan diuji.</p>
         </li>
         <li class="process-item reveal">
           <span class="process-number">03</span>
@@ -279,9 +287,9 @@
     \ | /
      \|/
       V</pre>
-          <p class="process-label">REFINE</p>
-          <h3>Sempurnakan</h3>
-          <p>Menguji, mendengar masukan, dan merapikan detail sampai nyaman digunakan.</p>
+          <p class="process-label">SHIP</p>
+          <h3>Uji & bagikan</h3>
+          <p>Perbaiki detail, dokumentasikan hasil, dan bagikan proses belajarnya.</p>
         </li>
       </ol>
     </section>
@@ -290,29 +298,31 @@
       <div class="section-shell contact-grid">
         <div class="contact-copy reveal">
           <p class="section-kicker">CONTACT / OPEN CHANNEL</p>
-          <h2>Have an idea?<br>Let's give it<br><span>form<span class="ascii-cursor">_</span></span></h2>
-          <p>Punya proyek, pertanyaan, atau kolaborasi? Mari mulai percakapan.</p>
-          <div class="contact-ascii" aria-hidden="true">   +-----------------------+
-   |  hello@namanda.com     |
-   +-----------+-----------+
-               |
-          \    |    /
-           \   |   /
-            \  |  /
-             \ | /
-              \|/
-               V</div>
-          <a class="contact-email" href="mailto:hello@namanda.com">hello@namanda.com <span aria-hidden="true">↗</span></a>
-          <button class="copy-button" type="button" data-copy-email="hello@namanda.com">Copy email</button>
+          <h2>Let's build<br>something<br><span>useful_</span></h2>
+          <p>Punya ide, masalah menarik, atau ingin berkolaborasi? Temukan saya di GitHub dan lihat hal yang sedang saya bangun.</p>
+          <pre class="contact-ascii" aria-hidden="true">   +--------------------------+
+   | github.com/Fuckinsomnia  |
+   +------------+-------------+
+                |
+           \    |    /
+            \   |   /
+             \  |  /
+              \ | /
+               \|/
+                V</pre>
+          <a class="contact-link" href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer">github.com/Fuckinsomnia <span aria-hidden="true">↗</span></a>
         </div>
-        <form class="contact-form reveal" id="contact-form">
-          <div class="form-heading"><span>START A CONVERSATION</span><span>01 — 03</span></div>
-          <label><span>Your name</span><input type="text" name="name" placeholder="Nama Anda" autocomplete="name" required></label>
-          <label><span>Email address</span><input type="email" name="email" placeholder="nama@email.com" autocomplete="email" required></label>
-          <label><span>Tell me about the idea</span><textarea name="message" rows="4" placeholder="Saya ingin membuat..." required></textarea></label>
-          <button class="button button--primary form-submit" type="submit">Send message <span aria-hidden="true">↗</span></button>
-          <p class="form-note">Opens your default email application.</p>
-        </form>
+        <aside class="contact-panel reveal" aria-label="Tautan GitHub">
+          <div class="form-heading"><span>PUBLIC CHANNEL</span><span>01 — 02</span></div>
+          <p class="contact-panel__label">GitHub profile</p>
+          <a class="contact-panel__handle" href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer">@Fuckinsomnia <span aria-hidden="true">↗</span></a>
+          <p class="contact-panel__text">AI student, self-taught builder, dan pemburu proyek yang bisa dipelajari. Mulai dari profil atau langsung telusuri repository.</p>
+          <div class="contact-panel__actions">
+            <a class="button button--inverse" href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer">Open GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button button--inverse-ghost" href="https://github.com/Fuckinsomnia?tab=repositories" target="_blank" rel="noopener noreferrer">Browse repositories <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="form-note">Tautan membuka GitHub di tab baru.</p>
+        </aside>
       </div>
     </section>
 
@@ -327,16 +337,16 @@
       <div class="interactive-terminal reveal">
         <div class="terminal-titlebar">
           <span class="window-controls" aria-hidden="true">[o] [ ] [x]</span>
-          <span>visitor@portfolio: ~ — hybrid_shell</span>
+          <span>visitor@rifaldi: ~ — hybrid_shell</span>
           <span>bash</span>
         </div>
         <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-label="Hasil perintah terminal">
           <div class="output-line output-line--muted">Last login: today from 127.0.0.1</div>
-          <div class="output-line">Welcome to the ASCII × Hermes portfolio. Type <span class="output-green">help</span> to begin.</div>
+          <div class="output-line">Welcome to Rifaldi's ASCII × Hermes portfolio. Type <span class="output-green">help</span> to begin.</div>
         </div>
         <form class="terminal-input-row" id="terminal-form">
           <label class="sr-only" for="command-input">Perintah terminal</label>
-          <span class="terminal-prompt" aria-hidden="true">visitor@portfolio:~$</span>
+          <span class="terminal-prompt" aria-hidden="true">visitor@rifaldi:~$</span>
           <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="type a command...">
         </form>
         <div class="terminal-statusbar"><span>READY</span><span>utf-8</span><span>press / to focus</span></div>
@@ -345,9 +355,9 @@
   </main>
 
   <footer class="site-footer section-shell">
-    <a class="footer-brand" href="#beranda">Nama Anda<span>®</span></a>
+    <a class="footer-brand" href="#beranda">Rifaldi<span>®</span></a>
     <p>Built with curiosity <span aria-hidden="true">✦</span> <span id="current-year">2026</span></p>
-    <div class="footer-links"><a href="hermes/">Hermes</a><a href="ascii/">ASCII</a><a href="classic/">Classic</a><a href="#beranda">Back to top ↑</a></div>
+    <div class="footer-links"><a href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer">GitHub</a><a href="hermes/">Hermes</a><a href="ascii/">ASCII</a><a href="classic/">Classic</a><a href="#beranda">Back to top ↑</a></div>
   </footer>
 
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
@@ -357,10 +367,10 @@
     <p class="dialog-description" id="dialog-description"></p>
     <div class="dialog-detail"><h3>THE CHALLENGE</h3><p id="dialog-challenge"></p></div>
     <div class="dialog-detail"><h3>THE APPROACH</h3><p id="dialog-solution"></p></div>
+    <div class="dialog-detail dialog-detail--result"><h3>OUTCOME</h3><p id="dialog-result"></p></div>
     <ul class="tag-list" id="dialog-tags" aria-label="Teknologi yang digunakan"></ul>
+    <div class="dialog-actions" id="dialog-actions"></div>
     <button class="dialog-close-bottom" type="button">Close case study</button>
   </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
