@@ -130,12 +130,14 @@ body {
 .oracle-ascii {
   position: relative;
   z-index: 1;
+  width: max-content;
+  max-width: 100%;
   margin: 22px auto 18px;
   color: var(--terminal-text);
   font-family: var(--mono);
   font-size: clamp(7px, 0.78vw, 11px);
   line-height: 1.08;
-  text-align: center;
+  text-align: left;
   text-shadow: 0 0 16px rgba(143, 167, 255, 0.25);
   white-space: pre;
 }
@@ -214,7 +216,7 @@ body {
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 700;
-  animation: marquee 32s linear infinite;
+  animation: marquee 48s linear infinite;
   will-change: transform;
 }
 
