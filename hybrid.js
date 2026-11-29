@@ -369,7 +369,7 @@ function runCommand(rawCommand) {
 
   switch (command.toLowerCase()) {
     case "help":
-      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  date       -> current date\n  hermes     -> pure Hermes version\n  ascii      -> pure ASCII version\n  classic    -> original classic version\n  home       -> back to top\n  clear      -> clear terminal");
+      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  date       -> current date\n  home       -> back to top\n  clear      -> clear terminal");
       break;
     case "whoami":
       printLine("Achmad Rifaldi — AI student & self-taught builder\nArtificial Intelligence @ Universitas Cakrawala\nLearning by building. Focused on AI tooling, automation, and useful software.");
@@ -398,12 +398,6 @@ function runCommand(rawCommand) {
       break;
     case "date":
       printLine(new Date().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" }));
-      break;
-    case "hermes":
-    case "ascii":
-    case "classic":
-      printLine(`[ redirecting to ${command}_version ]`, "output-green");
-      window.location.href = `${command}/`;
       break;
     case "home":
       window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -463,5 +457,3 @@ if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
     heroTerminal.style.transform = "translate(0, 0)";
   });
 }
-
-document.querySelector("#current-year").textContent = String(new Date().getFullYear());

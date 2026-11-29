@@ -270,6 +270,13 @@ body {
   transition: transform 220ms ease, text-shadow 220ms ease;
 }
 
+.project-visual pre.project-logo {
+  width: max-content;
+  margin: auto;
+  font-size: clamp(6px, 0.7vw, 10px);
+  line-height: 1.15;
+}
+
 .project-visual:hover pre {
   text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
   transform: scale(1.025);
@@ -318,7 +325,7 @@ body {
   white-space: pre-wrap;
 }
 
-.process-ascii {
+.skills-ascii {
   margin: 0 0 26px;
   color: var(--blue);
   font-family: var(--mono);
@@ -328,7 +335,7 @@ body {
   transition: transform 180ms ease;
 }
 
-.process-item:hover .process-ascii {
+.skills-item:hover .skills-ascii {
   transform: rotate(-4deg) scale(1.04);
 }
 
@@ -508,6 +515,11 @@ body {
     font-size: clamp(7px, 2.45vw, 10px);
   }
 
+  .project-visual pre.project-logo {
+    font-size: clamp(6px, 2vw, 8.5px);
+    line-height: 1.18;
+  }
+
   .about-heading {
     min-height: 300px;
   }
@@ -516,7 +528,7 @@ body {
     font-size: 9px;
   }
 
-  .process-ascii {
+  .skills-ascii {
     margin: 0;
   }
 
@@ -597,6 +609,11 @@ body {
     font-size: clamp(6.5px, 2.45vw, 8px);
   }
 
+  .project-visual pre.project-logo {
+    font-size: clamp(5.8px, 2vw, 8px);
+    line-height: 1.2;
+  }
+
   .visual-filename {
     font-size: 6px;
   }
@@ -609,7 +626,7 @@ body {
     font-size: 8px;
   }
 
-  .process-ascii {
+  .skills-ascii {
     font-size: 10px;
   }
 
@@ -627,7 +644,7 @@ body {
 
   .oracle-ascii,
   .project-visual pre,
-  .process-ascii {
+  .skills-ascii {
     transform: none !important;
   }
 }
