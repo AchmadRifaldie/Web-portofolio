@@ -142,16 +142,14 @@
               <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
               <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
             </div>
-            <div class="project-navigation" role="group" aria-label="Navigasi proyek">
-              <button class="project-nav" id="project-prev" type="button" aria-label="Lihat proyek sebelumnya" aria-controls="project-grid" disabled><span aria-hidden="true">&lt;</span></button>
-              <span class="project-counter" id="project-counter" aria-live="polite">01 — 03 / 04</span>
-              <button class="project-nav" id="project-next" type="button" aria-label="Lihat proyek berikutnya" aria-controls="project-grid"><span aria-hidden="true">&gt;</span></button>
-            </div>
+            <span class="project-counter" id="project-counter" aria-live="polite">01 — 03 / 04</span>
           </div>
         </div>
       </div>
 
-      <div class="project-carousel" id="project-carousel">
+      <div class="project-carousel-shell" role="group" aria-label="Navigasi proyek">
+        <button class="project-nav" id="project-prev" type="button" aria-label="Lihat proyek sebelumnya" aria-controls="project-carousel" disabled><span aria-hidden="true">&lt;</span></button>
+        <div class="project-carousel" id="project-carousel">
         <div class="project-grid" id="project-grid" data-columns="3" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Daftar proyek. Gunakan tombol panah untuk bergeser.">
           <article class="project-card reveal" data-category="data">
             <button class="project-visual project-visual--data" type="button" data-project="scout" aria-label="Lihat detail Scout Young Player">
@@ -241,6 +239,8 @@ AUC     |  ____            |
             </div>
           </article>
         </div>
+        </div>
+        <button class="project-nav" id="project-next" type="button" aria-label="Lihat proyek berikutnya" aria-controls="project-carousel"><span aria-hidden="true">&gt;</span></button>
       </div>
     </section>
 

@@ -558,23 +558,17 @@ textarea:focus-visible {
   margin-top: 0;
 }
 
-.project-navigation {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 8px;
-}
-
 .project-nav {
   display: grid;
-  width: 34px;
-  height: 34px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
   place-items: center;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 0;
   color: var(--text);
-  background: transparent;
+  background: var(--surface);
   font-family: var(--mono);
   font-size: 20px;
   line-height: 1;
@@ -631,8 +625,16 @@ textarea:focus-visible {
   background: var(--blue);
 }
 
-.project-carousel {
+.project-carousel-shell {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 14px;
   margin-top: 58px;
+}
+
+.project-carousel {
+  min-width: 0;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-behavior: smooth;
@@ -1530,8 +1532,24 @@ textarea:focus-visible {
     margin-top: 20px;
   }
 
-  .project-carousel {
+  .project-carousel-shell {
+    position: relative;
+    display: block;
     margin-top: 38px;
+  }
+
+  .project-nav {
+    position: absolute;
+    top: clamp(145px, 38vw, 285px);
+    transform: translateY(-50%);
+  }
+
+  #project-prev {
+    left: 8px;
+  }
+
+  #project-next {
+    right: 8px;
   }
 
   .project-grid {
