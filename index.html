@@ -36,8 +36,9 @@
       <a class="brand" href="#beranda" aria-label="Kembali ke beranda"><span>Rifaldi</span><span>AI × Software</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a href="#tentang">About</a>
+        <a href="#beranda">About</a>
         <a href="#proyek">Work</a>
+        <a href="#skills">Skills</a>
         <a href="#kontak">Contact</a>
         <a href="#terminal">Terminal</a>
         <a href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer" aria-label="Buka profil GitHub di tab baru">GitHub ↗</a>
@@ -47,10 +48,10 @@
   </header>
 
   <main id="konten">
-    <section class="hero section-shell" id="beranda">
+    <section class="hero section-shell" id="beranda" aria-labelledby="about-title">
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="eyebrow-line"></span> ACHMAD RIFALDI / AI & SOFTWARE</p>
-        <h1>Learning.<br>Building.<br><span>Shipping_</span></h1>
+        <h1 id="about-title">Learning.<br>Building.<br><span>Shipping_</span></h1>
         <p class="hero-description">Saya <strong>Achmad Rifaldi</strong> — mahasiswa Artificial Intelligence dan self-taught builder yang fokus pada AI tooling, automation, dan software development.</p>
         <p class="hero-tagline"><span class="prompt-mark">&gt;</span> <span class="typed-text" aria-hidden="true"></span><span class="sr-only">Belajar dengan membangun, lalu membagikan hasilnya.</span><i class="terminal-cursor" aria-hidden="true"></i></p>
         <div class="hero-actions">
@@ -298,12 +299,13 @@
       </div>
     </section>
 
-    <section class="about" id="tentang">
-      <div class="section-shell about-grid">
-        <div class="about-heading reveal">
-          <p class="section-kicker">PROFILE / ABOUT</p>
-          <h2>Curious by default.<br>Practical by<br><span>choice_</span></h2>
-          <pre class="about-ascii" aria-hidden="true">       .--------.
+    <section class="skills" id="skills" aria-labelledby="skills-title">
+      <div class="section-shell">
+        <div class="about-grid">
+          <div class="about-heading reveal">
+            <p class="section-kicker">PROFILE / SKILLS</p>
+            <h2>Curious by default.<br>Practical by<br><span>choice_</span></h2>
+            <pre class="about-ascii" aria-hidden="true">       .--------.
       /  .------.  \
      |  /  .--.  \  |
      |  |  |  |  |  |
@@ -313,56 +315,55 @@
       /_|______|_\
          |    |
         _|    |_</pre>
-        </div>
-        <div class="about-copy reveal">
-          <p class="about-lead">Cara terbaik memahami teknologi adalah membangunnya sendiri.</p>
-          <p>Saya Achmad Rifaldi, mahasiswa Artificial Intelligence di Universitas Cakrawala. Saya fokus membangun AI tooling, automation, dan software yang praktis.</p>
-          <p>Saat ini saya mengeksplorasi local-first AI apps dengan Ollama, RAG dan agent design, serta memperdalam dasar machine learning lewat proyek nyata.</p>
-          <blockquote>+------------------------------------------+
+          </div>
+          <div class="about-copy reveal">
+            <p class="about-lead">Cara terbaik memahami teknologi adalah membangunnya sendiri.</p>
+            <p>Saya Achmad Rifaldi, mahasiswa Artificial Intelligence di Universitas Cakrawala. Saya fokus membangun AI tooling, automation, dan software yang praktis.</p>
+            <p>Saat ini saya mengeksplorasi local-first AI apps dengan Ollama, RAG dan agent design, serta memperdalam dasar machine learning lewat proyek nyata.</p>
+            <blockquote>+------------------------------------------+
 | learn(); build(); ship(); repeat;         |
 +------------------------------------------+</blockquote>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="skills section-shell" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading reveal">
-        <div>
-          <p class="section-kicker">TOOLKIT / SKILLS</p>
-          <h2 id="skills-title">Skills &<br><span>tools_</span></h2>
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">TOOLKIT / SKILLS</p>
+            <h2 id="skills-title">Skills &<br><span>tools_</span></h2>
+          </div>
+          <p class="section-aside">Teknologi yang saya gunakan untuk membangun AI tooling, aplikasi web, dan software yang praktis.</p>
         </div>
-        <p class="section-aside">Teknologi yang saya gunakan untuk membangun AI tooling, aplikasi web, dan software yang praktis.</p>
-      </div>
-      <ol class="skills-grid">
-        <li class="skills-item reveal">
-          <span class="skills-number">01</span>
-          <pre class="skills-ascii" aria-hidden="true">   .-------.
+        <ol class="skills-grid">
+          <li class="skills-item reveal">
+            <span class="skills-number">01</span>
+            <pre class="skills-ascii" aria-hidden="true">   .-------.
   | [ AI ] |
   |  ___  |
   '-------'</pre>
-          <p class="skills-label">AI / MACHINE LEARNING</p>
-          <h3>Python & ML</h3>
-          <p>Analisis data, feature engineering, dan model prediktif dengan Python serta scikit-learn.</p>
-        </li>
-        <li class="skills-item reveal">
-          <span class="skills-number">02</span>
-          <pre class="skills-ascii" aria-hidden="true">   +-------+
+            <p class="skills-label">AI / MACHINE LEARNING</p>
+            <h3>Python & ML</h3>
+            <p>Analisis data, feature engineering, dan model prediktif dengan Python serta scikit-learn.</p>
+          </li>
+          <li class="skills-item reveal">
+            <span class="skills-number">02</span>
+            <pre class="skills-ascii" aria-hidden="true">   +-------+
    | { JS } |
    +-------+</pre>
-          <p class="skills-label">WEB / LOCAL-FIRST</p>
-          <h3>JavaScript & PWA</h3>
-          <p>Membangun antarmuka web, progres tersimpan lokal, dan aplikasi yang tetap berguna saat offline.</p>
-        </li>
-        <li class="skills-item reveal">
-          <span class="skills-number">03</span>
-          <pre class="skills-ascii" aria-hidden="true">   +--------+
+            <p class="skills-label">WEB / LOCAL-FIRST</p>
+            <h3>JavaScript & PWA</h3>
+            <p>Membangun antarmuka web, progres tersimpan lokal, dan aplikasi yang tetap berguna saat offline.</p>
+          </li>
+          <li class="skills-item reveal">
+            <span class="skills-number">03</span>
+            <pre class="skills-ascii" aria-hidden="true">   +--------+
    | >_ LLM |
    +--------+</pre>
-          <p class="skills-label">AI TOOLING / WORKFLOW</p>
-          <h3>LLM & Automation</h3>
-          <p>Membangun alur LLM, RAG, dan Ollama, didukung Git, GitHub, serta VS Code.</p>
-        </li>
-      </ol>
+            <p class="skills-label">AI TOOLING / WORKFLOW</p>
+            <h3>LLM & Automation</h3>
+            <p>Membangun alur LLM, RAG, dan Ollama, didukung Git, GitHub, serta VS Code.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="contact" id="kontak">

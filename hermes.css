@@ -785,11 +785,16 @@ textarea:focus-visible {
   transform: translate(3px, -3px);
 }
 
-.about {
-  padding-block: 122px;
+.skills {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--surface);
+}
+
+.skills .section-heading {
+  margin-top: clamp(72px, 8vw, 120px);
+  padding-top: clamp(58px, 6vw, 90px);
+  border-top: 1px solid var(--line);
 }
 
 .about-grid {
@@ -1409,8 +1414,7 @@ textarea:focus-visible {
   }
 
   .work,
-  .skills,
-  .about {
+  .skills {
     padding-block: 88px;
   }
 
