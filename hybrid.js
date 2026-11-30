@@ -446,6 +446,99 @@ document.addEventListener("keydown", (event) => {
 const heroTerminal = document.querySelector(".hero-terminal");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const matrixCanvas = document.querySelector("#matrix-rain");
+const matrixContext = matrixCanvas.getContext("2d");
+const matrixGlyphs = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+-=[]{};:,.?/\\|<>";
+let matrixColumns = [];
+let matrixFrameId = 0;
+let matrixLastTime = 0;
+let matrixWidth = 0;
+let matrixHeight = 0;
+let matrixRows = 0;
+let matrixCellWidth = 7;
+let matrixCellHeight = 9;
+
+function randomMatrixGlyph() {
+  return matrixGlyphs[Math.floor(Math.random() * matrixGlyphs.length)];
+}
+
+function createMatrixColumn(initial = false) {
+  const length = 5 + Math.floor(Math.random() * 9);
+  return {
+    y: initial ? Math.random() * (matrixRows + length) : -Math.random() * matrixRows * 0.6 - length,
+    speed: 2.5 + Math.random() * 5,
+    length,
+    glyphs: Array.from({ length }, randomMatrixGlyph)
+  };
+}
+
+function resizeMatrix() {
+  const bounds = matrixCanvas.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  matrixWidth = bounds.width;
+  matrixHeight = bounds.height;
+  matrixCanvas.width = Math.round(matrixWidth * pixelRatio);
+  matrixCanvas.height = Math.round(matrixHeight * pixelRatio);
+  matrixContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+  const fontSize = matrixWidth < 420 ? 6 : 7;
+  matrixContext.font = `${fontSize}px ${getComputedStyle(root).getPropertyValue("--mono")}`;
+  matrixCellWidth = Math.max(5, matrixContext.measureText("M").width);
+  matrixCellHeight = fontSize * 1.25;
+  matrixRows = Math.ceil(matrixHeight / matrixCellHeight);
+  matrixColumns = Array.from({ length: Math.ceil(matrixWidth / matrixCellWidth) }, () => createMatrixColumn(true));
+}
+
+function drawMatrix(time, freeze = false) {
+  if (!matrixColumns.length) return;
+
+  const delta = freeze ? 0 : Math.min((time - matrixLastTime) / 1000 || 0, 0.08);
+  matrixLastTime = time;
+  matrixContext.clearRect(0, 0, matrixWidth, matrixHeight);
+
+  matrixColumns.forEach((column, columnIndex) => {
+    if (!freeze) {
+      column.y += column.speed * delta;
+      if (column.y - column.length > matrixRows) Object.assign(column, createMatrixColumn());
+    }
+
+    for (let offset = 0; offset < column.length; offset += 1) {
+      const row = Math.floor(column.y) - offset;
+      if (row < 0 || row >= matrixRows) continue;
+      if (Math.random() < 0.08) column.glyphs[offset] = randomMatrixGlyph();
+
+      const strength = 1 - offset / column.length;
+      matrixContext.fillStyle = offset === 0
+        ? "rgba(225, 230, 255, 0.95)"
+        : `rgba(99, 119, 255, ${(0.18 + strength * 0.68).toFixed(3)})`;
+      matrixContext.fillText(column.glyphs[offset], columnIndex * matrixCellWidth, (row + 1) * matrixCellHeight - 2);
+    }
+  });
+}
+
+function animateMatrix(time) {
+  if (time - matrixLastTime >= 55) drawMatrix(time);
+  matrixFrameId = window.requestAnimationFrame(animateMatrix);
+}
+
+function startMatrix() {
+  window.cancelAnimationFrame(matrixFrameId);
+  resizeMatrix();
+  matrixLastTime = performance.now();
+  drawMatrix(matrixLastTime, true);
+  if (!reducedMotion.matches) matrixFrameId = window.requestAnimationFrame(animateMatrix);
+}
+
+new ResizeObserver(() => {
+  resizeMatrix();
+  if (reducedMotion.matches) drawMatrix(performance.now(), true);
+}).observe(matrixCanvas);
+
+reducedMotion.addEventListener("change", startMatrix);
+startMatrix();
+
 if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches) {
   window.addEventListener("pointermove", (event) => {
     const x = (event.clientX / window.innerWidth - 0.5) * 8;

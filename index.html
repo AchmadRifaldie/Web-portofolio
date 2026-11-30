@@ -79,25 +79,7 @@
           <div class="terminal-content">
             <div class="ascii-rays" aria-hidden="true"></div>
             <p class="terminal-path"><span class="prompt-mark">$</span> ./rifaldi --render ASCII ArtStyle</p>
-            <pre class="oracle-ascii" aria-hidden="true">
-               +--+--+--+--+--+
-               |  |  |  |  |  |
-          +----+--+--+--+--+--+----+
-          |                       |
-          |    .---------------.   |
-          |    |     CPU       |   |
-     +----+----+---------------+----+----+
-     |    |    |    AI / DATA    |    |    |
-  +--+----+----+---------------+----+----+--+
-  |  |    |    |     01 / 10     |    |    |  |
-  +--+----+----+---------------+----+----+--+
-     |    |    |     [ CORE ]    |    |    |
-     +----+----+---------------+----+----+
-          |    '---------------'   |
-          +----+--+--+--+--+--+----+
-               |  |  |  |  |  |
-               +--+--+--+--+--+
-            </pre>
+            <canvas class="matrix-rain" id="matrix-rain" width="640" height="220" aria-hidden="true">Aliran data acak</canvas>
             <div class="terminal-result"><span>[ OK ]</span> portfolio_rendered</div>
             <div class="terminal-meta"><span>LAYOUT .... HYBRID</span><span>RENDER .... ASCII</span><span>MODE ...... BUILD & SHIP</span></div>
           </div>
@@ -301,31 +283,6 @@
 
     <section class="skills" id="skills" aria-labelledby="skills-title">
       <div class="section-shell">
-        <div class="about-grid">
-          <div class="about-heading reveal">
-            <p class="section-kicker">PROFILE / SKILLS</p>
-            <h2>Curious by default.<br>Practical by<br><span>choice_</span></h2>
-            <pre class="about-ascii" aria-hidden="true">       .--------.
-      /  .------.  \
-     |  /  .--.  \  |
-     |  |  |  |  |  |
-      \  \  '--'  /  /
-       '--------'
-       /|      |\
-      /_|______|_\
-         |    |
-        _|    |_</pre>
-          </div>
-          <div class="about-copy reveal">
-            <p class="about-lead">Cara terbaik memahami teknologi adalah membangunnya sendiri.</p>
-            <p>Saya Achmad Rifaldi, mahasiswa Artificial Intelligence di Universitas Cakrawala. Saya fokus membangun AI tooling, automation, dan software yang praktis.</p>
-            <p>Saat ini saya mengeksplorasi local-first AI apps dengan Ollama, RAG dan agent design, serta memperdalam dasar machine learning lewat proyek nyata.</p>
-            <blockquote>+------------------------------------------+
-| learn(); build(); ship(); repeat;         |
-+------------------------------------------+</blockquote>
-          </div>
-        </div>
-
         <div class="section-heading reveal">
           <div>
             <p class="section-kicker">TOOLKIT / SKILLS</p>
@@ -360,7 +317,37 @@
    +--------+</pre>
             <p class="skills-label">AI TOOLING / WORKFLOW</p>
             <h3>LLM & Automation</h3>
-            <p>Membangun alur LLM, RAG, dan Ollama, didukung Git, GitHub, serta VS Code.</p>
+            <p>Membangun aplikasi LLM, RAG, dan agent dengan Ollama, LangChain, serta vector database.</p>
+          </li>
+          <li class="skills-item reveal">
+            <span class="skills-number">04</span>
+            <pre class="skills-ascii" aria-hidden="true">   .-------.
+   | 0101  |
+   | [SQL] |
+   '-------'</pre>
+            <p class="skills-label">DATA / ANALYTICS</p>
+            <h3>Data Analysis & SQL</h3>
+            <p>Membersihkan, menganalisis, dan memvisualisasikan data dengan pandas, NumPy, SQL, Matplotlib, dan Seaborn.</p>
+          </li>
+          <li class="skills-item reveal">
+            <span class="skills-number">05</span>
+            <pre class="skills-ascii" aria-hidden="true">   .-------.
+   |  NN   |
+   | /\/\  |
+   '-------'</pre>
+            <p class="skills-label">DEEP LEARNING</p>
+            <h3>Neural Networks</h3>
+            <p>Membangun dan mengevaluasi model deep learning dengan PyTorch atau TensorFlow untuk data terstruktur, gambar, dan teks.</p>
+          </li>
+          <li class="skills-item reveal">
+            <span class="skills-number">06</span>
+            <pre class="skills-ascii" aria-hidden="true">   +--------+
+   | >_ CI  |
+   | DEPLOY |
+   +--------+</pre>
+            <p class="skills-label">MLOPS / ENGINEERING</p>
+            <h3>MLOps & Deployment</h3>
+            <p>Menjalankan model di produksi dengan Docker, Git, GitHub Actions, cloud deployment, monitoring, dan versioning.</p>
           </li>
         </ol>
       </div>
