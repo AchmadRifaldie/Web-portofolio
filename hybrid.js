@@ -192,7 +192,7 @@ function updateProjectNavigation() {
 
 function updateProjectCarousel(reset = false) {
   const visibleProjects = getVisibleProjects();
-  const columns = Math.min(getVisibleProjectLimit(), visibleProjects.length) || 1;
+  const columns = getVisibleProjectLimit();
   const gap = Number.parseFloat(window.getComputedStyle(projectGrid).columnGap) || 0;
   const width = projectCarousel.clientWidth;
 
