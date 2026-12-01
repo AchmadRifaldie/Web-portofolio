@@ -509,6 +509,18 @@ textarea:focus-visible {
   padding-block: 122px;
 }
 
+.work.section-shell {
+  --text: #11142b;
+  --muted: #5b5e70;
+  --line: rgba(17, 20, 43, 0.18);
+  --surface: #fff;
+  --paper: #11142b;
+  width: 100%;
+  padding-inline: max(48px, calc((100% - 1320px) / 2));
+  color: var(--text);
+  background: #fff;
+}
+
 .section-heading {
   display: flex;
   align-items: flex-end;
@@ -785,7 +797,7 @@ textarea:focus-visible {
 .skills {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: transparent;
 }
 
 .skills-grid {
@@ -820,11 +832,13 @@ textarea:focus-visible {
   right: 26px;
   color: var(--muted);
   font-size: 8px;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
 .skills-label {
   color: var(--blue);
   font-size: 8px;
+  transition: transform 180ms ease;
 }
 
 .skills-item h3 {
@@ -833,6 +847,21 @@ textarea:focus-visible {
   font-size: 32px;
   font-weight: 400;
   letter-spacing: -0.02em;
+  transform-origin: left center;
+  transition: transform 180ms ease;
+}
+
+.skills-item:hover .skills-number {
+  color: var(--blue);
+  transform: rotate(-4deg) scale(1.08);
+}
+
+.skills-item:hover .skills-label {
+  transform: translateX(4px);
+}
+
+.skills-item:hover h3 {
+  transform: rotate(-1deg) translateX(4px);
 }
 
 .skills-item p:last-child {
@@ -1341,6 +1370,10 @@ textarea:focus-visible {
     padding-block: 88px;
   }
 
+  .work.section-shell {
+    padding-inline: 20px;
+  }
+
   .section-heading {
     display: block;
   }
@@ -1397,9 +1430,7 @@ textarea:focus-visible {
 
   .skills-item,
   .skills-item:nth-child(n) {
-    display: grid;
-    grid-template-columns: 76px 1fr;
-    column-gap: 22px;
+    display: block;
     padding: 28px 6px;
     border-right: 0;
     border-bottom: 1px solid var(--line);

@@ -348,7 +348,17 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const terminalOutput = document.querySelector("#terminal-output");
 const terminalForm = document.querySelector("#terminal-form");
 const commandInput = document.querySelector("#command-input");
+const terminalQuickActions = [...document.querySelectorAll(".terminal-quick-actions [data-command]")];
 const commandHistory = [];
+const fortunes = [
+  "Build small. Learn fast. Ship honestly.",
+  "The best debugging tool is a short walk and a fresh hypothesis.",
+  "A useful side project beats a perfect plan that never starts.",
+  "Read the error. Change one thing. Test again.",
+  "Document the why, not just the what.",
+  "Ship the smallest version that teaches you something.",
+  "Curiosity is a feature. Keep it enabled."
+];
 let historyIndex = 0;
 
 function printLine(text, className = "") {
@@ -369,7 +379,7 @@ function runCommand(rawCommand) {
 
   switch (command.toLowerCase()) {
     case "help":
-      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  date       -> current date\n  home       -> back to top\n  clear      -> clear terminal");
+      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  fortune    -> random build note\n  date       -> current date\n  home       -> back to top\n  clear      -> clear terminal");
       break;
     case "whoami":
       printLine("Achmad Rifaldi — AI student & self-taught builder\nArtificial Intelligence @ Universitas Cakrawala\nLearning by building. Focused on AI tooling, automation, and useful software.");
@@ -396,6 +406,9 @@ function runCommand(rawCommand) {
     case "contact":
       printLine("github: https://github.com/Fuckinsomnia\nstatus: open_to_collaborate");
       break;
+    case "fortune":
+      printLine(`[ fortune ${String(commandHistory.length).padStart(2, "0")} ]\n${fortunes[Math.floor(Math.random() * fortunes.length)]}`, "output-green");
+      break;
     case "date":
       printLine(new Date().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" }));
       break;
@@ -419,6 +432,14 @@ terminalForm.addEventListener("submit", (event) => {
   const command = commandInput.value;
   commandInput.value = "";
   runCommand(command);
+});
+
+terminalQuickActions.forEach((button) => {
+  button.addEventListener("click", () => {
+    runCommand(button.dataset.command);
+    commandInput.value = "";
+    commandInput.focus();
+  });
 });
 
 commandInput.addEventListener("keydown", (event) => {
