@@ -16,53 +16,53 @@ const systemTabs = [...document.querySelectorAll(".system-tab")];
 const focusStatus = document.querySelector("#focus-status");
 
 const projects = {
-  scout: {
-    category: "#1 CAMPUS · FOOTBALL DATA TOOL",
-    title: "Scout Young Player",
-    description: "CLI Python untuk membantu scout sepak bola menemukan pemain muda berbakat dari dataset FIFA 19 melalui pencarian nama, filter gabungan, sorting manual, dan komparasi pemain.",
-    challenge: "Dataset FIFA 19 berisi 18.207 pemain, sementara scouting hanya membutuhkan pemain muda berpotensi tinggi yang mudah dicari, disaring, dan dibandingkan.",
-    solution: "Memotong dataset menjadi 1.988 pemain berumur ≤21 dengan potential ≥75, memvalidasi baris saat loading, lalu membangun pencarian nama, filter gabungan, Selection Sort manual, dan slot komparasi memakai standard library Python.",
-    result: "Proyek final exam selesai dengan 1.983 pemain valid dimuat, 5 baris rusak dilewati, 19 unit test, dan alur scouting end-to-end di terminal.",
-    tags: ["Python", "CSV", "OOP", "Unit Test"],
-    repoUrl: "https://github.com/Fuckinsomnia/Scout-Young-Player"
-  },
-  codequest: {
-    category: "#2 BUILD · WEB & EDUCATION",
-    title: "CodeQuest",
-    description: "Platform belajar coding gratis berbahasa Indonesia dengan alur Learn → Practice → Build, editor yang berjalan di perangkat, dan progres yang tersimpan lokal.",
-    challenge: "Materi coding sering tersebar, mengharuskan akun, atau bergantung pada koneksi. Tujuannya adalah membuat pengalaman belajar mandiri yang tetap berjalan dari browser dan HP.",
-    solution: "Membangun 61 kursus dan 427 pelajaran dengan editor Python, JavaScript, SQLite, HTML, dan CSS; menambahkan progres lokal, validasi latihan, guided projects, serta PWA yang dapat dipakai offline.",
-    result: "61 kursus, 427 pelajaran, 5 editor runtime, dan dukungan PWA offline dalam satu aplikasi tanpa akun, iklan, atau backend.",
-    tags: ["JavaScript", "PWA", "Local-first", "Education"],
-    liveUrl: "https://fuckinsomnia.github.io/codequest/",
-    repoUrl: "https://github.com/Fuckinsomnia/codequest"
-  },
   satellite: {
-    category: "#3 DETECT · AI & TELEMETRY",
+    category: "#1 DETECT · AI & TELEMETRY",
     title: "Satellite Anomaly Copilot",
-    description: "Copilot yang mendeteksi anomali pada telemetry satelit, menjelaskan temuan dalam bahasa sederhana, dan merekomendasikan tindakan operator.",
-    challenge: "Telemetry satelit terus-menerus menghasilkan data dalam volume besar. Membaca angka mentah secara manual membuat anomali mudah terlewat dan diagnosis membutuhkan keahlian khusus.",
-    solution: "Menggabungkan simulasi telemetry NumPy, rolling-window feature engineering dengan pandas, Isolation Forest, penjelasan IBM Granite melalui watsonx.ai, dan dashboard Streamlit.",
-    result: "Prototipe end-to-end dari data mentah hingga deteksi, penjelasan, dan rekomendasi; precision, recall, dan F1 diukur terhadap ground-truth simulasi.",
+    description: "AI copilot combining ML anomaly detection with LLM-based root-cause diagnostics to flag satellite telemetry faults and recommend operator actions.",
+    challenge: "Satellite telemetry streams generate continuous high-volume sensor data. Manually inspecting raw readings makes subtle anomalies easy to miss and slow to diagnose.",
+    solution: "Combined NumPy telemetry simulation, rolling-window feature engineering in pandas, Isolation Forest anomaly detection, IBM Granite explanations via watsonx.ai, and an interactive Streamlit dashboard.",
+    result: "Delivered an end-to-end prototype from raw telemetry ingestion to anomaly detection, root-cause explanation, and operator recommendations, evaluated with precision, recall, and F1 against simulated ground truth.",
     tags: ["Python", "scikit-learn", "Streamlit", "LLM"],
-    repoUrl: "https://github.com/Fuckinsomnia/satellite-anomaly-copilot"
+    repoUrl: "https://github.com/achmadrifaldi/satellite-anomaly-copilot"
   },
   fraud: {
-    category: "#4 CLASSIFY · MACHINE LEARNING",
+    category: "#2 CLASSIFY · MACHINE LEARNING",
     title: "Credit Card Fraud Detection",
-    description: "Solusi machine learning untuk kompetisi Kaggle Playground Series s6e11 dengan fokus pada class imbalance, pencegahan data leakage, dan ensemble model.",
-    challenge: "Dataset memiliki ketimpangan kelas ekstrem: 98,33% transaksi normal dan hanya 1,67% penipuan. Model perlu membedakan kasus langka tanpa membocorkan informasi ke fold validasi.",
-    solution: "Menerapkan target encoding out-of-fold, composite risk features, 10-fold cross-validation, serta rank averaging dari 10 LightGBM dan 10 XGBoost.",
-    result: "Public leaderboard ROC-AUC terbaik yang tercatat di README: 0.94785, dengan peringkat #584 pada iterasi shallow trees ensemble.",
+    description: "End-to-end credit card fraud detection pipeline for Kaggle Playground Series s6e11 focused on extreme class imbalance, leakage prevention, and gradient-boosted ensembles.",
+    challenge: "The dataset exhibits severe class imbalance (98.33% legitimate transactions vs. 1.67% fraud), requiring models that capture rare fraudulent patterns without leaking validation fold statistics.",
+    solution: "Implemented out-of-fold target encoding, composite risk features, 10-fold cross-validation, and rank averaging across 10 LightGBM and 10 XGBoost models.",
+    result: "Achieved a best recorded public leaderboard ROC-AUC of 0.94785 (rank #584) using a shallow-trees ensemble.",
     tags: ["Python", "LightGBM", "XGBoost", "Kaggle"],
-    repoUrl: "https://github.com/Fuckinsomnia/kaggle-credit-card-fraud-s6e11"
+    repoUrl: "https://github.com/achmadrifaldi/kaggle-credit-card-fraud-s6e11"
+  },
+  scout: {
+    category: "#3 CAMPUS · FOOTBALL DATA TOOL",
+    title: "Scout Young Player",
+    description: "Python CLI tool enabling scouts to discover emerging football talent from the FIFA 19 dataset with search, combined filtering, custom sorting, and player comparison.",
+    challenge: "The raw FIFA 19 dataset contains 18,207 players, whereas youth scouting workflows require fast discovery, filtering, and side-by-side comparison of high-potential under-21 prospects.",
+    solution: "Curated the dataset to 1,988 players aged ≤21 with potential ≥75, added row validation during CSV ingestion, and built search, multi-criteria filtering, manual Selection Sort, and comparison slots using the Python standard library.",
+    result: "Completed as a final exam project loading 1,983 valid players (safely skipping 5 malformed rows), verified by 19 automated unit tests and an end-to-end CLI scouting workflow.",
+    tags: ["Python", "CSV", "OOP", "Unit Test"],
+    repoUrl: "https://github.com/achmadrifaldi/Scout-Young-Player"
+  },
+  codequest: {
+    category: "#4 BUILD · WEB & EDUCATION",
+    title: "CodeQuest",
+    description: "Free Indonesian coding education platform built around a Learn → Practice → Build workflow, featuring in-browser code editors and offline local-first progress tracking.",
+    challenge: "Beginner coding resources are often fragmented, account-gated, or dependent on constant internet access. The goal was a self-paced learning environment that works reliably across desktop and mobile browsers.",
+    solution: "Built 61 courses and 427 lessons with in-browser Python, JavaScript, SQLite, HTML, and CSS runtimes, local progress persistence, exercise validation, guided projects, and full offline PWA support.",
+    result: "Shipped 61 courses, 427 lessons, 5 interactive code runtimes, and offline PWA capabilities in a zero-account, ad-free, backend-free web application.",
+    tags: ["JavaScript", "PWA", "Local-first", "Education"],
+    liveUrl: "https://achmadrifaldi.github.io/codequest/",
+    repoUrl: "https://github.com/achmadrifaldi/codequest"
   }
 };
 
 const focusMessages = {
-  ai: "Exploring local-first AI apps, agents, and RAG workflows.",
-  web: "Building clear, useful web experiences that work offline.",
-  data: "Learning machine learning through measurable experiments."
+  ai: "Building local-first AI tools, ML pipelines, and practical web applications.",
+  ml: "Designing reproducible ML pipelines with rigorous cross-validation and feature engineering.",
+  agents: "Developing LLM applications, RAG pipelines, and tool-using agentic workflows."
 };
 
 const themeDesigns = {
@@ -192,7 +192,7 @@ function applyTheme(themeKey, persist = true) {
 
   themeToggle.querySelector(".theme-label").textContent = config.label;
   themeToggle.querySelector(".theme-icon").textContent = config.icon;
-  themeToggle.setAttribute("aria-label", `Tema aktif: ${config.label}. Klik untuk ganti tema.`);
+  themeToggle.setAttribute("aria-label", `Active theme: ${config.label}. Click to switch theme.`);
   document.querySelector('meta[name="theme-color"]').content = config.metaColor;
 
   if (heroThemeMeta) heroThemeMeta.textContent = `THEME: ${resolved.toUpperCase()}`;
@@ -226,7 +226,7 @@ applyTheme(getCurrentTheme(), false);
 
 function setMenu(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   siteNav.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);
 }
@@ -453,9 +453,9 @@ dialog.addEventListener("click", (event) => {
 
 const typedText = document.querySelector(".typed-text");
 const phrases = [
-  "Membangun AI tooling yang praktis.",
-  "Belajar dengan kode, data, dan eksperimen.",
-  "Learn. Build. Ship. Repeat."
+  "Build to solve real problems, evaluate rigorously, and ship cleanly.",
+  "Data. Models. Shipping — from notebook experiments to working tools.",
+  "Learning by building practical ML pipelines and AI workflows."
 ];
 
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -530,10 +530,11 @@ const heroTerminalCommands = [
   "whoami",
   "skills",
   "projects",
-  "scout",
-  "codequest",
   "satellite",
   "fraud",
+  "scout",
+  "codequest",
+  "resume",
   "github",
   "contact",
   "fortune",
@@ -611,7 +612,7 @@ function runThemeCommand(rawCommand) {
 
   const resolved = resolveThemeName(arg);
   if (!resolved) {
-    printThemeLine(`unknown theme: '${command}'\nTerminal ini khusus ganti tema. Ketik 'list' atau pilih: ${themeOrder.join(", ")}.`, "output-error");
+    printThemeLine(`unknown theme: '${command}'\nThis terminal is dedicated to themes. Type 'list' or choose: ${themeOrder.join(", ")}.`, "output-error");
     return;
   }
 
@@ -629,23 +630,26 @@ function runCommand(rawCommand) {
 
   switch (command.toLowerCase()) {
     case "help":
-      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  fortune    -> random build note\n  date       -> current date\n  themes     -> jump to Theme Studio\n  clear      -> clear terminal");
+      printLine("available commands:\n  whoami     -> about me\n  skills     -> core toolkit\n  projects   -> selected work (01-04)\n  satellite  -> open Satellite Anomaly Copilot case study\n  fraud      -> open Credit Card Fraud Detection case study\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  resume     -> resume & LinkedIn info\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  fortune    -> random engineering note\n  date       -> current date\n  themes     -> jump to Theme Terminal\n  clear      -> clear terminal");
       break;
     case "themes":
     case "theme":
       document.querySelector("#terminal")?.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
       });
-      printLine("[ jumping to ./themes studio ]", "output-green");
+      printLine("[ jumping to ./themes terminal ]", "output-green");
       break;
     case "whoami":
-      printLine("Achmad Rifaldi — AI student & self-taught builder\nArtificial Intelligence @ Universitas Cakrawala\nLearning by building. Focused on AI tooling, automation, and useful software.");
+      printLine("Achmad Rifaldi — Artificial Intelligence undergraduate\nUniversitas Cakrawala · AI · ML · Data Science\nBuilding machine learning models, LLM/agentic workflows, and data-driven software.");
       break;
     case "skills":
-      printLine("AI / ML ..... [python] [scikit-learn]\nWEB ......... [javascript] [pwa]\nAI TOOLING .. [llm] [rag] [ollama]\nWORKFLOW .... [git] [github] [vscode]");
+      printLine("AI / ML ....... [python] [scikit-learn] [lightgbm] [xgboost]\nDATA / SQL .... [pandas] [numpy] [sql] [matplotlib] [seaborn]\nAI TOOLING .... [llm] [rag] [ollama] [langchain]\nENGINEERING ... [python-oop] [unit-test] [javascript] [pwa]\nMLOPS ......... [docker] [git] [github-actions]");
       break;
     case "projects":
-      printLine("01_scout ............. football scouting CLI\n02_codequest ......... local-first coding education\n03_satellite ......... telemetry anomaly copilot\n04_fraud ............. credit card fraud detection");
+      printLine("01_satellite ......... satellite telemetry anomaly copilot (AI)\n02_fraud ............. credit card fraud detection ensemble (DATA)\n03_scout ............. FIFA 19 youth scouting CLI (DATA)\n04_codequest ......... local-first coding education PWA (WEB)");
+      break;
+    case "resume":
+      printLine("Resume PDF is currently being updated.\nLinkedIn: https://www.linkedin.com/in/achmadrifaldii/\nEmail:    Achmadrifaldi313@gmail.com", "output-green");
       break;
     case "scout":
     case "codequest":
@@ -657,17 +661,17 @@ function runCommand(rawCommand) {
       break;
     }
     case "github":
-      printLine("[ opening github.com/Fuckinsomnia ]", "output-green");
-      window.open("https://github.com/Fuckinsomnia", "_blank", "noopener,noreferrer");
+      printLine("[ opening github.com/achmadrifaldi ]", "output-green");
+      window.open("https://github.com/achmadrifaldi", "_blank", "noopener,noreferrer");
       break;
     case "contact":
-      printLine("github: https://github.com/Fuckinsomnia\nstatus: open_to_collaborate");
+      printLine("github:   https://github.com/achmadrifaldi\nlinkedin: https://www.linkedin.com/in/achmadrifaldii/\nemail:    Achmadrifaldi313@gmail.com\nstatus:   open_to_work (AI / ML / Data)");
       break;
     case "fortune":
       printLine(`[ fortune ${String(commandHistory.length).padStart(2, "0")} ]\n${fortunes[Math.floor(Math.random() * fortunes.length)]}`, "output-green");
       break;
     case "date":
-      printLine(new Date().toLocaleString("id-ID", { dateStyle: "full", timeStyle: "short" }));
+      printLine(new Date().toLocaleString("en-US", { dateStyle: "full", timeStyle: "short" }));
       break;
     case "home":
       window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
