@@ -1,4 +1,6 @@
-:root {
+:root,
+:root[data-theme="hermes"],
+:root[data-theme="dark"] {
   --bg: #0a0d24;
   --bg-deep: #080b1c;
   --surface: #101631;
@@ -10,14 +12,43 @@
   --paper: #f2f2f2;
   --ink: #0000e6;
   --art: #f2f2f2;
+  --grid-line: rgba(27, 27, 255, 0.045);
+  --work-bg: #ffffff;
+  --work-text: #11142b;
+  --work-muted: #5b5e70;
+  --work-line: rgba(17, 20, 43, 0.18);
+  --work-surface: #ffffff;
+  --work-paper: #11142b;
+  --visual-ai: #0000e6;
+  --visual-web: #1515c9;
+  --visual-data: #2316b8;
+  --contact-bg: var(--blue-strong);
+  --contact-text: #ffffff;
+  --terminal-bg: #080b1c;
+  --terminal-panel: #101631;
+  --terminal-bar: #060914;
+  --terminal-text: #f2f2f2;
+  --terminal-muted: #8f96b0;
+  --terminal-line: rgba(242, 242, 242, 0.16);
+  --terminal-accent: #8fa7ff;
+  --terminal-cmd: #72e6d4;
+  --terminal-error: #ffc66d;
+  --terminal-shadow: 10px 10px 0 rgba(27, 27, 255, 0.18);
+  --terminal-status-text: #ffffff;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --radius-btn: 3px 0 0 3px;
+  --radius-card: 3px;
+  --radius-terminal: 0px;
   --shell: min(1320px, calc(100% - 96px));
   color-scheme: dark;
-  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
 }
 
+:root[data-theme="paper"],
 :root[data-theme="light"] {
   --bg: #f0efe8;
   --bg-deep: #e7e5dc;
@@ -30,6 +61,292 @@
   --paper: #11142b;
   --ink: #f7f6ef;
   --art: #11142b;
+  --grid-line: rgba(21, 21, 223, 0.045);
+  --work-bg: #ffffff;
+  --work-text: #11142b;
+  --work-muted: #5b5e70;
+  --work-line: rgba(17, 20, 43, 0.18);
+  --work-surface: #ffffff;
+  --work-paper: #11142b;
+  --visual-ai: #0000e6;
+  --visual-web: #1515c9;
+  --visual-data: #2316b8;
+  --contact-bg: #0000e6;
+  --contact-text: #ffffff;
+  --terminal-bg: #0b0f22;
+  --terminal-panel: #131936;
+  --terminal-bar: #070a18;
+  --terminal-text: #f2f2f2;
+  --terminal-muted: #8f96b0;
+  --terminal-line: rgba(242, 242, 242, 0.16);
+  --terminal-accent: #8fa7ff;
+  --terminal-cmd: #72e6d4;
+  --terminal-error: #ffc66d;
+  --terminal-shadow: 10px 10px 0 rgba(21, 21, 223, 0.15);
+  --terminal-status-text: #ffffff;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --radius-btn: 3px 0 0 3px;
+  --radius-card: 3px;
+  --radius-terminal: 0px;
+  color-scheme: light;
+}
+
+:root[data-theme="matrix"] {
+  --bg: #040a06;
+  --bg-deep: #020604;
+  --surface: #09160d;
+  --text: #d7ffe4;
+  --muted: #6ea880;
+  --line: rgba(0, 255, 102, 0.22);
+  --blue: #00ff66;
+  --blue-strong: #00a844;
+  --paper: #00ff66;
+  --ink: #031208;
+  --art: #00ff66;
+  --grid-line: rgba(0, 255, 102, 0.06);
+  --work-bg: #07120a;
+  --work-text: #d7ffe4;
+  --work-muted: #72ad85;
+  --work-line: rgba(0, 255, 102, 0.22);
+  --work-surface: #0b1c10;
+  --work-paper: #00ff66;
+  --visual-ai: #062814;
+  --visual-web: #08331a;
+  --visual-data: #052110;
+  --contact-bg: #061c0e;
+  --contact-text: #d7ffe4;
+  --terminal-bg: #020804;
+  --terminal-panel: #07170c;
+  --terminal-bar: #010502;
+  --terminal-text: #c9ffd9;
+  --terminal-muted: #5c996e;
+  --terminal-line: rgba(0, 255, 102, 0.24);
+  --terminal-accent: #00ff66;
+  --terminal-cmd: #7dffb3;
+  --terminal-error: #ffcf5c;
+  --terminal-shadow: 0 0 28px rgba(0, 255, 102, 0.16), 8px 8px 0 rgba(0, 255, 102, 0.2);
+  --terminal-status-text: #021207;
+  --font-display: "JetBrains Mono", "Cascadia Code", monospace;
+  --font-body: "JetBrains Mono", "Manrope", monospace;
+  --radius-btn: 0px;
+  --radius-card: 0px;
+  --radius-terminal: 0px;
+  color-scheme: dark;
+}
+
+:root[data-theme="sunset"] {
+  --bg: #13091f;
+  --bg-deep: #0c0514;
+  --surface: #201033;
+  --text: #fff2fb;
+  --muted: #c2a0d4;
+  --line: rgba(255, 110, 199, 0.24);
+  --blue: #ff2e88;
+  --blue-strong: #c81d77;
+  --paper: #ffb84d;
+  --ink: #1a0726;
+  --art: #ff70b8;
+  --grid-line: rgba(255, 46, 136, 0.075);
+  --work-bg: #1b0d2c;
+  --work-text: #fff2fb;
+  --work-muted: #c2a0d4;
+  --work-line: rgba(255, 110, 199, 0.24);
+  --work-surface: #26133d;
+  --work-paper: #ffb84d;
+  --visual-ai: #6c1d7a;
+  --visual-web: #8e1d67;
+  --visual-data: #4c1d7a;
+  --contact-bg: linear-gradient(135deg, #b5177c 0%, #5c197a 100%);
+  --contact-text: #ffffff;
+  --terminal-bg: #0f0719;
+  --terminal-panel: #1d0e2f;
+  --terminal-bar: #0a0411;
+  --terminal-text: #fff0f8;
+  --terminal-muted: #b38ec9;
+  --terminal-line: rgba(255, 46, 136, 0.28);
+  --terminal-accent: #ff6eb4;
+  --terminal-cmd: #ffb84d;
+  --terminal-error: #ff8070;
+  --terminal-shadow: 0 18px 42px rgba(255, 46, 136, 0.2), 8px 8px 0 rgba(255, 184, 77, 0.25);
+  --terminal-status-text: #ffffff;
+  --font-display: "Space Grotesk", "Oswald", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --radius-btn: 999px;
+  --radius-card: 14px;
+  --radius-terminal: 12px;
+  color-scheme: dark;
+}
+
+:root[data-theme="brutalist"] {
+  --bg: #f6f4eb;
+  --bg-deep: #ece8d8;
+  --surface: #fffdf7;
+  --text: #0e0e0e;
+  --muted: #424242;
+  --line: #0e0e0e;
+  --blue: #ff4d00;
+  --blue-strong: #0e0e0e;
+  --paper: #ffe600;
+  --ink: #0e0e0e;
+  --art: #0e0e0e;
+  --grid-line: rgba(14, 14, 14, 0.065);
+  --work-bg: #ffe600;
+  --work-text: #0e0e0e;
+  --work-muted: #262626;
+  --work-line: #0e0e0e;
+  --work-surface: #fffdf7;
+  --work-paper: #0e0e0e;
+  --visual-ai: #0e0e0e;
+  --visual-web: #ff4d00;
+  --visual-data: #1b1b1b;
+  --contact-bg: #ff4d00;
+  --contact-text: #ffffff;
+  --terminal-bg: #111111;
+  --terminal-panel: #1f1f1f;
+  --terminal-bar: #0a0a0a;
+  --terminal-text: #f6f4eb;
+  --terminal-muted: #b5b0a1;
+  --terminal-line: rgba(255, 230, 0, 0.3);
+  --terminal-accent: #ffe600;
+  --terminal-cmd: #ff7b47;
+  --terminal-error: #ff5c5c;
+  --terminal-shadow: 10px 10px 0 #0e0e0e;
+  --terminal-status-text: #0e0e0e;
+  --font-display: "Space Grotesk", "Oswald", sans-serif;
+  --font-body: "Space Grotesk", "Manrope", sans-serif;
+  --radius-btn: 0px;
+  --radius-card: 0px;
+  --radius-terminal: 0px;
+  color-scheme: light;
+}
+
+:root[data-theme="glass"] {
+  --bg: #0b1120;
+  --bg-deep: #070c18;
+  --surface: rgba(255, 255, 255, 0.08);
+  --text: #f1f5f9;
+  --muted: #b0c4de;
+  --line: rgba(255, 255, 255, 0.2);
+  --blue: #38bdf8;
+  --blue-strong: #0284c7;
+  --paper: rgba(255, 255, 255, 0.92);
+  --ink: #0b1120;
+  --art: #e0f2fe;
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --work-bg: rgba(15, 23, 42, 0.55);
+  --work-text: #f1f5f9;
+  --work-muted: #b0c4de;
+  --work-line: rgba(255, 255, 255, 0.18);
+  --work-surface: rgba(255, 255, 255, 0.08);
+  --work-paper: #ffffff;
+  --visual-ai: rgba(56, 189, 248, 0.18);
+  --visual-web: rgba(129, 140, 248, 0.2);
+  --visual-data: rgba(168, 85, 247, 0.18);
+  --contact-bg: linear-gradient(135deg, rgba(14, 165, 233, 0.28) 0%, rgba(99, 102, 241, 0.28) 100%);
+  --contact-text: #f8fafc;
+  --terminal-bg: rgba(15, 23, 42, 0.58);
+  --terminal-panel: rgba(255, 255, 255, 0.08);
+  --terminal-bar: rgba(15, 23, 42, 0.48);
+  --terminal-text: #f8fafc;
+  --terminal-muted: #94a3b8;
+  --terminal-line: rgba(255, 255, 255, 0.18);
+  --terminal-accent: #38bdf8;
+  --terminal-cmd: #67e8f9;
+  --terminal-error: #fca5a5;
+  --terminal-shadow: 0 24px 60px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --terminal-status-text: #082f49;
+  --font-display: "Space Grotesk", "Manrope", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --radius-btn: 999px;
+  --radius-card: 18px;
+  --radius-terminal: 18px;
+  color-scheme: dark;
+}
+
+:root[data-theme="win95"] {
+  --bg: #008080;
+  --bg-deep: #006b6b;
+  --surface: #c0c0c0;
+  --text: #000000;
+  --muted: #262626;
+  --line: #808080;
+  --blue: #000080;
+  --blue-strong: #000080;
+  --paper: #c0c0c0;
+  --ink: #000000;
+  --art: #000000;
+  --grid-line: transparent;
+  --work-bg: #c0c0c0;
+  --work-text: #000000;
+  --work-muted: #2e2e2e;
+  --work-line: #808080;
+  --work-surface: #dfdfdf;
+  --work-paper: #000080;
+  --visual-ai: #000080;
+  --visual-web: #005858;
+  --visual-data: #1a1a66;
+  --contact-bg: #000080;
+  --contact-text: #ffffff;
+  --terminal-bg: #000000;
+  --terminal-panel: #000080;
+  --terminal-bar: #c0c0c0;
+  --terminal-text: #c0c0c0;
+  --terminal-muted: #909090;
+  --terminal-line: #808080;
+  --terminal-accent: #ffffff;
+  --terminal-cmd: #00ff00;
+  --terminal-error: #ffff00;
+  --terminal-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  --terminal-status-text: #000000;
+  --font-display: "Tahoma", "MS Sans Serif", "Segoe UI", sans-serif;
+  --font-body: "Tahoma", "MS Sans Serif", "Segoe UI", sans-serif;
+  --radius-btn: 0px;
+  --radius-card: 0px;
+  --radius-terminal: 0px;
+  color-scheme: light;
+}
+
+:root[data-theme="mono"] {
+  --bg: #fafafa;
+  --bg-deep: #f2f2f2;
+  --surface: #ffffff;
+  --text: #0a0a0a;
+  --muted: #666666;
+  --line: rgba(10, 10, 10, 0.14);
+  --blue: #0a0a0a;
+  --blue-strong: #171717;
+  --paper: #0a0a0a;
+  --ink: #fafafa;
+  --art: #0a0a0a;
+  --grid-line: transparent;
+  --work-bg: #f4f4f4;
+  --work-text: #0a0a0a;
+  --work-muted: #595959;
+  --work-line: rgba(10, 10, 10, 0.14);
+  --work-surface: #ffffff;
+  --work-paper: #0a0a0a;
+  --visual-ai: #111111;
+  --visual-web: #1c1c1c;
+  --visual-data: #0d0d0d;
+  --contact-bg: #0a0a0a;
+  --contact-text: #fafafa;
+  --terminal-bg: #0f0f0f;
+  --terminal-panel: #191919;
+  --terminal-bar: #141414;
+  --terminal-text: #f5f5f5;
+  --terminal-muted: #8a8a8a;
+  --terminal-line: rgba(255, 255, 255, 0.14);
+  --terminal-accent: #ffffff;
+  --terminal-cmd: #d4d4d4;
+  --terminal-error: #a3a3a3;
+  --terminal-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  --terminal-status-text: #fafafa;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --radius-btn: 2px;
+  --radius-card: 2px;
+  --radius-terminal: 4px;
   color-scheme: light;
 }
 
@@ -320,7 +637,7 @@ textarea:focus-visible {
 .section-heading h2,
 .contact-copy h2,
 .project-dialog h2 {
-  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-family: var(--font-display);
   font-weight: 300;
   letter-spacing: -0.025em;
 }
@@ -365,13 +682,13 @@ textarea:focus-visible {
   gap: 20px;
   padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: 3px 0 0 3px;
+  border-radius: var(--radius-btn);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, color 160ms ease;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, color 160ms ease, border-radius 220ms ease;
 }
 
 .button:hover {
@@ -510,15 +827,16 @@ textarea:focus-visible {
 }
 
 .work.section-shell {
-  --text: #11142b;
-  --muted: #5b5e70;
-  --line: rgba(17, 20, 43, 0.18);
-  --surface: #fff;
-  --paper: #11142b;
+  --text: var(--work-text);
+  --muted: var(--work-muted);
+  --line: var(--work-line);
+  --surface: var(--work-surface);
+  --paper: var(--work-paper);
   width: 100%;
   padding-inline: max(48px, calc((100% - 1320px) / 2));
   color: var(--text);
-  background: #fff;
+  background: var(--work-bg);
+  transition: background 240ms ease, color 240ms ease;
 }
 
 .section-heading {
@@ -682,11 +1000,12 @@ textarea:focus-visible {
   overflow: hidden;
   padding: 0;
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--radius-card);
   color: #f2f2f2;
-  background: var(--blue-strong);
+  background: var(--visual-ai);
   cursor: pointer;
   isolation: isolate;
+  transition: border-radius 220ms ease, background 220ms ease, box-shadow 220ms ease;
 }
 
 .project-visual::after {
@@ -874,8 +1193,9 @@ textarea:focus-visible {
 
 .contact {
   padding-block: 104px;
-  color: #fff;
-  background: var(--blue-strong);
+  color: var(--contact-text);
+  background: var(--contact-bg);
+  transition: background 240ms ease, color 240ms ease;
 }
 
 .contact-grid {

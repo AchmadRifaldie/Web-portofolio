@@ -65,23 +65,164 @@ const focusMessages = {
   data: "Learning machine learning through measurable experiments."
 };
 
-function updateThemeButton() {
-  const light = root.dataset.theme === "light";
-  themeToggle.querySelector(".theme-label").textContent = light ? "Dark" : "Light";
-  themeToggle.querySelector(".theme-icon").textContent = light ? "☾" : "☼";
-  themeToggle.setAttribute("aria-pressed", String(light));
-  document.querySelector('meta[name="theme-color"]').content = light ? "#f0efe8" : "#0a0d24";
+const themeDesigns = {
+  hermes: {
+    label: "Hermes",
+    icon: "◈",
+    metaColor: "#0a0d24",
+    description: "Dark navy + cobalt blueprint editorial (default)",
+    matrixHead: "rgba(225, 230, 255, 0.95)",
+    matrixTail: [99, 119, 255]
+  },
+  paper: {
+    label: "Paper",
+    icon: "☼",
+    metaColor: "#f0efe8",
+    description: "Warm Swiss paper light editorial",
+    matrixHead: "rgba(225, 230, 255, 0.95)",
+    matrixTail: [99, 119, 255]
+  },
+  matrix: {
+    label: "Matrix",
+    icon: "⌘",
+    metaColor: "#040a06",
+    description: "CRT phosphor green hacker terminal + scanlines",
+    matrixHead: "rgba(215, 255, 228, 0.96)",
+    matrixTail: [0, 255, 102]
+  },
+  sunset: {
+    label: "Sunset",
+    icon: "✦",
+    metaColor: "#13091f",
+    description: "Synthwave neon magenta-amber + rounded UI",
+    matrixHead: "rgba(255, 235, 200, 0.96)",
+    matrixTail: [255, 46, 136]
+  },
+  brutalist: {
+    label: "Brutalist",
+    icon: "■",
+    metaColor: "#f6f4eb",
+    description: "Neo-brutalist acid print + bold black borders",
+    matrixHead: "rgba(255, 230, 0, 0.96)",
+    matrixTail: [255, 77, 0]
+  },
+  glass: {
+    label: "Glass",
+    icon: "◇",
+    metaColor: "#0b1120",
+    description: "Glassmorphism frosted panels + luminous aurora mesh",
+    matrixHead: "rgba(224, 242, 254, 0.95)",
+    matrixTail: [56, 189, 248]
+  },
+  win95: {
+    label: "Win95",
+    icon: "⊞",
+    metaColor: "#008080",
+    description: "Retro Windows 95 teal desktop + 3D beveled chrome",
+    matrixHead: "rgba(255, 255, 255, 0.95)",
+    matrixTail: [0, 255, 0]
+  },
+  mono: {
+    label: "Mono",
+    icon: "◐",
+    metaColor: "#fafafa",
+    description: "Minimalist monochrome black & white editorial",
+    matrixHead: "rgba(255, 255, 255, 0.95)",
+    matrixTail: [175, 175, 175]
+  }
+};
+
+const themeOrder = Object.keys(themeDesigns);
+const themeAliases = {
+  dark: "hermes",
+  default: "hermes",
+  cobalt: "hermes",
+  light: "paper",
+  swiss: "paper",
+  clean: "paper",
+  hacker: "matrix",
+  crt: "matrix",
+  green: "matrix",
+  synthwave: "sunset",
+  neon: "sunset",
+  vapor: "sunset",
+  cyber: "sunset",
+  brutal: "brutalist",
+  acid: "brutalist",
+  print: "brutalist",
+  glassmorphism: "glass",
+  frosted: "glass",
+  aurora: "glass",
+  windows95: "win95",
+  w95: "win95",
+  retro: "win95",
+  classic: "win95",
+  monochrome: "mono",
+  minimal: "mono",
+  minimalist: "mono",
+  bw: "mono"
+};
+
+const themeChips = [...document.querySelectorAll(".theme-chip[data-theme-pick]")];
+const heroThemeMeta = document.querySelector("#hero-theme-meta");
+const terminalThemeBadge = document.querySelector("#terminal-theme-badge");
+const terminalStatusMode = document.querySelector("#terminal-status-mode");
+
+function resolveThemeName(rawName) {
+  if (!rawName) return null;
+  const normalized = rawName.trim().toLowerCase();
+  const mapped = themeAliases[normalized] || normalized;
+  return themeDesigns[mapped] ? mapped : null;
+}
+
+function getCurrentTheme() {
+  return resolveThemeName(root.dataset.theme) || "hermes";
+}
+
+function applyTheme(themeKey, persist = true) {
+  const resolved = resolveThemeName(themeKey) || "hermes";
+  const config = themeDesigns[resolved];
+  root.dataset.theme = resolved;
+
+  if (persist) {
+    try {
+      localStorage.setItem("portfolio-hybrid-theme", resolved);
+    } catch {}
+  }
+
+  themeToggle.querySelector(".theme-label").textContent = config.label;
+  themeToggle.querySelector(".theme-icon").textContent = config.icon;
+  themeToggle.setAttribute("aria-label", `Tema aktif: ${config.label}. Klik untuk ganti tema.`);
+  document.querySelector('meta[name="theme-color"]').content = config.metaColor;
+
+  if (heroThemeMeta) heroThemeMeta.textContent = `THEME: ${resolved.toUpperCase()}`;
+  if (terminalThemeBadge) terminalThemeBadge.textContent = `active: ${resolved}`;
+  if (terminalStatusMode) terminalStatusMode.textContent = `THEME: ${resolved.toUpperCase()}`;
+
+  themeChips.forEach((chip) => {
+    const active = chip.dataset.themePick === resolved;
+    chip.classList.toggle("active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+
+  if (typeof drawMatrix === "function" && typeof reducedMotion !== "undefined" && reducedMotion.matches) {
+    drawMatrix(performance.now(), true);
+  }
+
+  return resolved;
+}
+
+function cycleTheme(step = 1) {
+  const current = getCurrentTheme();
+  const nextIndex = (themeOrder.indexOf(current) + step + themeOrder.length) % themeOrder.length;
+  return applyTheme(themeOrder[nextIndex]);
 }
 
 themeToggle.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-  try {
-    localStorage.setItem("portfolio-hybrid-theme", root.dataset.theme);
-  } catch {}
-  updateThemeButton();
+  cycleTheme(1);
 });
 
-updateThemeButton();
+applyTheme(getCurrentTheme(), false);
 
 function setMenu(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
@@ -350,6 +491,12 @@ const terminalForm = document.querySelector("#terminal-form");
 const commandInput = document.querySelector("#command-input");
 const terminalQuickActions = [...document.querySelectorAll(".terminal-quick-actions [data-command]")];
 const commandHistory = [];
+
+const themeTerminalOutput = document.querySelector("#theme-terminal-output");
+const themeTerminalForm = document.querySelector("#theme-terminal-form");
+const themeCommandInput = document.querySelector("#theme-command-input");
+const themeHistory = [];
+
 const fortunes = [
   "Build small. Learn fast. Ship honestly.",
   "The best debugging tool is a short walk and a fresh hypothesis.",
@@ -360,13 +507,116 @@ const fortunes = [
   "Curiosity is a feature. Keep it enabled."
 ];
 let historyIndex = 0;
+let themeHistoryIndex = 0;
 
-function printLine(text, className = "") {
+function printLineTo(container, text, className = "") {
   const line = document.createElement("div");
   line.className = `output-line ${className}`.trim();
   line.textContent = text;
-  terminalOutput.appendChild(line);
-  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  container.appendChild(line);
+  container.scrollTop = container.scrollHeight;
+}
+
+function printLine(text, className = "") {
+  printLineTo(terminalOutput, text, className);
+}
+
+function printThemeLine(text, className = "") {
+  printLineTo(themeTerminalOutput, text, className);
+}
+
+const heroTerminalCommands = [
+  "help",
+  "whoami",
+  "skills",
+  "projects",
+  "scout",
+  "codequest",
+  "satellite",
+  "fraud",
+  "github",
+  "contact",
+  "fortune",
+  "date",
+  "themes",
+  "clear"
+];
+
+const themeTerminalCommands = [
+  ...themeOrder,
+  "list",
+  "next",
+  "prev",
+  "random",
+  "help",
+  "clear"
+];
+
+function printThemesList(targetPrinter = printThemeLine) {
+  const active = getCurrentTheme();
+  const rows = themeOrder.map((key) => {
+    const marker = key === active ? "*" : " ";
+    const padded = key.padEnd(10, " ");
+    return `  ${marker} ${padded} -> ${themeDesigns[key].description}`;
+  });
+  targetPrinter(`available web designs (08):\n${rows.join("\n")}\n\nusage: <name> | next | prev | random | list | clear`);
+}
+
+function runThemeCommand(rawCommand) {
+  const command = rawCommand.trim();
+  if (!command) return;
+
+  printThemeLine(`$ ${command}`, "output-command");
+  themeHistory.push(command);
+  themeHistoryIndex = themeHistory.length;
+
+  const parts = command.toLowerCase().split(/\s+/);
+  const arg = (parts[0] === "theme" || parts[0] === "design") ? (parts[1] || "list") : parts[0];
+
+  if (arg === "help") {
+    printThemeLine("theme switcher commands:\n  <name>   -> apply design (hermes, paper, matrix, sunset, brutalist, glass, win95, mono)\n  list     -> show all 8 web designs\n  next     -> next theme\n  prev     -> previous theme\n  random   -> random theme\n  clear    -> clear log");
+    return;
+  }
+
+  if (arg === "list" || arg === "ls" || arg === "themes") {
+    printThemesList(printThemeLine);
+    return;
+  }
+
+  if (arg === "clear") {
+    themeTerminalOutput.replaceChildren();
+    return;
+  }
+
+  if (arg === "next") {
+    const next = cycleTheme(1);
+    printThemeLine(`[ theme switched -> ${next} | ${themeDesigns[next].description} ]`, "output-green");
+    return;
+  }
+
+  if (arg === "prev") {
+    const prev = cycleTheme(-1);
+    printThemeLine(`[ theme switched -> ${prev} | ${themeDesigns[prev].description} ]`, "output-green");
+    return;
+  }
+
+  if (arg === "random") {
+    const current = getCurrentTheme();
+    const candidates = themeOrder.filter((key) => key !== current);
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    applyTheme(picked);
+    printThemeLine(`[ random theme applied -> ${picked} | ${themeDesigns[picked].description} ]`, "output-green");
+    return;
+  }
+
+  const resolved = resolveThemeName(arg);
+  if (!resolved) {
+    printThemeLine(`unknown theme: '${command}'\nTerminal ini khusus ganti tema. Ketik 'list' atau pilih: ${themeOrder.join(", ")}.`, "output-error");
+    return;
+  }
+
+  applyTheme(resolved);
+  printThemeLine(`[ theme switched -> ${resolved} | ${themeDesigns[resolved].description} ]`, "output-green");
 }
 
 function runCommand(rawCommand) {
@@ -379,7 +629,14 @@ function runCommand(rawCommand) {
 
   switch (command.toLowerCase()) {
     case "help":
-      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  fortune    -> random build note\n  date       -> current date\n  home       -> back to top\n  clear      -> clear terminal");
+      printLine("available commands:\n  whoami     -> about me\n  skills     -> my toolkit\n  projects   -> selected work\n  scout      -> open Scout Young Player case study\n  codequest  -> open CodeQuest case study\n  satellite  -> open satellite copilot case study\n  fraud      -> open fraud detection case study\n  github     -> open GitHub profile\n  contact    -> how to reach me\n  fortune    -> random build note\n  date       -> current date\n  themes     -> jump to Theme Studio\n  clear      -> clear terminal");
+      break;
+    case "themes":
+    case "theme":
+      document.querySelector("#terminal")?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+      printLine("[ jumping to ./themes studio ]", "output-green");
       break;
     case "whoami":
       printLine("Achmad Rifaldi — AI student & self-taught builder\nArtificial Intelligence @ Universitas Cakrawala\nLearning by building. Focused on AI tooling, automation, and useful software.");
@@ -442,6 +699,29 @@ terminalQuickActions.forEach((button) => {
   });
 });
 
+themeTerminalForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const command = themeCommandInput.value;
+  themeCommandInput.value = "";
+  runThemeCommand(command);
+});
+
+document.querySelectorAll(".terminal-theme-bar [data-theme-cmd]").forEach((button) => {
+  button.addEventListener("click", () => {
+    runThemeCommand(button.dataset.themeCmd);
+    themeCommandInput.value = "";
+    themeCommandInput.focus();
+  });
+});
+
+themeChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    runThemeCommand(chip.dataset.themePick);
+    themeCommandInput.value = "";
+    themeCommandInput.focus();
+  });
+});
+
 commandInput.addEventListener("keydown", (event) => {
   if (event.key === "ArrowUp") {
     event.preventDefault();
@@ -451,6 +731,30 @@ commandInput.addEventListener("keydown", (event) => {
     event.preventDefault();
     if (historyIndex < commandHistory.length) historyIndex += 1;
     commandInput.value = commandHistory[historyIndex] || "";
+  } else if (event.key === "Tab") {
+    event.preventDefault();
+    const lower = commandInput.value.trimStart().toLowerCase();
+    if (!lower) return;
+    const match = heroTerminalCommands.find((cmd) => cmd.startsWith(lower));
+    if (match) commandInput.value = match;
+  }
+});
+
+themeCommandInput.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    if (themeHistoryIndex > 0) themeHistoryIndex -= 1;
+    themeCommandInput.value = themeHistory[themeHistoryIndex] || "";
+  } else if (event.key === "ArrowDown") {
+    event.preventDefault();
+    if (themeHistoryIndex < themeHistory.length) themeHistoryIndex += 1;
+    themeCommandInput.value = themeHistory[themeHistoryIndex] || "";
+  } else if (event.key === "Tab") {
+    event.preventDefault();
+    const lower = themeCommandInput.value.trimStart().toLowerCase();
+    if (!lower) return;
+    const match = themeTerminalCommands.find((cmd) => cmd.startsWith(lower));
+    if (match) themeCommandInput.value = match;
   }
 });
 
@@ -459,8 +763,11 @@ document.addEventListener("keydown", (event) => {
   const typing = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable;
   if (event.key === "/" && !typing && !dialog.open && !event.ctrlKey && !event.metaKey && !event.altKey) {
     event.preventDefault();
-    commandInput.focus();
-    commandInput.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    const themeSection = document.querySelector("#terminal");
+    const nearThemeSection = themeSection && themeSection.getBoundingClientRect().top < window.innerHeight * 0.65;
+    const activeInput = nearThemeSection ? themeCommandInput : commandInput;
+    activeInput.focus();
+    activeInput.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
   }
 });
 
@@ -531,9 +838,11 @@ function drawMatrix(time, freeze = false) {
       if (Math.random() < 0.08) column.glyphs[offset] = randomMatrixGlyph();
 
       const strength = 1 - offset / column.length;
+      const activeTheme = themeDesigns[getCurrentTheme()] || themeDesigns.hermes;
+      const [r, g, b] = activeTheme.matrixTail;
       matrixContext.fillStyle = offset === 0
-        ? "rgba(225, 230, 255, 0.95)"
-        : `rgba(99, 119, 255, ${(0.18 + strength * 0.68).toFixed(3)})`;
+        ? activeTheme.matrixHead
+        : `rgba(${r}, ${g}, ${b}, ${(0.18 + strength * 0.68).toFixed(3)})`;
       matrixContext.fillText(column.glyphs[offset], columnIndex * matrixCellWidth, (row + 1) * matrixCellHeight - 2);
     }
   });

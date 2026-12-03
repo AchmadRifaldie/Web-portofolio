@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="hermes">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,12 +14,16 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0d24'/%3E%3Cpath d='M16 46V18h9l15 16V18h8v28h-8L25 30v16z' fill='%231b1bff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="hermes.css">
   <link rel="stylesheet" href="hybrid.css">
   <script>
     try {
-      document.documentElement.dataset.theme = localStorage.getItem("portfolio-hybrid-theme") || "dark";
+      const saved = localStorage.getItem("portfolio-hybrid-theme");
+      const aliases = { dark: "hermes", light: "paper" };
+      const valid = ["hermes", "paper", "matrix", "sunset", "brutalist", "glass", "win95", "mono"];
+      const resolved = aliases[saved] || saved;
+      document.documentElement.dataset.theme = valid.includes(resolved) ? resolved : "hermes";
     } catch {}
     document.documentElement.classList.add("js");
   </script>
@@ -40,10 +44,10 @@
         <a href="#proyek">Work</a>
         <a href="#skills">Skills</a>
         <a href="#kontak">Contact</a>
-        <a href="#terminal">Terminal</a>
+        <a href="#terminal">Themes</a>
         <a href="https://github.com/Fuckinsomnia" target="_blank" rel="noopener noreferrer" aria-label="Buka profil GitHub di tab baru">GitHub ↗</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Ganti tema" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Light</span></button>
+      <button class="theme-toggle" type="button" aria-label="Ganti desain tema web" title="Klik untuk ganti tema (atau gunakan terminal)"><span class="theme-icon" aria-hidden="true">◈</span><span class="theme-label">Hermes</span></button>
     </div>
   </header>
 
@@ -70,20 +74,35 @@
       </div>
 
       <div class="hero-terminal reveal">
-        <div class="terminal-window">
+        <div class="terminal-window terminal-window--interactive">
           <div class="terminal-titlebar">
             <span class="window-controls" aria-hidden="true">[o] [ ] [x]</span>
-            <span>rifaldi.ansi — portfolio_render</span>
-            <span>80×24</span>
+            <span>visitor@rifaldi: ~ — hybrid_shell</span>
+            <span>bash</span>
           </div>
-          <div class="terminal-content">
+          <div class="terminal-hero-body">
             <div class="ascii-rays" aria-hidden="true"></div>
-            <p class="terminal-path"><span class="prompt-mark">$</span> ./rifaldi --render ASCII ArtStyle</p>
-            <canvas class="matrix-rain" id="matrix-rain" width="640" height="220" aria-hidden="true">Aliran data acak</canvas>
-            <div class="terminal-result"><span>[ OK ]</span> portfolio_rendered</div>
-            <div class="terminal-meta"><span>LAYOUT .... HYBRID</span><span>RENDER .... ASCII</span><span>MODE ...... BUILD & SHIP</span></div>
+            <canvas class="matrix-rain matrix-rain--backdrop" id="matrix-rain" width="640" height="240" aria-hidden="true">Aliran data acak</canvas>
+            <div class="terminal-output terminal-output--hero" id="terminal-output" role="log" aria-live="polite" aria-label="Hasil perintah terminal">
+              <div class="output-line output-line--muted">$ ./rifaldi --render ASCII ArtStyle</div>
+              <div class="output-line"><span class="output-green">[ OK ]</span> portfolio_rendered — type <span class="output-green">help</span> or click a command below.</div>
+            </div>
           </div>
-          <div class="terminal-statusbar"><span>NORMAL</span><span>utf-8</span><span>hybrid / 2026</span></div>
+          <div class="terminal-quick-actions" role="group" aria-label="Perintah cepat terminal">
+            <span>QUICK_RUN</span>
+            <button type="button" data-command="help">help</button>
+            <button type="button" data-command="whoami">whoami</button>
+            <button type="button" data-command="projects">projects</button>
+            <button type="button" data-command="skills">skills</button>
+            <button type="button" data-command="fortune">fortune</button>
+            <button type="button" data-command="clear">clear</button>
+          </div>
+          <form class="terminal-input-row" id="terminal-form">
+            <label class="sr-only" for="command-input">Perintah terminal</label>
+            <span class="terminal-prompt" aria-hidden="true">visitor@rifaldi:~$</span>
+            <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help', 'projects', 'whoami'...">
+          </form>
+          <div class="terminal-statusbar"><span id="hero-theme-meta">THEME: HERMES</span><span>Tab: autocomplete</span><span>press / to focus</span></div>
         </div>
         <div class="availability-tag"><span class="status-dot" aria-hidden="true"></span> [ OPEN_TO_COLLABORATE ]</div>
       </div>
@@ -357,34 +376,48 @@
     <section class="playground section-shell" id="terminal" aria-labelledby="playground-title">
       <div class="playground-heading reveal">
         <div>
-          <p class="section-kicker">INTERACTIVE / TERMINAL</p>
-          <h2 id="playground-title">Try the terminal<span class="ascii-cursor">_</span></h2>
+          <p class="section-kicker">THEME STUDIO / DESIGN SWITCHER</p>
+          <h2 id="playground-title">Switch the theme<span class="ascii-cursor">_</span></h2>
         </div>
-        <p>Ketik <code>help</code> untuk melihat daftar perintah.</p>
+        <p>Terminal khusus tema — ketik nama desain (<code>glass</code>, <code>win95</code>, <code>mono</code>, dll.) atau klik kartu tema di bawah.</p>
       </div>
-      <div class="interactive-terminal reveal">
+      <div class="interactive-terminal theme-terminal reveal">
         <div class="terminal-titlebar">
           <span class="window-controls" aria-hidden="true">[o] [ ] [x]</span>
-          <span>visitor@rifaldi: ~ — hybrid_shell</span>
-          <span>bash</span>
+          <span>visitor@rifaldi: ~/themes — theme_switcher</span>
+          <span id="terminal-theme-badge">active: hermes</span>
         </div>
-        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-label="Hasil perintah terminal">
-          <div class="output-line output-line--muted">Last login: today from 127.0.0.1</div>
-          <div class="output-line">Welcome to Rifaldi's ASCII × Hermes portfolio. Type <span class="output-green">help</span> or choose a quick command below.</div>
+        <div class="terminal-output terminal-output--theme" id="theme-terminal-output" role="log" aria-live="polite" aria-label="Log pergantian tema">
+          <div class="output-line output-line--muted">Theme Engine v2.0 — 8 web designs loaded.</div>
+          <div class="output-line">Type a theme name (<span class="output-green">glass</span>, <span class="output-green">win95</span>, <span class="output-green">mono</span>, <span class="output-green">matrix</span>, <span class="output-green">sunset</span>, <span class="output-green">brutalist</span>, <span class="output-green">paper</span>, <span class="output-green">hermes</span>), <span class="output-green">random</span>, or click below.</div>
         </div>
-        <div class="terminal-quick-actions" role="group" aria-label="Perintah cepat terminal">
-          <span>QUICK_RUN</span>
-          <button type="button" data-command="help">help</button>
-          <button type="button" data-command="projects">projects</button>
-          <button type="button" data-command="skills">skills</button>
-          <button type="button" data-command="fortune">fortune</button>
+        <div class="terminal-theme-bar" role="group" aria-label="Pilih desain tema web">
+          <div class="terminal-theme-bar__head">
+            <span class="terminal-bar-label">WEB_DESIGNS (08)</span>
+            <div class="terminal-theme-utils">
+              <button class="theme-chip theme-chip--util" type="button" data-theme-cmd="prev">← prev</button>
+              <button class="theme-chip theme-chip--util" type="button" data-theme-cmd="next">next →</button>
+              <button class="theme-chip theme-chip--random" type="button" data-theme-cmd="random">↻ random</button>
+              <button class="theme-chip theme-chip--util" type="button" data-theme-cmd="list">list</button>
+            </div>
+          </div>
+          <div class="terminal-theme-chips">
+            <button class="theme-chip active" type="button" data-theme-pick="hermes" aria-pressed="true"><span class="theme-swatch theme-swatch--hermes" aria-hidden="true"></span>hermes</button>
+            <button class="theme-chip" type="button" data-theme-pick="paper" aria-pressed="false"><span class="theme-swatch theme-swatch--paper" aria-hidden="true"></span>paper</button>
+            <button class="theme-chip" type="button" data-theme-pick="matrix" aria-pressed="false"><span class="theme-swatch theme-swatch--matrix" aria-hidden="true"></span>matrix</button>
+            <button class="theme-chip" type="button" data-theme-pick="sunset" aria-pressed="false"><span class="theme-swatch theme-swatch--sunset" aria-hidden="true"></span>sunset</button>
+            <button class="theme-chip" type="button" data-theme-pick="brutalist" aria-pressed="false"><span class="theme-swatch theme-swatch--brutalist" aria-hidden="true"></span>brutalist</button>
+            <button class="theme-chip" type="button" data-theme-pick="glass" aria-pressed="false"><span class="theme-swatch theme-swatch--glass" aria-hidden="true"></span>glass</button>
+            <button class="theme-chip" type="button" data-theme-pick="win95" aria-pressed="false"><span class="theme-swatch theme-swatch--win95" aria-hidden="true"></span>win95</button>
+            <button class="theme-chip" type="button" data-theme-pick="mono" aria-pressed="false"><span class="theme-swatch theme-swatch--mono" aria-hidden="true"></span>mono</button>
+          </div>
         </div>
-        <form class="terminal-input-row" id="terminal-form">
-          <label class="sr-only" for="command-input">Perintah terminal</label>
-          <span class="terminal-prompt" aria-hidden="true">visitor@rifaldi:~$</span>
-          <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="type a command...">
+        <form class="terminal-input-row" id="theme-terminal-form">
+          <label class="sr-only" for="theme-command-input">Perintah ganti tema</label>
+          <span class="terminal-prompt" aria-hidden="true">visitor@rifaldi:~/themes$</span>
+          <input id="theme-command-input" name="theme-command" type="text" autocomplete="off" spellcheck="false" placeholder="type 'glass', 'win95', 'mono', 'random', or 'list'...">
         </form>
-        <div class="terminal-statusbar"><span>READY</span><span>utf-8</span><span>press / to focus</span></div>
+        <div class="terminal-statusbar"><span id="terminal-status-mode">THEME: HERMES</span><span>8 designs ready</span><span>Tab: autocomplete</span></div>
       </div>
     </section>
   </main>
