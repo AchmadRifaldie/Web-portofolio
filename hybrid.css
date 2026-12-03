@@ -101,33 +101,14 @@ body {
   padding: 20px 22px 18px;
 }
 
-.terminal-hero-body {
-  position: relative;
-  overflow: hidden;
-}
-
-.matrix-rain--backdrop {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0.28;
-  pointer-events: none;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35));
-}
-
 .terminal-output--hero {
-  position: relative;
-  z-index: 2;
-  min-height: 228px;
+  min-height: 230px;
   max-height: 280px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--terminal-bg) 42%, transparent), color-mix(in srgb, var(--terminal-bg) 78%, transparent));
 }
 
 .terminal-output--theme {
-  min-height: 132px;
-  max-height: 220px;
+  min-height: 150px;
+  max-height: 230px;
 }
 
 .ascii-rays {
@@ -539,6 +520,13 @@ body {
   color: #fff;
   background: color-mix(in srgb, var(--terminal-accent) 14%, transparent);
   transform: translateY(-1px);
+}
+
+.terminal-quick-actions button.active {
+  border-color: var(--blue);
+  color: var(--terminal-status-text);
+  background: var(--blue);
+  font-weight: 700;
 }
 
 .terminal-input-row {
@@ -1128,6 +1116,7 @@ body {
 }
 
 :root[data-theme="win95"] .theme-chip.active,
+:root[data-theme="win95"] .terminal-quick-actions button.active,
 :root[data-theme="win95"] .filter-button.active {
   color: #ffffff;
   background: #000080;
