@@ -1,4 +1,5 @@
 :root,
+:root[data-theme="cli"],
 :root[data-theme="hermes"],
 :root[data-theme="dark"] {
   --bg: #0a0d24;
@@ -348,6 +349,49 @@
   --radius-card: 2px;
   --radius-terminal: 4px;
   color-scheme: light;
+}
+
+:root[data-theme="pixel"] {
+  --bg: #1a1c2c;
+  --bg-deep: #111321;
+  --surface: #29366f;
+  --text: #f4f4f4;
+  --muted: #94b0c2;
+  --line: #566c86;
+  --blue: #ffcd75;
+  --blue-strong: #ef7d57;
+  --paper: #38b764;
+  --ink: #1a1c2c;
+  --art: #ffcd75;
+  --grid-line: rgba(255, 205, 117, 0.08);
+  --work-bg: #262b44;
+  --work-text: #f4f4f4;
+  --work-muted: #a7b8d0;
+  --work-line: #566c86;
+  --work-surface: #1a1c2c;
+  --work-paper: #ffcd75;
+  --visual-ai: #3b5dc9;
+  --visual-web: #b13e53;
+  --visual-data: #257179;
+  --contact-bg: #29366f;
+  --contact-text: #f4f4f4;
+  --terminal-bg: #111321;
+  --terminal-panel: #262b44;
+  --terminal-bar: #0c0e18;
+  --terminal-text: #f4f4f4;
+  --terminal-muted: #94b0c2;
+  --terminal-line: #566c86;
+  --terminal-accent: #ffcd75;
+  --terminal-cmd: #38b764;
+  --terminal-error: #ef7d57;
+  --terminal-shadow: 6px 6px 0 #0b0c14;
+  --terminal-status-text: #1a1c2c;
+  --font-display: "Press Start 2P", "JetBrains Mono", monospace;
+  --font-body: "JetBrains Mono", "VT323", monospace;
+  --radius-btn: 0px;
+  --radius-card: 0px;
+  --radius-terminal: 0px;
+  color-scheme: dark;
 }
 
 * {

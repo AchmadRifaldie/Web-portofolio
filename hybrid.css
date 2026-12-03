@@ -14,6 +14,48 @@
   white-space: nowrap;
 }
 
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--muted);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--blue);
+}
+
+.lang-pill {
+  opacity: 0.55;
+  transition: opacity 150ms ease, color 150ms ease;
+}
+
+.lang-pill.active {
+  color: var(--blue);
+  opacity: 1;
+}
+
+.lang-sep {
+  opacity: 0.35;
+}
+
 body {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -1173,4 +1215,124 @@ body {
 
 :root[data-theme="mono"] .availability-tag {
   box-shadow: none;
+}
+
+/* Pixel: 8-bit retro arcade / RPG pixel art aesthetic */
+:root[data-theme="pixel"] body {
+  background-color: #1a1c2c;
+  background-image:
+    radial-gradient(rgba(255, 205, 117, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(148, 176, 194, 0.08) 1px, transparent 1px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
+  image-rendering: pixelated;
+}
+
+:root[data-theme="pixel"] .site-frame {
+  border: 3px solid #ffcd75;
+  box-shadow: inset 0 0 0 3px #1a1c2c;
+}
+
+:root[data-theme="pixel"] .hero h1 {
+  font-size: clamp(32px, 4.1vw, 54px);
+  line-height: 1.38;
+  letter-spacing: 0.02em;
+  text-shadow: 4px 4px 0 #0b0c14;
+}
+
+:root[data-theme="pixel"] .section-heading h2,
+:root[data-theme="pixel"] .contact-copy h2,
+:root[data-theme="pixel"] .playground-heading h2,
+:root[data-theme="pixel"] .project-dialog h2 {
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px 0 #0b0c14;
+}
+
+:root[data-theme="pixel"] .project-info h3,
+:root[data-theme="pixel"] .skills-item h3 {
+  font-family: "Press Start 2P", monospace;
+  font-size: clamp(13px, 1.3vw, 16px);
+  line-height: 1.5;
+}
+
+:root[data-theme="pixel"] .brand span:first-child {
+  font-family: "Press Start 2P", monospace;
+  font-size: 13px;
+}
+
+:root[data-theme="pixel"] .terminal-window,
+:root[data-theme="pixel"] .interactive-terminal,
+:root[data-theme="pixel"] .project-visual,
+:root[data-theme="pixel"] .skills-grid,
+:root[data-theme="pixel"] .contact-panel,
+:root[data-theme="pixel"] .project-dialog {
+  border: 3px solid #f4f4f4;
+  box-shadow: 6px 6px 0 #0b0c14;
+}
+
+:root[data-theme="pixel"] .button,
+:root[data-theme="pixel"] .theme-toggle,
+:root[data-theme="pixel"] .lang-toggle,
+:root[data-theme="pixel"] .filter-button,
+:root[data-theme="pixel"] .project-nav,
+:root[data-theme="pixel"] .availability-tag,
+:root[data-theme="pixel"] .system-tabs,
+:root[data-theme="pixel"] .system-strip__status {
+  border: 2px solid #f4f4f4;
+  box-shadow: 4px 4px 0 #0b0c14;
+}
+
+:root[data-theme="pixel"] .button--primary span,
+:root[data-theme="pixel"] .system-tab,
+:root[data-theme="pixel"] .filter-button.active,
+:root[data-theme="pixel"] .filter-button:hover,
+:root[data-theme="pixel"] .project-nav:hover:not(:disabled),
+:root[data-theme="pixel"] .dialog-action,
+:root[data-theme="pixel"] .dialog-close-bottom {
+  color: #1a1c2c;
+}
+
+:root[data-theme="pixel"] .system-tab.active,
+:root[data-theme="pixel"] .system-tab:hover {
+  color: #ffcd75;
+  background: #1a1c2c;
+}
+
+:root[data-theme="pixel"] .hybrid-marquee {
+  color: #1a1c2c;
+  background: #ffcd75;
+  border-top: 3px solid #f4f4f4;
+  border-bottom: 3px solid #f4f4f4;
+}
+
+:root[data-theme="sunset"] .lang-toggle,
+:root[data-theme="glass"] .lang-toggle {
+  border-radius: 999px;
+}
+
+:root[data-theme="brutalist"] .lang-toggle {
+  border: 2px solid #0e0e0e;
+  box-shadow: 4px 4px 0 #0e0e0e;
+}
+
+:root[data-theme="win95"] .lang-toggle {
+  color: #000000;
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+}
+
+@media (max-width: 760px) {
+  .header-controls {
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    margin-left: 0;
+  }
 }

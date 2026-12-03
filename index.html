@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="hermes">
+<html lang="en" data-theme="cli">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,23 +14,25 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0d24'/%3E%3Cpath d='M16 46V18h9l15 16V18h8v28h-8L25 30v16z' fill='%231b1bff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hermes.css?v=3">
-  <link rel="stylesheet" href="hybrid.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hermes.css?v=4">
+  <link rel="stylesheet" href="hybrid.css?v=4">
   <script>
     try {
       const saved = localStorage.getItem("portfolio-hybrid-theme");
-      const aliases = { dark: "hermes", light: "paper" };
-      const valid = ["hermes", "paper", "matrix", "sunset", "brutalist", "glass", "win95", "mono"];
+      const aliases = { dark: "cli", hermes: "cli", light: "paper" };
+      const valid = ["cli", "paper", "matrix", "sunset", "brutalist", "glass", "win95", "mono", "pixel"];
       const resolved = aliases[saved] || saved;
-      document.documentElement.dataset.theme = valid.includes(resolved) ? resolved : "hermes";
+      document.documentElement.dataset.theme = valid.includes(resolved) ? resolved : "cli";
+      const savedLang = localStorage.getItem("portfolio-hybrid-lang");
+      if (savedLang === "id" || savedLang === "en") document.documentElement.lang = savedLang;
     } catch {}
     document.documentElement.classList.add("js");
   </script>
-  <script src="hybrid.js?v=3" defer></script>
+  <script src="hybrid.js?v=4" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#konten">Skip to content</a>
+  <a class="skip-link" href="#konten" data-i18n="skip">Skip to content</a>
   <div class="site-frame" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -40,14 +42,17 @@
       <a class="brand" href="#beranda" aria-label="Back to top"><span>Rifaldi</span><span>AI × ML × Data</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-        <a href="#beranda">About</a>
-        <a href="#proyek">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#kontak">Contact</a>
-        <a href="#terminal">Themes</a>
-        <a href="https://github.com/achmadrifaldi" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile in a new tab">GitHub ↗</a>
+        <a href="#beranda" data-i18n="navAbout">About</a>
+        <a href="#proyek" data-i18n="navWork">Work</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#kontak" data-i18n="navContact">Contact</a>
+        <a href="#terminal" data-i18n="navThemes">Themes</a>
+        <a href="https://github.com/AchmadRifaldie" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile in a new tab">GitHub ↗</a>
       </nav>
-      <button class="theme-toggle" type="button" aria-label="Switch website design theme" title="Click to cycle theme (or use the Theme Terminal)"><span class="theme-icon" aria-hidden="true">◈</span><span class="theme-label">Hermes</span></button>
+      <div class="header-controls">
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language (EN / ID)" title="Switch between English and Bahasa Indonesia"><span class="lang-pill active" data-lang-code="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-pill" data-lang-code="id">ID</span></button>
+        <button class="theme-toggle" type="button" aria-label="Switch website design theme" title="Click to cycle theme (or use the Theme Terminal)"><span class="theme-icon" aria-hidden="true">◈</span><span class="theme-label">CLI</span></button>
+      </div>
     </div>
   </header>
 
@@ -55,12 +60,12 @@
     <section class="hero section-shell" id="beranda" aria-labelledby="about-title">
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="eyebrow-line"></span> ACHMAD RIFALDI / AI · ML · DATA SCIENCE</p>
-        <h1 id="about-title">Data. <br>Models. <br><span>Shipping_</span></h1>
-        <p class="hero-description">I'm <strong>Achmad Rifaldi</strong> — an Artificial Intelligence undergraduate building machine learning models, LLM/agentic workflows, and data-driven applications.</p>
-        <p class="hero-tagline"><span class="prompt-mark">&gt;</span> <span class="typed-text" aria-hidden="true"></span><span class="sr-only">Build to solve real problems, evaluate rigorously, and ship cleanly.</span><i class="terminal-cursor" aria-hidden="true"></i></p>
+        <h1 id="about-title" data-i18n-html="heroTitle">Data. <br>Models. <br><span>Shipping_</span></h1>
+        <p class="hero-description" data-i18n-html="heroBio">I'm <strong>Achmad Rifaldi</strong> — an Artificial Intelligence undergraduate building machine learning models, LLM/agentic workflows, and data-driven applications.</p>
+        <p class="hero-tagline"><span class="prompt-mark">&gt;</span> <span class="typed-text" aria-hidden="true"></span><span class="sr-only" data-i18n="heroQuote">Build to solve real problems, evaluate rigorously, and ship cleanly.</span><i class="terminal-cursor" aria-hidden="true"></i></p>
         <div class="hero-actions">
-          <a class="button button--primary" href="#proyek">View selected work <span aria-hidden="true">↗</span></a>
-          <a class="button button--secondary" href="https://github.com/achmadrifaldi" target="_blank" rel="noopener noreferrer">Explore GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button button--primary" href="#proyek"><span class="btn-text" data-i18n="ctaWork">View selected work</span> <span aria-hidden="true">↗</span></a>
+          <a class="button button--secondary" href="https://github.com/AchmadRifaldie" target="_blank" rel="noopener noreferrer"><span class="btn-text" data-i18n="ctaGithub">Explore GitHub</span> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="system-strip reveal">
           <p class="system-strip__label"><span class="prompt-mark">$</span> CURRENTLY_EXPLORING</p>
@@ -82,7 +87,7 @@
           </div>
           <div class="terminal-output terminal-output--hero" id="terminal-output" role="log" aria-live="polite" aria-label="Terminal output">
             <div class="output-line output-line--muted">Last login: today from 127.0.0.1</div>
-            <div class="output-line">Welcome to Rifaldi's portfolio shell. Type <span class="output-green">help</span> or choose a quick command below.</div>
+            <div class="output-line" data-i18n-html="heroTermWelcome">Welcome to Rifaldi's portfolio shell. Type <span class="output-green">help</span> or choose a quick command below.</div>
           </div>
           <div class="terminal-quick-actions" role="group" aria-label="Quick terminal commands">
             <span>QUICK_RUN</span>
@@ -94,11 +99,11 @@
             <button type="button" data-command="clear">clear</button>
           </div>
           <form class="terminal-input-row" id="terminal-form">
-            <label class="sr-only" for="command-input">Terminal command</label>
+            <label class="sr-only" for="command-input" data-i18n="termLabel">Terminal command</label>
             <span class="terminal-prompt" aria-hidden="true">visitor@rifaldi:~$</span>
             <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help', 'projects', 'whoami'...">
           </form>
-          <div class="terminal-statusbar"><span id="hero-theme-meta">THEME: HERMES</span><span>Tab: autocomplete</span><span>press / to focus</span></div>
+          <div class="terminal-statusbar"><span id="hero-theme-meta">THEME: CLI</span><span>Tab: autocomplete</span><span>press / to focus</span></div>
         </div>
         <div class="availability-tag"><span class="status-dot" aria-hidden="true"></span> [ OPEN_TO_WORK · AI / ML / DATA ]</div>
       </div>
@@ -144,14 +149,14 @@
     <section class="work section-shell" id="proyek">
       <div class="section-heading reveal">
         <div>
-          <p class="section-kicker">SELECTED WORK / INDEX</p>
-          <h2>Selected <br><span>builds_</span></h2>
+          <p class="section-kicker" data-i18n="workKicker">SELECTED WORK / INDEX</p>
+          <h2 data-i18n-html="workTitle">Selected <br><span>builds_</span></h2>
         </div>
         <div class="section-aside">
-          <p>A curated collection of machine learning, AI tooling, and software engineering projects built to solve real-world problems.</p>
+          <p data-i18n="workSubtitle">A curated collection of machine learning, AI tooling, and software engineering projects built to solve real-world problems.</p>
           <div class="project-controls">
             <div class="project-filters" role="group" aria-label="Project filters">
-              <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-button active" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
               <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI</button>
               <button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web</button>
               <button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data</button>
@@ -193,9 +198,9 @@
             <div class="project-info">
               <p class="project-category">#1 DETECT · AI &amp; TELEMETRY</p>
               <h3>Satellite Anomaly Copilot</h3>
-              <p>AI copilot combining ML anomaly detection with LLM-based root-cause diagnostics to flag satellite telemetry faults and recommend operator actions.</p>
+              <p data-i18n="cardSatellite">AI copilot combining ML anomaly detection with LLM-based root-cause diagnostics to flag satellite telemetry faults and recommend operator actions.</p>
               <ul class="tag-list"><li>Python</li><li>scikit-learn</li><li>LLM</li></ul>
-              <button class="project-link" type="button" data-project="satellite">View case study <span aria-hidden="true">↗</span></button>
+              <button class="project-link" type="button" data-project="satellite"><span class="btn-text" data-i18n="viewCaseStudy">View case study</span> <span aria-hidden="true">↗</span></button>
             </div>
           </article>
 
@@ -227,9 +232,9 @@
             <div class="project-info">
               <p class="project-category">#2 CLASSIFY · MACHINE LEARNING</p>
               <h3>Credit Card Fraud Detection</h3>
-              <p>End-to-end credit card fraud detection pipeline using out-of-fold feature engineering and a LightGBM + XGBoost ensemble.</p>
+              <p data-i18n="cardFraud">End-to-end credit card fraud detection pipeline using out-of-fold feature engineering and a LightGBM + XGBoost ensemble.</p>
               <ul class="tag-list"><li>Python</li><li>LightGBM</li><li>XGBoost</li></ul>
-              <button class="project-link" type="button" data-project="fraud">View case study <span aria-hidden="true">↗</span></button>
+              <button class="project-link" type="button" data-project="fraud"><span class="btn-text" data-i18n="viewCaseStudy">View case study</span> <span aria-hidden="true">↗</span></button>
             </div>
           </article>
 
@@ -261,9 +266,9 @@
             <div class="project-info">
               <p class="project-category">#3 CAMPUS · FOOTBALL DATA TOOL</p>
               <h3>Scout Young Player</h3>
-              <p>Python CLI tool enabling scouts to discover emerging football talent from the FIFA 19 dataset with search, filtering, custom sorting algorithms, and player comparison.</p>
+              <p data-i18n="cardScout">Python CLI tool enabling scouts to discover emerging football talent from the FIFA 19 dataset with search, filtering, custom sorting algorithms, and player comparison.</p>
               <ul class="tag-list"><li>Python</li><li>CSV</li><li>OOP</li><li>Unit Test</li></ul>
-              <button class="project-link" type="button" data-project="scout">View case study <span aria-hidden="true">↗</span></button>
+              <button class="project-link" type="button" data-project="scout"><span class="btn-text" data-i18n="viewCaseStudy">View case study</span> <span aria-hidden="true">↗</span></button>
             </div>
           </article>
 
@@ -285,9 +290,9 @@
             <div class="project-info">
               <p class="project-category">#4 BUILD · WEB &amp; EDUCATION</p>
               <h3>CodeQuest</h3>
-              <p>Free Indonesian coding education platform featuring 61 courses, 427 lessons, a local code editor, offline progress tracking, and full PWA support.</p>
+              <p data-i18n="cardCodequest">Free Indonesian coding education platform featuring 61 courses, 427 lessons, a local code editor, offline progress tracking, and full PWA support.</p>
               <ul class="tag-list"><li>JavaScript</li><li>PWA</li><li>Local-first</li></ul>
-              <button class="project-link" type="button" data-project="codequest">View case study <span aria-hidden="true">↗</span></button>
+              <button class="project-link" type="button" data-project="codequest"><span class="btn-text" data-i18n="viewCaseStudy">View case study</span> <span aria-hidden="true">↗</span></button>
             </div>
           </article>
         </div>
@@ -300,47 +305,47 @@
       <div class="section-shell">
         <div class="section-heading reveal">
           <div>
-            <p class="section-kicker">TOOLKIT / SKILLS</p>
-            <h2 id="skills-title">Skills &amp; <br><span>tools_</span></h2>
+            <p class="section-kicker" data-i18n="skillsKicker">TOOLKIT / SKILLS</p>
+            <h2 id="skills-title" data-i18n-html="skillsTitle">Skills &amp; <br><span>tools_</span></h2>
           </div>
-          <p class="section-aside">Core technologies I use to build machine learning pipelines, AI tooling, and reliable software.</p>
+          <p class="section-aside" data-i18n="skillsSubtitle">Core technologies I use to build machine learning pipelines, AI tooling, and reliable software.</p>
         </div>
         <ol class="skills-grid">
           <li class="skills-item reveal">
             <span class="skills-number">01</span>
             <p class="skills-label">AI / MACHINE LEARNING</p>
             <h3>Python &amp; ML</h3>
-            <p>Data preprocessing, feature engineering, and predictive modeling with Python and scikit-learn.</p>
+            <p data-i18n="skill1">Data preprocessing, feature engineering, and predictive modeling with Python and scikit-learn.</p>
           </li>
           <li class="skills-item reveal">
             <span class="skills-number">02</span>
             <p class="skills-label">WEB / LOCAL-FIRST</p>
             <h3>JavaScript &amp; PWA</h3>
-            <p>Building responsive web interfaces, local-first storage, and offline-capable Progressive Web Apps.</p>
+            <p data-i18n="skill2">Building responsive web interfaces, local-first storage, and offline-capable Progressive Web Apps.</p>
           </li>
           <li class="skills-item reveal">
             <span class="skills-number">03</span>
             <p class="skills-label">AI TOOLING / WORKFLOW</p>
             <h3>LLM &amp; Automation</h3>
-            <p>Developing LLM applications, RAG pipelines, and agentic workflows with Ollama, LangChain, and vector databases.</p>
+            <p data-i18n="skill3">Developing LLM applications, RAG pipelines, and agentic workflows with Ollama, LangChain, and vector databases.</p>
           </li>
           <li class="skills-item reveal">
             <span class="skills-number">04</span>
             <p class="skills-label">DATA / ANALYTICS</p>
             <h3>Data Analysis &amp; SQL</h3>
-            <p>Cleaning, analyzing, and visualizing structured datasets using pandas, NumPy, SQL, Matplotlib, and Seaborn.</p>
+            <p data-i18n="skill4">Cleaning, analyzing, and visualizing structured datasets using pandas, NumPy, SQL, Matplotlib, and Seaborn.</p>
           </li>
           <li class="skills-item reveal">
             <span class="skills-number">05</span>
             <p class="skills-label">SOFTWARE ENGINEERING</p>
             <h3>Python OOP &amp; Testing</h3>
-            <p>Writing modular Python code with object-oriented design, custom algorithms, data validation, and automated unit tests.</p>
+            <p data-i18n="skill5">Writing modular Python code with object-oriented design, custom algorithms, data validation, and automated unit tests.</p>
           </li>
           <li class="skills-item reveal">
             <span class="skills-number">06</span>
             <p class="skills-label">MLOPS / ENGINEERING</p>
             <h3>MLOps &amp; Deployment</h3>
-            <p>Packaging models and automating reproducible workflows with Docker, Git, GitHub Actions, and cloud deployment.</p>
+            <p data-i18n="skill6">Packaging models and automating reproducible workflows with Docker, Git, GitHub Actions, and cloud deployment.</p>
           </li>
         </ol>
       </div>
@@ -349,22 +354,22 @@
     <section class="contact" id="kontak">
       <div class="section-shell contact-grid">
         <div class="contact-copy reveal">
-          <p class="section-kicker">CONTACT / OPEN CHANNEL</p>
-          <h2>Let's build <br>something <br><span>useful_</span></h2>
-          <p>Have an interesting problem, an internship or junior role, or a collaboration in mind? Reach out via GitHub, LinkedIn, or email.</p>
-          <a class="contact-link" href="https://github.com/achmadrifaldi" target="_blank" rel="noopener noreferrer">github.com/achmadrifaldi <span aria-hidden="true">↗</span></a>
+          <p class="section-kicker" data-i18n="contactKicker">CONTACT / OPEN CHANNEL</p>
+          <h2 data-i18n-html="contactTitle">Let's build <br>something <br><span>useful_</span></h2>
+          <p data-i18n="contactIntro">Have an interesting problem, an internship or junior role, or a collaboration in mind? Reach out via GitHub, LinkedIn, or email.</p>
+          <a class="contact-link" href="https://github.com/AchmadRifaldie" target="_blank" rel="noopener noreferrer">github.com/AchmadRifaldie <span aria-hidden="true">↗</span></a>
         </div>
         <aside class="contact-panel reveal" aria-label="Contact channels">
           <div class="form-heading"><span>CONTACT CHANNELS</span><span>01 — 03</span></div>
-          <p class="contact-panel__label">GitHub profile</p>
-          <a class="contact-panel__handle" href="https://github.com/achmadrifaldi" target="_blank" rel="noopener noreferrer">@achmadrifaldi <span aria-hidden="true">↗</span></a>
-          <p class="contact-panel__text">Open to AI Engineering, Machine Learning, and Data Science internships, junior roles, and technical collaborations.</p>
+          <p class="contact-panel__label" data-i18n="contactGhLabel">GitHub profile</p>
+          <a class="contact-panel__handle" href="https://github.com/AchmadRifaldie" target="_blank" rel="noopener noreferrer">@AchmadRifaldie <span aria-hidden="true">↗</span></a>
+          <p class="contact-panel__text" data-i18n="contactBio">Open to AI Engineering, Machine Learning, and Data Science internships, junior roles, and technical collaborations.</p>
           <div class="contact-panel__actions">
-            <a class="button button--inverse" href="https://github.com/achmadrifaldi" target="_blank" rel="noopener noreferrer">Open GitHub <span aria-hidden="true">↗</span></a>
-            <a class="button button--inverse-ghost" href="https://www.linkedin.com/in/achmadrifaldii/" target="_blank" rel="noopener noreferrer" aria-label="Open Achmad Rifaldi's LinkedIn in a new tab">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-            <a class="button button--inverse-ghost" href="mailto:Achmadrifaldi313@gmail.com" aria-label="Send email to Achmadrifaldi313@gmail.com">Send email <span aria-hidden="true">→</span></a>
+            <a class="button button--inverse" href="https://github.com/AchmadRifaldie" target="_blank" rel="noopener noreferrer"><span class="btn-text" data-i18n="btnGithub">Open GitHub</span> <span aria-hidden="true">↗</span></a>
+            <a class="button button--inverse-ghost" href="https://www.linkedin.com/in/achmadrifaldii/" target="_blank" rel="noopener noreferrer" aria-label="Open Achmad Rifaldi's LinkedIn in a new tab"><span class="btn-text" data-i18n="btnLinkedin">Connect on LinkedIn</span> <span aria-hidden="true">↗</span></a>
+            <a class="button button--inverse-ghost" href="mailto:Achmadrifaldi313@gmail.com" aria-label="Send email to Achmadrifaldi313@gmail.com"><span class="btn-text" data-i18n="btnEmail">Send email</span> <span aria-hidden="true">→</span></a>
           </div>
-          <p class="form-note">GitHub and LinkedIn open in a new tab. Email opens your default mail client.</p>
+          <p class="form-note" data-i18n="contactNote">GitHub and LinkedIn open in a new tab. Email opens your default mail client.</p>
         </aside>
       </div>
     </section>
@@ -375,21 +380,21 @@
           <p class="section-kicker">INTERACTIVE / THEME TERMINAL</p>
           <h2 id="playground-title">Try this terminal<span class="ascii-cursor">_</span></h2>
         </div>
-        <p>Type a theme name (<code>glass</code>, <code>win95</code>, <code>mono</code>, etc.) or pick one below.</p>
+        <p data-i18n-html="themeSubtitle">Type a theme name (<code>pixel</code>, <code>glass</code>, <code>win95</code>, <code>mono</code>, etc.) or pick one below.</p>
       </div>
       <div class="interactive-terminal theme-terminal reveal">
         <div class="terminal-titlebar">
           <span class="window-controls" aria-hidden="true">[o] [ ] [x]</span>
           <span>visitor@rifaldi: ~/themes — theme_switcher</span>
-          <span id="terminal-theme-badge">active: hermes</span>
+          <span id="terminal-theme-badge">active: cli</span>
         </div>
         <div class="terminal-output terminal-output--theme" id="theme-terminal-output" role="log" aria-live="polite" aria-label="Theme switch log">
-          <div class="output-line output-line--muted">Theme Engine v2.0 — 8 web designs loaded.</div>
-          <div class="output-line">Type a theme name (<span class="output-green">glass</span>, <span class="output-green">win95</span>, <span class="output-green">mono</span>, <span class="output-green">matrix</span>, <span class="output-green">sunset</span>, <span class="output-green">brutalist</span>, <span class="output-green">paper</span>, <span class="output-green">hermes</span>) or choose one below.</div>
+          <div class="output-line output-line--muted" data-i18n="themeTermHeader">Theme Engine v2.1 — 9 web designs loaded.</div>
+          <div class="output-line" data-i18n-html="themeTermWelcome">Type a theme name (<span class="output-green">cli</span>, <span class="output-green">pixel</span>, <span class="output-green">glass</span>, <span class="output-green">win95</span>, <span class="output-green">mono</span>, <span class="output-green">matrix</span>, <span class="output-green">sunset</span>, <span class="output-green">brutalist</span>, <span class="output-green">paper</span>) or choose one below.</div>
         </div>
         <div class="terminal-quick-actions terminal-quick-actions--themes" role="group" aria-label="Select web design theme">
           <span>THEMES</span>
-          <button class="active" type="button" data-theme-pick="hermes" aria-pressed="true">hermes</button>
+          <button class="active" type="button" data-theme-pick="cli" aria-pressed="true">cli</button>
           <button type="button" data-theme-pick="paper" aria-pressed="false">paper</button>
           <button type="button" data-theme-pick="matrix" aria-pressed="false">matrix</button>
           <button type="button" data-theme-pick="sunset" aria-pressed="false">sunset</button>
@@ -397,13 +402,14 @@
           <button type="button" data-theme-pick="glass" aria-pressed="false">glass</button>
           <button type="button" data-theme-pick="win95" aria-pressed="false">win95</button>
           <button type="button" data-theme-pick="mono" aria-pressed="false">mono</button>
+          <button type="button" data-theme-pick="pixel" aria-pressed="false">pixel</button>
         </div>
         <form class="terminal-input-row" id="theme-terminal-form">
           <label class="sr-only" for="theme-command-input">Theme switch command</label>
           <span class="terminal-prompt" aria-hidden="true">visitor@rifaldi:~/themes$</span>
-          <input id="theme-command-input" name="theme-command" type="text" autocomplete="off" spellcheck="false" placeholder="type 'glass', 'win95', 'mono', 'random', or 'list'...">
+          <input id="theme-command-input" name="theme-command" type="text" autocomplete="off" spellcheck="false" placeholder="type 'pixel', 'glass', 'win95', 'mono', 'random', or 'list'...">
         </form>
-        <div class="terminal-statusbar"><span id="terminal-status-mode">THEME: HERMES</span><span>8 designs ready</span><span>Tab: autocomplete</span></div>
+        <div class="terminal-statusbar"><span id="terminal-status-mode">THEME: CLI</span><span>9 designs ready</span><span>Tab: autocomplete</span></div>
       </div>
     </section>
   </main>
@@ -413,12 +419,12 @@
     <p class="dialog-category" id="dialog-category"></p>
     <h2 id="dialog-title"></h2>
     <p class="dialog-description" id="dialog-description"></p>
-    <div class="dialog-detail"><h3>THE CHALLENGE</h3><p id="dialog-challenge"></p></div>
-    <div class="dialog-detail"><h3>THE APPROACH</h3><p id="dialog-solution"></p></div>
-    <div class="dialog-detail dialog-detail--result"><h3>OUTCOME</h3><p id="dialog-result"></p></div>
+    <div class="dialog-detail"><h3 data-i18n="modalChallenge">THE CHALLENGE</h3><p id="dialog-challenge"></p></div>
+    <div class="dialog-detail"><h3 data-i18n="modalApproach">THE APPROACH</h3><p id="dialog-solution"></p></div>
+    <div class="dialog-detail dialog-detail--result"><h3 data-i18n="modalOutcome">OUTCOME</h3><p id="dialog-result"></p></div>
     <ul class="tag-list" id="dialog-tags" aria-label="Technologies used"></ul>
     <div class="dialog-actions" id="dialog-actions"></div>
-    <button class="dialog-close-bottom" type="button">Close case study</button>
+    <button class="dialog-close-bottom" type="button" data-i18n="modalClose">Close case study</button>
   </dialog>
 </body>
 </html>
