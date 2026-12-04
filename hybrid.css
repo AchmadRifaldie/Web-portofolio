@@ -820,7 +820,7 @@ body {
   color: #021207;
 }
 
-:root[data-theme="matrix"] .button--primary span {
+:root[data-theme="matrix"] .button--primary span[aria-hidden="true"] {
   color: #021207;
 }
 
@@ -1217,6 +1217,10 @@ body {
   box-shadow: none;
 }
 
+:root[data-theme="mono"] .button--primary span[aria-hidden="true"] {
+  color: var(--ink);
+}
+
 /* Pixel: 8-bit retro arcade / RPG pixel art aesthetic */
 :root[data-theme="pixel"] body {
   background-color: #1a1c2c;
@@ -1284,7 +1288,7 @@ body {
   box-shadow: 4px 4px 0 #0b0c14;
 }
 
-:root[data-theme="pixel"] .button--primary span,
+:root[data-theme="pixel"] .button--primary span[aria-hidden="true"],
 :root[data-theme="pixel"] .system-tab,
 :root[data-theme="pixel"] .filter-button.active,
 :root[data-theme="pixel"] .filter-button:hover,
