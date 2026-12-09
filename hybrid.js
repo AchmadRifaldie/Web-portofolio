@@ -22,16 +22,16 @@ let activeFocusKey = "ai";
 
 const i18n = {
   en: {
-    docTitle: "Achmad Rifaldi — AI & Machine Learning Engineer",
+    docTitle: "Achmad Rifaldi — AI Undergraduate · ML & Data Projects",
     skip: "Skip to content",
     navAbout: "About",
     navWork: "Work",
     navSkills: "Skills",
     navContact: "Contact",
     navThemes: "Themes",
-    heroTitle: "Data. <br>Models. <br><span>Shipping_</span>",
-    heroBio: "I'm <strong>Achmad Rifaldi</strong> — an Artificial Intelligence undergraduate building machine learning models, LLM/agentic workflows, and data-driven applications.",
-    heroQuote: "Build to solve real problems, evaluate rigorously, and ship cleanly.",
+    heroTitle: "Data. <br>Models. <br><span>Learning_</span>",
+    heroBio: "I'm <strong>Achmad Rifaldi</strong> — an Artificial Intelligence undergraduate learning by building machine learning models, LLM-based prototypes, and data-driven applications.",
+    heroQuote: "Build small, evaluate honestly, and document what I learn.",
     ctaWork: "View selected work",
     ctaGithub: "Explore GitHub",
     heroTermWelcome: "Welcome to Rifaldi's portfolio shell. Type <span class=\"output-green\">help</span> or choose a quick command below.",
@@ -39,22 +39,22 @@ const i18n = {
     heroPlaceholder: "type 'help', 'projects', 'whoami', 'lang id'...",
     workKicker: "SELECTED WORK / INDEX",
     workTitle: "Selected <br><span>builds_</span>",
-    workSubtitle: "A curated collection of machine learning, AI tooling, and software engineering projects built to solve real-world problems.",
+    workSubtitle: "Selected machine learning, AI tooling, and software projects from coursework, competitions, and self-study.",
     filterAll: "All",
-    cardSatellite: "AI copilot combining ML anomaly detection with LLM-based root-cause diagnostics to flag satellite telemetry faults and recommend operator actions.",
-    cardFraud: "End-to-end credit card fraud detection pipeline using out-of-fold feature engineering and a LightGBM + XGBoost ensemble.",
+    cardSatellite: "Prototype combining ML anomaly detection with LLM-generated explanations on simulated satellite telemetry, suggesting possible causes and operator actions.",
+    cardFraud: "Kaggle Playground Series credit card fraud detection using out-of-fold feature engineering and a LightGBM + XGBoost ensemble.",
     cardScout: "Python CLI tool enabling scouts to discover emerging football talent from the FIFA 19 dataset with search, filtering, custom sorting algorithms, and player comparison.",
     cardCodequest: "Free Indonesian coding education platform featuring 61 courses, 427 lessons, a local code editor, offline progress tracking, and full PWA support.",
     viewCaseStudy: "View case study",
     skillsKicker: "TOOLKIT / SKILLS",
     skillsTitle: "Skills &amp; <br><span>tools_</span>",
-    skillsSubtitle: "Core technologies I use to build machine learning pipelines, AI tooling, and reliable software.",
+    skillsSubtitle: "Technologies I have used in my projects so far.",
     skill1: "Data preprocessing, feature engineering, and predictive modeling with Python and scikit-learn.",
     skill2: "Building responsive web interfaces, local-first storage, and offline-capable Progressive Web Apps.",
-    skill3: "Developing LLM applications, RAG pipelines, and agentic workflows with Ollama, LangChain, and vector databases.",
-    skill4: "Cleaning, analyzing, and visualizing structured datasets using pandas, NumPy, SQL, Matplotlib, and Seaborn.",
+    skill3: "Prototyping LLM-based explanations (IBM Granite via watsonx.ai) and experimenting with local models via Ollama and RAG.",
+    skill4: "Cleaning and analyzing structured datasets with pandas and NumPy.",
     skill5: "Writing modular Python code with object-oriented design, custom algorithms, data validation, and automated unit tests.",
-    skill6: "Packaging models and automating reproducible workflows with Docker, Git, GitHub Actions, and cloud deployment.",
+    skill6: "Version control with Git and GitHub, and static web deployment with GitHub Pages.",
     contactKicker: "CONTACT / OPEN CHANNEL",
     contactTitle: "Let's build <br>something <br><span>useful_</span>",
     contactIntro: "Have an interesting problem, an internship or junior role, or a collaboration in mind? Reach out via GitHub, LinkedIn, or email.",
@@ -76,26 +76,26 @@ const i18n = {
     sourceCode: "Source code",
     focus: {
       ai: "Building local-first AI tools, ML pipelines, and practical web applications.",
-      ml: "Designing reproducible ML pipelines with rigorous cross-validation and feature engineering.",
-      agents: "Developing LLM applications, RAG pipelines, and tool-using agentic workflows."
+      ml: "Practicing reproducible ML pipelines with cross-validation and leakage-safe feature engineering.",
+      agents: "Exploring LLM applications and RAG, with a longer-term interest in agentic workflows."
     },
     phrases: [
-      "Build to solve real problems, evaluate rigorously, and ship cleanly.",
-      "Data. Models. Shipping — from notebook experiments to working tools.",
+      "Build small, evaluate honestly, and document what I learn.",
+      "Data. Models. Learning — from notebook experiments to working tools.",
       "Learning by building practical ML pipelines and AI workflows."
     ]
   },
   id: {
-    docTitle: "Achmad Rifaldi — AI & Machine Learning Engineer",
+    docTitle: "Achmad Rifaldi — AI Undergraduate · ML & Data Projects",
     skip: "Lewati ke konten",
     navAbout: "Tentang",
     navWork: "Proyek",
     navSkills: "Keahlian",
     navContact: "Kontak",
     navThemes: "Tema",
-    heroTitle: "Data. <br>Model. <br><span>Rilis_</span>",
-    heroBio: "Saya <strong>Achmad Rifaldi</strong> — mahasiswa Artificial Intelligence yang membangun model machine learning, alur kerja LLM/agentic, dan aplikasi berbasis data.",
-    heroQuote: "Membangun solusi nyata, mengevaluasi secara terukur, dan merilis dengan rapi.",
+    heroTitle: "Data. <br>Model. <br><span>Belajar_</span>",
+    heroBio: "Saya <strong>Achmad Rifaldi</strong> — mahasiswa Artificial Intelligence yang belajar dengan membangun model machine learning, prototipe berbasis LLM, dan aplikasi berbasis data.",
+    heroQuote: "Membangun proyek kecil, mengevaluasi dengan jujur, dan mendokumentasikan yang saya pelajari.",
     ctaWork: "Lihat proyek pilihan",
     ctaGithub: "Jelajahi GitHub",
     heroTermWelcome: "Selamat datang di shell portofolio Rifaldi. Ketik <span class=\"output-green\">help</span> atau pilih perintah cepat di bawah.",
@@ -103,22 +103,22 @@ const i18n = {
     heroPlaceholder: "ketik 'help', 'projects', 'whoami', 'lang en'...",
     workKicker: "PROYEK PILIHAN / INDEKS",
     workTitle: "Proyek <br><span>pilihan_</span>",
-    workSubtitle: "Kumpulan proyek machine learning, AI tooling, dan software engineering yang dibangun untuk menyelesaikan masalah nyata.",
+    workSubtitle: "Proyek machine learning, AI tooling, dan software pilihan dari tugas kuliah, kompetisi, dan belajar mandiri.",
     filterAll: "Semua",
-    cardSatellite: "Copilot AI yang menggabungkan deteksi anomali ML dan diagnosis akar masalah berbasis LLM untuk menandai gangguan telemetry satelit serta merekomendasikan tindakan operator.",
-    cardFraud: "Pipeline deteksi penipuan kartu kredit end-to-end dengan feature engineering out-of-fold dan ensemble LightGBM + XGBoost.",
+    cardSatellite: "Prototipe yang menggabungkan deteksi anomali ML dan penjelasan berbasis LLM pada telemetry satelit simulasi, untuk menyarankan kemungkinan penyebab dan tindakan operator.",
+    cardFraud: "Deteksi penipuan kartu kredit menggunakan feature engineering out-of-fold dan ensemble LightGBM + XGBoost (Kaggle Playground Series).",
     cardScout: "CLI Python untuk membantu scout menemukan talenta sepak bola muda dari dataset FIFA 19 melalui pencarian, filter, algoritma sorting manual, dan komparasi pemain.",
     cardCodequest: "Platform belajar coding gratis berbahasa Indonesia dengan 61 kursus, 427 pelajaran, editor kode lokal, pelacakan progres offline, dan dukungan PWA penuh.",
     viewCaseStudy: "Lihat studi kasus",
     skillsKicker: "TOOLKIT / KEAHLIAN",
     skillsTitle: "Keahlian &amp; <br><span>tools_</span>",
-    skillsSubtitle: "Teknologi inti yang saya gunakan untuk membangun pipeline machine learning, AI tooling, dan software yang andal.",
+    skillsSubtitle: "Teknologi yang sudah saya gunakan di proyek-proyek saya sejauh ini.",
     skill1: "Preprocessing data, feature engineering, dan pemodelan prediktif dengan Python serta scikit-learn.",
     skill2: "Membangun antarmuka web responsif, penyimpanan lokal, dan Progressive Web Apps yang tetap berjalan saat offline.",
-    skill3: "Mengembangkan aplikasi LLM, pipeline RAG, dan alur kerja agentic dengan Ollama, LangChain, serta vector database.",
-    skill4: "Membersihkan, menganalisis, dan memvisualisasikan dataset terstruktur dengan pandas, NumPy, SQL, Matplotlib, dan Seaborn.",
+    skill3: "Membuat prototipe penjelasan berbasis LLM (IBM Granite melalui watsonx.ai) dan bereksperimen dengan model lokal lewat Ollama serta RAG.",
+    skill4: "Membersihkan dan menganalisis dataset terstruktur dengan pandas dan NumPy.",
     skill5: "Menulis kode Python modular dengan desain berorientasi objek (OOP), algoritma kustom, validasi data, dan unit test otomatis.",
-    skill6: "Mengemas model dan mengotomatiskan alur kerja reproduksibel dengan Docker, Git, GitHub Actions, dan deployment cloud.",
+    skill6: "Version control dengan Git dan GitHub, serta deployment web statis menggunakan GitHub Pages.",
     contactKicker: "KONTAK / KANAL TERBUKA",
     contactTitle: "Mari bangun <br>sesuatu yang <br><span>berguna_</span>",
     contactIntro: "Punya masalah menarik, peluang magang atau posisi junior, atau ide kolaborasi? Hubungi saya lewat GitHub, LinkedIn, atau email.",
@@ -140,12 +140,12 @@ const i18n = {
     sourceCode: "Kode sumber",
     focus: {
       ai: "Membangun AI tooling local-first, pipeline ML, dan aplikasi web yang praktis.",
-      ml: "Merancang pipeline ML yang reproduksibel dengan cross-validation dan feature engineering yang terukur.",
-      agents: "Mengembangkan aplikasi LLM, pipeline RAG, dan alur kerja agentic berbasis tools."
+      ml: "Melatih pipeline ML yang reproduksibel dengan cross-validation dan feature engineering yang aman dari data leakage.",
+      agents: "Mengeksplorasi aplikasi LLM dan RAG, dengan ketertarikan jangka panjang pada alur kerja agentic."
     },
     phrases: [
-      "Membangun solusi nyata, mengevaluasi secara terukur, dan merilis dengan rapi.",
-      "Data. Model. Rilis — dari eksperimen notebook hingga alat yang berguna.",
+      "Membangun proyek kecil, mengevaluasi dengan jujur, dan mendokumentasikan yang saya pelajari.",
+      "Data. Model. Belajar — dari eksperimen notebook hingga alat yang berguna.",
       "Belajar dengan membangun pipeline ML dan alur kerja AI yang praktis."
     ]
   }
@@ -156,16 +156,16 @@ const projects = {
     category: "#1 DETECT · AI & TELEMETRY",
     title: "Satellite Anomaly Copilot",
     en: {
-      description: "AI copilot combining ML anomaly detection with LLM-based root-cause diagnostics to flag satellite telemetry faults and recommend operator actions.",
+      description: "Prototype combining ML anomaly detection with LLM-generated explanations on simulated satellite telemetry, suggesting possible causes and operator actions.",
       challenge: "Satellite telemetry streams generate continuous high-volume sensor data. Manually inspecting raw readings makes subtle anomalies easy to miss and slow to diagnose.",
       solution: "Combined NumPy telemetry simulation, rolling-window feature engineering in pandas, Isolation Forest anomaly detection, IBM Granite explanations via watsonx.ai, and an interactive Streamlit dashboard.",
-      result: "Delivered an end-to-end prototype from raw telemetry ingestion to anomaly detection, root-cause explanation, and operator recommendations, evaluated with precision, recall, and F1 against simulated ground truth."
+      result: "Built a working prototype from simulated telemetry to anomaly detection, LLM-generated explanations, and operator suggestions. Evaluated with precision, recall, and F1 against simulated ground truth only; it has not been tested on real spacecraft data."
     },
     id: {
-      description: "Copilot AI yang mendeteksi anomali pada telemetry satelit, menjelaskan penyebabnya dalam bahasa sederhana, dan merekomendasikan tindakan operator.",
+      description: "Prototipe yang menggabungkan deteksi anomali ML dan penjelasan berbasis LLM pada telemetry satelit simulasi, untuk menyarankan kemungkinan penyebab dan tindakan operator.",
       challenge: "Telemetry satelit terus-menerus menghasilkan data sensor dalam volume besar. Membaca angka mentah secara manual membuat anomali halus mudah terlewat dan lambat didiagnosis.",
       solution: "Menggabungkan simulasi telemetry NumPy, rolling-window feature engineering dengan pandas, Isolation Forest, penjelasan IBM Granite melalui watsonx.ai, dan dashboard Streamlit interaktif.",
-      result: "Prototipe end-to-end dari data telemetry mentah hingga deteksi anomali, penjelasan akar masalah, dan rekomendasi operator; dievaluasi dengan precision, recall, dan F1 terhadap ground-truth simulasi."
+      result: "Prototipe yang berjalan dari telemetry simulasi hingga deteksi anomali, penjelasan berbasis LLM, dan saran tindakan operator. Dievaluasi dengan precision, recall, dan F1 hanya terhadap ground-truth simulasi; belum diuji pada data satelit nyata."
     },
     tags: ["Python", "scikit-learn", "Streamlit", "LLM"],
     repoUrl: "https://github.com/AchmadRifaldie/satellite-anomaly-copilot"
@@ -174,13 +174,13 @@ const projects = {
     category: "#2 CLASSIFY · MACHINE LEARNING",
     title: "Credit Card Fraud Detection",
     en: {
-      description: "End-to-end credit card fraud detection pipeline for Kaggle Playground Series s6e11 focused on extreme class imbalance, leakage prevention, and gradient-boosted ensembles.",
+      description: "Credit card fraud detection pipeline for Kaggle Playground Series s6e11 focused on extreme class imbalance, leakage prevention, and gradient-boosted ensembles.",
       challenge: "The dataset exhibits severe class imbalance (98.33% legitimate transactions vs. 1.67% fraud), requiring models that capture rare fraudulent patterns without leaking validation fold statistics.",
       solution: "Implemented out-of-fold target encoding, composite risk features, 10-fold cross-validation, and rank averaging across 10 LightGBM and 10 XGBoost models.",
       result: "Achieved a best recorded public leaderboard ROC-AUC of 0.94785 (rank #584) using a shallow-trees ensemble."
     },
     id: {
-      description: "Pipeline deteksi penipuan kartu kredit end-to-end untuk Kaggle Playground Series s6e11 dengan fokus pada class imbalance ekstrem, pencegahan data leakage, dan ensemble model.",
+      description: "Pipeline deteksi penipuan kartu kredit untuk Kaggle Playground Series s6e11 dengan fokus pada class imbalance ekstrem, pencegahan data leakage, dan ensemble model.",
       challenge: "Dataset memiliki ketimpangan kelas ekstrem (98,33% transaksi normal vs. 1,67% penipuan), sehingga model harus menangkap pola langka tanpa membocorkan statistik fold validasi.",
       solution: "Menerapkan target encoding out-of-fold, composite risk features, 10-fold cross-validation, serta rank averaging dari 10 model LightGBM dan 10 model XGBoost.",
       result: "Mencapai public leaderboard ROC-AUC terbaik yang tercatat sebesar 0.94785 (peringkat #584) pada iterasi shallow trees ensemble."
@@ -871,11 +871,11 @@ function runCommand(rawCommand) {
       break;
     case "whoami":
       printLine(currentLang === "id"
-        ? "Achmad Rifaldi — Mahasiswa Artificial Intelligence\nUniversitas Cakrawala · AI · ML · Data Science\nMembangun model machine learning, alur kerja LLM/agentic, dan software berbasis data."
-        : "Achmad Rifaldi — Artificial Intelligence undergraduate\nUniversitas Cakrawala · AI · ML · Data Science\nBuilding machine learning models, LLM/agentic workflows, and data-driven software.");
+        ? "Achmad Rifaldi — Mahasiswa Artificial Intelligence\nUniversitas Cakrawala · AI · ML · Data Science\nBelajar dengan membangun model machine learning, prototipe berbasis LLM, dan software berbasis data."
+        : "Achmad Rifaldi — Artificial Intelligence undergraduate\nUniversitas Cakrawala · AI · ML · Data Science\nLearning by building machine learning models, LLM-based prototypes, and data-driven software.");
       break;
     case "skills":
-      printLine("AI / ML ....... [python] [scikit-learn] [lightgbm] [xgboost]\nDATA / SQL .... [pandas] [numpy] [sql] [matplotlib] [seaborn]\nAI TOOLING .... [llm] [rag] [ollama] [langchain]\nENGINEERING ... [python-oop] [unit-test] [javascript] [pwa]\nMLOPS ......... [docker] [git] [github-actions]");
+      printLine("AI / ML ....... [python] [scikit-learn] [lightgbm] [xgboost]\nDATA .......... [pandas] [numpy]\nAI TOOLING .... [llm] [rag] [ollama] [watsonx]\nENGINEERING ... [python-oop] [unit-test] [javascript] [pwa]\nGIT / DEPLOY .. [git] [github] [github-pages]");
       break;
     case "projects":
       printLine(currentLang === "id"
