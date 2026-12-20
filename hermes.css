@@ -394,6 +394,49 @@
   color-scheme: dark;
 }
 
+:root[data-theme="neuron"] {
+  --bg: #050811;
+  --bg-deep: #03050c;
+  --surface: rgba(12, 20, 38, 0.72);
+  --text: #eef6ff;
+  --muted: #8ea4c8;
+  --line: rgba(56, 189, 248, 0.22);
+  --blue: #38bdf8;
+  --blue-strong: #6366f1;
+  --paper: #38bdf8;
+  --ink: #041221;
+  --art: #38bdf8;
+  --grid-line: transparent;
+  --work-bg: rgba(7, 12, 24, 0.72);
+  --work-text: #eef6ff;
+  --work-muted: #93a8cc;
+  --work-line: rgba(56, 189, 248, 0.22);
+  --work-surface: rgba(14, 23, 44, 0.76);
+  --work-paper: #38bdf8;
+  --visual-ai: rgba(56, 189, 248, 0.16);
+  --visual-web: rgba(99, 102, 241, 0.18);
+  --visual-data: rgba(168, 85, 247, 0.18);
+  --contact-bg: linear-gradient(135deg, rgba(14, 25, 52, 0.84) 0%, rgba(28, 18, 58, 0.84) 100%);
+  --contact-text: #eef6ff;
+  --terminal-bg: rgba(6, 10, 22, 0.78);
+  --terminal-panel: rgba(14, 22, 42, 0.84);
+  --terminal-bar: rgba(4, 8, 18, 0.82);
+  --terminal-text: #eef6ff;
+  --terminal-muted: #7f97be;
+  --terminal-line: rgba(56, 189, 248, 0.24);
+  --terminal-accent: #38bdf8;
+  --terminal-cmd: #a78bfa;
+  --terminal-error: #fb7185;
+  --terminal-shadow: 0 0 36px rgba(56, 189, 248, 0.14), 0 18px 42px rgba(2, 6, 23, 0.55);
+  --terminal-status-text: #041221;
+  --font-display: "Space Grotesk", "Oswald", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --radius-btn: 999px;
+  --radius-card: 12px;
+  --radius-terminal: 12px;
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
 }

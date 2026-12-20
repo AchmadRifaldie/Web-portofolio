@@ -15,13 +15,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hermes.css?v=5">
-  <link rel="stylesheet" href="hybrid.css?v=5">
+  <link rel="stylesheet" href="hermes.css?v=6">
+  <link rel="stylesheet" href="hybrid.css?v=6">
   <script>
     try {
       const saved = localStorage.getItem("portfolio-hybrid-theme");
       const aliases = { dark: "cli", hermes: "cli", light: "paper" };
-      const valid = ["cli", "paper", "matrix", "sunset", "brutalist", "glass", "win95", "mono", "pixel"];
+      const valid = ["cli", "paper", "matrix", "sunset", "brutalist", "glass", "win95", "mono", "pixel", "neuron"];
       const resolved = aliases[saved] || saved;
       document.documentElement.dataset.theme = valid.includes(resolved) ? resolved : "cli";
       const savedLang = localStorage.getItem("portfolio-hybrid-lang");
@@ -29,10 +29,11 @@
     } catch {}
     document.documentElement.classList.add("js");
   </script>
-  <script src="hybrid.js?v=5" defer></script>
+  <script src="hybrid.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten" data-i18n="skip">Skip to content</a>
+  <canvas class="neuron-bg" id="neuron-bg" aria-hidden="true"></canvas>
   <div class="site-frame" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -380,7 +381,7 @@
           <p class="section-kicker">INTERACTIVE / THEME TERMINAL</p>
           <h2 id="playground-title">Try this terminal<span class="ascii-cursor">_</span></h2>
         </div>
-        <p data-i18n-html="themeSubtitle">Type a theme name (<code>pixel</code>, <code>glass</code>, <code>win95</code>, <code>mono</code>, etc.) or pick one below.</p>
+        <p data-i18n-html="themeSubtitle">Type a theme name (<code>neuron</code>, <code>pixel</code>, <code>glass</code>, <code>win95</code>, etc.) or pick one below.</p>
       </div>
       <div class="interactive-terminal theme-terminal reveal">
         <div class="terminal-titlebar">
@@ -389,8 +390,8 @@
           <span id="terminal-theme-badge">active: cli</span>
         </div>
         <div class="terminal-output terminal-output--theme" id="theme-terminal-output" role="log" aria-live="polite" aria-label="Theme switch log">
-          <div class="output-line output-line--muted" data-i18n="themeTermHeader">Theme Engine v2.1 — 9 web designs loaded.</div>
-          <div class="output-line" data-i18n-html="themeTermWelcome">Type a theme name (<span class="output-green">cli</span>, <span class="output-green">pixel</span>, <span class="output-green">glass</span>, <span class="output-green">win95</span>, <span class="output-green">mono</span>, <span class="output-green">matrix</span>, <span class="output-green">sunset</span>, <span class="output-green">brutalist</span>, <span class="output-green">paper</span>) or choose one below.</div>
+          <div class="output-line output-line--muted" data-i18n="themeTermHeader">Theme Engine v2.2 — 10 web designs loaded.</div>
+          <div class="output-line" data-i18n-html="themeTermWelcome">Type a theme name (<span class="output-green">cli</span>, <span class="output-green">neuron</span>, <span class="output-green">pixel</span>, <span class="output-green">glass</span>, <span class="output-green">win95</span>, <span class="output-green">mono</span>, <span class="output-green">matrix</span>, <span class="output-green">sunset</span>, <span class="output-green">brutalist</span>, <span class="output-green">paper</span>) or choose one below.</div>
         </div>
         <div class="terminal-quick-actions terminal-quick-actions--themes" role="group" aria-label="Select web design theme">
           <span>THEMES</span>
@@ -403,13 +404,14 @@
           <button type="button" data-theme-pick="win95" aria-pressed="false">win95</button>
           <button type="button" data-theme-pick="mono" aria-pressed="false">mono</button>
           <button type="button" data-theme-pick="pixel" aria-pressed="false">pixel</button>
+          <button type="button" data-theme-pick="neuron" aria-pressed="false">neuron</button>
         </div>
         <form class="terminal-input-row" id="theme-terminal-form">
           <label class="sr-only" for="theme-command-input">Theme switch command</label>
           <span class="terminal-prompt" aria-hidden="true">visitor@rifaldi:~/themes$</span>
-          <input id="theme-command-input" name="theme-command" type="text" autocomplete="off" spellcheck="false" placeholder="type 'pixel', 'glass', 'win95', 'mono', 'random', or 'list'...">
+          <input id="theme-command-input" name="theme-command" type="text" autocomplete="off" spellcheck="false" placeholder="type 'neuron', 'pixel', 'glass', 'win95', 'random', or 'list'...">
         </form>
-        <div class="terminal-statusbar"><span id="terminal-status-mode">THEME: CLI</span><span>9 designs ready</span><span>Tab: autocomplete</span></div>
+        <div class="terminal-statusbar"><span id="terminal-status-mode">THEME: CLI</span><span>10 designs ready</span><span>Tab: autocomplete</span></div>
       </div>
     </section>
   </main>

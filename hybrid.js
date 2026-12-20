@@ -64,10 +64,10 @@ const i18n = {
     btnLinkedin: "Connect on LinkedIn",
     btnEmail: "Send email",
     contactNote: "GitHub and LinkedIn open in a new tab. Email opens your default mail client.",
-    themeSubtitle: "Type a theme name (<code>pixel</code>, <code>glass</code>, <code>win95</code>, <code>mono</code>, etc.) or pick one below.",
-    themeTermHeader: "Theme Engine v2.1 — 9 web designs loaded.",
-    themeTermWelcome: "Type a theme name (<span class=\"output-green\">cli</span>, <span class=\"output-green\">pixel</span>, <span class=\"output-green\">glass</span>, <span class=\"output-green\">win95</span>, <span class=\"output-green\">mono</span>, <span class=\"output-green\">matrix</span>, <span class=\"output-green\">sunset</span>, <span class=\"output-green\">brutalist</span>, <span class=\"output-green\">paper</span>) or choose one below.",
-    themePlaceholder: "type 'pixel', 'glass', 'win95', 'mono', 'random', or 'list'...",
+    themeSubtitle: "Type a theme name (<code>neuron</code>, <code>pixel</code>, <code>glass</code>, <code>win95</code>, etc.) or pick one below.",
+    themeTermHeader: "Theme Engine v2.2 — 10 web designs loaded.",
+    themeTermWelcome: "Type a theme name (<span class=\"output-green\">cli</span>, <span class=\"output-green\">neuron</span>, <span class=\"output-green\">pixel</span>, <span class=\"output-green\">glass</span>, <span class=\"output-green\">win95</span>, <span class=\"output-green\">mono</span>, <span class=\"output-green\">matrix</span>, <span class=\"output-green\">sunset</span>, <span class=\"output-green\">brutalist</span>, <span class=\"output-green\">paper</span>) or choose one below.",
+    themePlaceholder: "type 'neuron', 'pixel', 'glass', 'win95', 'random', or 'list'...",
     modalChallenge: "THE CHALLENGE",
     modalApproach: "THE APPROACH",
     modalOutcome: "OUTCOME",
@@ -128,10 +128,10 @@ const i18n = {
     btnLinkedin: "Terhubung di LinkedIn",
     btnEmail: "Kirim email",
     contactNote: "GitHub dan LinkedIn dibuka di tab baru. Email membuka aplikasi email default kamu.",
-    themeSubtitle: "Ketik nama tema (<code>pixel</code>, <code>glass</code>, <code>win95</code>, <code>mono</code>, dll.) atau pilih tema di bawah.",
-    themeTermHeader: "Theme Engine v2.1 — 9 desain web siap digunakan.",
-    themeTermWelcome: "Ketik nama tema (<span class=\"output-green\">cli</span>, <span class=\"output-green\">pixel</span>, <span class=\"output-green\">glass</span>, <span class=\"output-green\">win95</span>, <span class=\"output-green\">mono</span>, <span class=\"output-green\">matrix</span>, <span class=\"output-green\">sunset</span>, <span class=\"output-green\">brutalist</span>, <span class=\"output-green\">paper</span>) atau pilih di bawah.",
-    themePlaceholder: "ketik 'pixel', 'glass', 'win95', 'mono', 'random', atau 'list'...",
+    themeSubtitle: "Ketik nama tema (<code>neuron</code>, <code>pixel</code>, <code>glass</code>, <code>win95</code>, dll.) atau pilih tema di bawah.",
+    themeTermHeader: "Theme Engine v2.2 — 10 desain web siap digunakan.",
+    themeTermWelcome: "Ketik nama tema (<span class=\"output-green\">cli</span>, <span class=\"output-green\">neuron</span>, <span class=\"output-green\">pixel</span>, <span class=\"output-green\">glass</span>, <span class=\"output-green\">win95</span>, <span class=\"output-green\">mono</span>, <span class=\"output-green\">matrix</span>, <span class=\"output-green\">sunset</span>, <span class=\"output-green\">brutalist</span>, <span class=\"output-green\">paper</span>) atau pilih di bawah.",
+    themePlaceholder: "ketik 'neuron', 'pixel', 'glass', 'win95', 'random', atau 'list'...",
     modalChallenge: "TANTANGAN",
     modalApproach: "PENDEKATAN",
     modalOutcome: "HASIL",
@@ -281,6 +281,12 @@ const themeDesigns = {
     icon: "▣",
     metaColor: "#1a1c2c",
     description: "8-bit retro pixel art arcade + stepped RPG borders"
+  },
+  neuron: {
+    label: "Neuron",
+    icon: "✦",
+    metaColor: "#050811",
+    description: "Interactive neural particle field with cursor-following dots & synapses"
   }
 };
 
@@ -317,7 +323,12 @@ const themeAliases = {
   "8bit": "pixel",
   arcade: "pixel",
   rpg: "pixel",
-  pixelart: "pixel"
+  pixelart: "pixel",
+  neural: "neuron",
+  dots: "neuron",
+  particles: "neuron",
+  synapse: "neuron",
+  brain: "neuron"
 };
 
 const themeChips = [...document.querySelectorAll("[data-theme-pick]")];
@@ -366,6 +377,10 @@ function applyTheme(themeKey, persist = true) {
     drawMatrix(performance.now(), true);
   }
 
+  if (typeof syncNeuronBackground === "function") {
+    syncNeuronBackground(resolved);
+  }
+
   return resolved;
 }
 
@@ -378,8 +393,6 @@ function cycleTheme(step = 1) {
 themeToggle.addEventListener("click", () => {
   cycleTheme(1);
 });
-
-applyTheme(getCurrentTheme(), false);
 
 function setMenu(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
@@ -772,7 +785,7 @@ function printThemesList(targetPrinter = printThemeLine) {
     const padded = key.padEnd(10, " ");
     return `  ${marker} ${padded} -> ${themeDesigns[key].description}`;
   });
-  const header = currentLang === "id" ? "desain web tersedia (09):" : "available web designs (09):";
+  const header = currentLang === "id" ? "desain web tersedia (10):" : "available web designs (10):";
   const usage = currentLang === "id" ? "cara pakai: <nama> | next | prev | random | list | clear" : "usage: <name> | next | prev | random | list | clear";
   targetPrinter(`${header}\n${rows.join("\n")}\n\n${usage}`);
 }
@@ -790,8 +803,8 @@ function runThemeCommand(rawCommand) {
 
   if (arg === "help") {
     printThemeLine(currentLang === "id"
-      ? "perintah terminal tema:\n  <nama>   -> terapkan desain (cli, paper, matrix, sunset, brutalist, glass, win95, mono, pixel)\n  list     -> lihat semua 9 desain web\n  next     -> tema berikutnya\n  prev     -> tema sebelumnya\n  random   -> tema acak\n  clear    -> bersihkan log"
-      : "theme switcher commands:\n  <name>   -> apply design (cli, paper, matrix, sunset, brutalist, glass, win95, mono, pixel)\n  list     -> show all 9 web designs\n  next     -> next theme\n  prev     -> previous theme\n  random   -> random theme\n  clear    -> clear log");
+      ? "perintah terminal tema:\n  <nama>   -> terapkan desain (cli, paper, matrix, sunset, brutalist, glass, win95, mono, pixel, neuron)\n  list     -> lihat semua 10 desain web\n  next     -> tema berikutnya\n  prev     -> tema sebelumnya\n  random   -> tema acak\n  clear    -> bersihkan log"
+      : "theme switcher commands:\n  <name>   -> apply design (cli, paper, matrix, sunset, brutalist, glass, win95, mono, pixel, neuron)\n  list     -> show all 10 web designs\n  next     -> next theme\n  prev     -> previous theme\n  random   -> random theme\n  clear    -> clear log");
     return;
   }
 
@@ -1014,6 +1027,243 @@ document.addEventListener("keydown", (event) => {
 const heroTerminal = document.querySelector(".hero-terminal");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const neuronCanvas = document.querySelector("#neuron-bg");
+const neuronCtx = neuronCanvas ? neuronCanvas.getContext("2d") : null;
+let neuronNodes = [];
+let neuronFrameId = 0;
+let neuronWidth = 0;
+let neuronHeight = 0;
+let neuronRunning = false;
+const neuronPointer = { x: -9999, y: -9999, active: false };
+const neuronRipples = [];
+
+function createNeuronNode() {
+  const speed = 0.25 + Math.random() * 0.55;
+  const angle = Math.random() * Math.PI * 2;
+  const palette = [
+    [56, 189, 248],
+    [129, 140, 248],
+    [192, 132, 252]
+  ];
+  return {
+    x: Math.random() * neuronWidth,
+    y: Math.random() * neuronHeight,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    baseRadius: 1.5 + Math.random() * 2.1,
+    phase: Math.random() * Math.PI * 2,
+    color: palette[Math.floor(Math.random() * palette.length)]
+  };
+}
+
+function resizeNeuronCanvas() {
+  if (!neuronCanvas || !neuronCtx) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  neuronWidth = window.innerWidth;
+  neuronHeight = window.innerHeight;
+  neuronCanvas.width = Math.round(neuronWidth * dpr);
+  neuronCanvas.height = Math.round(neuronHeight * dpr);
+  neuronCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const targetCount = Math.max(48, Math.min(130, Math.round((neuronWidth * neuronHeight) / 11500)));
+  if (neuronNodes.length < targetCount) {
+    while (neuronNodes.length < targetCount) neuronNodes.push(createNeuronNode());
+  } else if (neuronNodes.length > targetCount) {
+    neuronNodes.length = targetCount;
+  }
+}
+
+function renderNeuronFrame(time, staticOnly = false) {
+  if (!neuronCtx) return;
+  neuronCtx.clearRect(0, 0, neuronWidth, neuronHeight);
+
+  const linkDist = neuronWidth < 760 ? 105 : 135;
+  const cursorRadius = neuronWidth < 760 ? 150 : 220;
+
+  if (!staticOnly) {
+    for (let i = neuronRipples.length - 1; i >= 0; i -= 1) {
+      const ripple = neuronRipples[i];
+      ripple.radius += 5.5;
+      ripple.alpha *= 0.94;
+      if (ripple.alpha < 0.02) neuronRipples.splice(i, 1);
+    }
+
+    for (const node of neuronNodes) {
+      if (neuronPointer.active) {
+        const dx = neuronPointer.x - node.x;
+        const dy = neuronPointer.y - node.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1 && dist < cursorRadius) {
+          const pull = (1 - dist / cursorRadius) * 0.095;
+          if (dist > 34) {
+            node.vx += (dx / dist) * pull;
+            node.vy += (dy / dist) * pull;
+          } else {
+            // Gentle orbital swirl right around cursor so dots dance instead of clumping
+            node.vx += (-dy / dist) * 0.08 - (dx / dist) * 0.05;
+            node.vy += (dx / dist) * 0.08 - (dy / dist) * 0.05;
+          }
+        }
+      }
+
+      // Soft speed damping to preserve natural drift
+      const speed = Math.hypot(node.vx, node.vy);
+      if (speed > 2.4) {
+        node.vx = (node.vx / speed) * 2.4;
+        node.vy = (node.vy / speed) * 2.4;
+      } else if (speed > 0.7) {
+        node.vx *= 0.985;
+        node.vy *= 0.985;
+      }
+
+      node.x += node.vx;
+      node.y += node.vy;
+
+      if (node.x < -12) node.x = neuronWidth + 12;
+      else if (node.x > neuronWidth + 12) node.x = -12;
+      if (node.y < -12) node.y = neuronHeight + 12;
+      else if (node.y > neuronHeight + 12) node.y = -12;
+    }
+  }
+
+  // Draw synaptic connections between nearby nodes
+  neuronCtx.lineWidth = 1;
+  for (let i = 0; i < neuronNodes.length; i += 1) {
+    const a = neuronNodes[i];
+    for (let j = i + 1; j < neuronNodes.length; j += 1) {
+      const b = neuronNodes[j];
+      const dx = a.x - b.x;
+      const dy = a.y - b.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < linkDist) {
+        const alpha = (1 - dist / linkDist) * 0.34;
+        neuronCtx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+        neuronCtx.beginPath();
+        neuronCtx.moveTo(a.x, a.y);
+        neuronCtx.lineTo(b.x, b.y);
+        neuronCtx.stroke();
+      }
+    }
+
+    // Draw bright synaptic web to active cursor
+    if (neuronPointer.active) {
+      const dx = neuronPointer.x - a.x;
+      const dy = neuronPointer.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < cursorRadius) {
+        const alpha = (1 - dist / cursorRadius) * 0.62;
+        neuronCtx.strokeStyle = `rgba(129, 140, 248, ${alpha.toFixed(3)})`;
+        neuronCtx.beginPath();
+        neuronCtx.moveTo(a.x, a.y);
+        neuronCtx.lineTo(neuronPointer.x, neuronPointer.y);
+        neuronCtx.stroke();
+      }
+    }
+  }
+
+  // Draw click ripples
+  for (const ripple of neuronRipples) {
+    neuronCtx.strokeStyle = `rgba(56, 189, 248, ${ripple.alpha.toFixed(3)})`;
+    neuronCtx.lineWidth = 1.5;
+    neuronCtx.beginPath();
+    neuronCtx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+    neuronCtx.stroke();
+  }
+
+  // Draw glowing neuron dots
+  for (const node of neuronNodes) {
+    const pulse = staticOnly ? 1 : 0.8 + 0.28 * Math.sin(time * 0.0024 + node.phase);
+    const radius = node.baseRadius * pulse;
+    const [r, g, b] = node.color;
+    neuronCtx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.9)`;
+    neuronCtx.beginPath();
+    neuronCtx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+    neuronCtx.fill();
+  }
+
+  // Subtle glowing cursor halo
+  if (neuronPointer.active) {
+    const glow = neuronCtx.createRadialGradient(
+      neuronPointer.x,
+      neuronPointer.y,
+      0,
+      neuronPointer.x,
+      neuronPointer.y,
+      26
+    );
+    glow.addColorStop(0, "rgba(56, 189, 248, 0.45)");
+    glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+    neuronCtx.fillStyle = glow;
+    neuronCtx.beginPath();
+    neuronCtx.arc(neuronPointer.x, neuronPointer.y, 26, 0, Math.PI * 2);
+    neuronCtx.fill();
+  }
+}
+
+function animateNeuron(time) {
+  if (!neuronRunning) return;
+  renderNeuronFrame(time, false);
+  neuronFrameId = window.requestAnimationFrame(animateNeuron);
+}
+
+function syncNeuronBackground(themeKey) {
+  if (!neuronCanvas || !neuronCtx) return;
+  const shouldRun = themeKey === "neuron";
+  if (!shouldRun) {
+    neuronRunning = false;
+    window.cancelAnimationFrame(neuronFrameId);
+    neuronCtx.clearRect(0, 0, neuronWidth, neuronHeight);
+    return;
+  }
+
+  resizeNeuronCanvas();
+  if (reducedMotion.matches) {
+    neuronRunning = false;
+    window.cancelAnimationFrame(neuronFrameId);
+    renderNeuronFrame(performance.now(), true);
+    return;
+  }
+
+  if (!neuronRunning) {
+    neuronRunning = true;
+    neuronFrameId = window.requestAnimationFrame(animateNeuron);
+  }
+}
+
+window.addEventListener("resize", () => {
+  if (getCurrentTheme() === "neuron") {
+    resizeNeuronCanvas();
+    if (reducedMotion.matches) renderNeuronFrame(performance.now(), true);
+  }
+});
+
+window.addEventListener("pointermove", (event) => {
+  neuronPointer.x = event.clientX;
+  neuronPointer.y = event.clientY;
+  neuronPointer.active = true;
+}, { passive: true });
+
+window.addEventListener("pointerleave", () => {
+  neuronPointer.active = false;
+});
+
+window.addEventListener("pointerdown", (event) => {
+  if (getCurrentTheme() !== "neuron" || reducedMotion.matches) return;
+  neuronRipples.push({ x: event.clientX, y: event.clientY, radius: 6, alpha: 0.65 });
+  for (const node of neuronNodes) {
+    const dx = node.x - event.clientX;
+    const dy = node.y - event.clientY;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 1 && dist < 170) {
+      const push = (1 - dist / 170) * 2.6;
+      node.vx += (dx / dist) * push;
+      node.vy += (dy / dist) * push;
+    }
+  }
+}, { passive: true });
+
+reducedMotion.addEventListener("change", () => syncNeuronBackground(getCurrentTheme()));
+applyTheme(getCurrentTheme(), false);
 applyLanguage(currentLang, false);
 
 if (!reducedMotion.matches && window.matchMedia("(pointer: fine)").matches && heroTerminal) {

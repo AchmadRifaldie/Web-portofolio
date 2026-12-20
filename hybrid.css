@@ -1331,6 +1331,105 @@ body {
   box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
 }
 
+.neuron-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+:root[data-theme="neuron"] .neuron-bg {
+  display: block;
+}
+
+:root[data-theme="neuron"] main {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="neuron"] body {
+  background-color: #050811;
+  background-image: radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.08), transparent 60%);
+}
+
+:root[data-theme="neuron"] .site-frame {
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+:root[data-theme="neuron"] .site-header {
+  background: rgba(5, 8, 17, 0.68);
+  backdrop-filter: blur(14px);
+}
+
+:root[data-theme="neuron"] .hero h1,
+:root[data-theme="neuron"] .section-heading h2,
+:root[data-theme="neuron"] .contact-copy h2,
+:root[data-theme="neuron"] .playground-heading h2 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.18);
+}
+
+:root[data-theme="neuron"] .terminal-window,
+:root[data-theme="neuron"] .interactive-terminal,
+:root[data-theme="neuron"] .work.section-shell,
+:root[data-theme="neuron"] .contact-panel,
+:root[data-theme="neuron"] .project-dialog,
+:root[data-theme="neuron"] .skills-grid {
+  backdrop-filter: blur(12px);
+}
+
+:root[data-theme="neuron"] .project-visual {
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.1);
+}
+
+:root[data-theme="neuron"] .hybrid-marquee {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+:root[data-theme="neuron"] .system-tabs,
+:root[data-theme="neuron"] .system-strip__status,
+:root[data-theme="neuron"] .availability-tag {
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+:root[data-theme="neuron"] .system-strip__status {
+  margin-top: 6px;
+  border-top: 1px solid var(--blue);
+}
+
+:root[data-theme="neuron"] .system-tab,
+:root[data-theme="neuron"] .button--primary span[aria-hidden="true"],
+:root[data-theme="neuron"] .filter-button.active,
+:root[data-theme="neuron"] .filter-button:hover,
+:root[data-theme="neuron"] .project-nav:hover:not(:disabled),
+:root[data-theme="neuron"] .dialog-action,
+:root[data-theme="neuron"] .dialog-close-bottom {
+  color: #041221;
+}
+
+:root[data-theme="neuron"] .system-tab.active,
+:root[data-theme="neuron"] .system-tab:hover {
+  color: #38bdf8;
+  background: #050811;
+}
+
+:root[data-theme="neuron"] .filter-button,
+:root[data-theme="neuron"] .project-nav,
+:root[data-theme="neuron"] .theme-toggle,
+:root[data-theme="neuron"] .lang-toggle,
+:root[data-theme="neuron"] .terminal-quick-actions button {
+  border-radius: 999px;
+}
+
 @media (max-width: 760px) {
   .header-controls {
     margin-left: auto;
