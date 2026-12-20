@@ -1037,14 +1037,164 @@ let neuronRunning = false;
 const neuronPointer = { x: -9999, y: -9999, active: false };
 const neuronRipples = [];
 
+const neuronPresets = {
+  cli: {
+    palette: [[27, 27, 255], [143, 167, 255], [114, 230, 212]],
+    lineColor: [99, 119, 255],
+    lineAlpha: 0.24,
+    cursorLineColor: [143, 167, 255],
+    cursorLineAlpha: 0.5,
+    haloColor: [27, 27, 255],
+    haloAlpha: 0.26,
+    rippleColor: [143, 167, 255],
+    nodeAlpha: 0.78,
+    shape: "circle",
+    sizeScale: 0.95,
+    lineWidth: 1,
+    densityDivisor: 13500
+  },
+  paper: {
+    palette: [[21, 21, 223], [17, 20, 43], [91, 94, 112]],
+    lineColor: [21, 21, 223],
+    lineAlpha: 0.14,
+    cursorLineColor: [21, 21, 223],
+    cursorLineAlpha: 0.34,
+    haloColor: [21, 21, 223],
+    haloAlpha: 0,
+    rippleColor: [21, 21, 223],
+    nodeAlpha: 0.48,
+    shape: "circle",
+    sizeScale: 0.85,
+    lineWidth: 1,
+    densityDivisor: 15000
+  },
+  matrix: {
+    palette: [[0, 255, 102], [0, 200, 83], [125, 255, 179]],
+    lineColor: [0, 255, 102],
+    lineAlpha: 0.24,
+    cursorLineColor: [0, 255, 102],
+    cursorLineAlpha: 0.58,
+    haloColor: [0, 255, 102],
+    haloAlpha: 0.28,
+    rippleColor: [0, 255, 102],
+    nodeAlpha: 0.85,
+    shape: "square",
+    sizeScale: 0.95,
+    lineWidth: 1,
+    densityDivisor: 12500
+  },
+  sunset: {
+    palette: [[255, 46, 136], [255, 184, 77], [192, 132, 252]],
+    lineColor: [255, 46, 136],
+    lineAlpha: 0.25,
+    cursorLineColor: [255, 184, 77],
+    cursorLineAlpha: 0.55,
+    haloColor: [255, 46, 136],
+    haloAlpha: 0.32,
+    rippleColor: [255, 184, 77],
+    nodeAlpha: 0.85,
+    shape: "circle",
+    sizeScale: 1.05,
+    lineWidth: 1,
+    densityDivisor: 13000
+  },
+  brutalist: {
+    palette: [[14, 14, 14], [255, 77, 0], [217, 175, 0]],
+    lineColor: [14, 14, 14],
+    lineAlpha: 0.2,
+    cursorLineColor: [255, 77, 0],
+    cursorLineAlpha: 0.5,
+    haloColor: [14, 14, 14],
+    haloAlpha: 0,
+    rippleColor: [255, 77, 0],
+    nodeAlpha: 0.65,
+    shape: "square",
+    sizeScale: 1.2,
+    lineWidth: 1.5,
+    densityDivisor: 15500
+  },
+  glass: {
+    palette: [[56, 189, 248], [168, 85, 247], [224, 242, 254]],
+    lineColor: [224, 242, 254],
+    lineAlpha: 0.18,
+    cursorLineColor: [56, 189, 248],
+    cursorLineAlpha: 0.48,
+    haloColor: [56, 189, 248],
+    haloAlpha: 0.34,
+    rippleColor: [224, 242, 254],
+    nodeAlpha: 0.72,
+    shape: "ring",
+    sizeScale: 1.45,
+    lineWidth: 1,
+    densityDivisor: 14500
+  },
+  win95: {
+    palette: [[255, 255, 255], [192, 192, 192], [0, 255, 255]],
+    lineColor: [192, 192, 192],
+    lineAlpha: 0.26,
+    cursorLineColor: [255, 255, 255],
+    cursorLineAlpha: 0.52,
+    haloColor: [255, 255, 255],
+    haloAlpha: 0,
+    rippleColor: [255, 255, 255],
+    nodeAlpha: 0.75,
+    shape: "square",
+    sizeScale: 1.0,
+    lineWidth: 1,
+    densityDivisor: 14500
+  },
+  mono: {
+    palette: [[10, 10, 10], [82, 82, 82], [148, 148, 148]],
+    lineColor: [10, 10, 10],
+    lineAlpha: 0.12,
+    cursorLineColor: [10, 10, 10],
+    cursorLineAlpha: 0.3,
+    haloColor: [10, 10, 10],
+    haloAlpha: 0,
+    rippleColor: [10, 10, 10],
+    nodeAlpha: 0.42,
+    shape: "circle",
+    sizeScale: 0.78,
+    lineWidth: 0.9,
+    densityDivisor: 16000
+  },
+  pixel: {
+    palette: [[255, 205, 117], [239, 125, 87], [56, 183, 100], [244, 244, 244]],
+    lineColor: [255, 205, 117],
+    lineAlpha: 0.24,
+    cursorLineColor: [239, 125, 87],
+    cursorLineAlpha: 0.55,
+    haloColor: [255, 205, 117],
+    haloAlpha: 0,
+    rippleColor: [255, 205, 117],
+    nodeAlpha: 0.88,
+    shape: "pixel",
+    sizeScale: 1.35,
+    lineWidth: 1.5,
+    densityDivisor: 14000
+  },
+  neuron: {
+    palette: [[56, 189, 248], [129, 140, 248], [192, 132, 252]],
+    lineColor: [56, 189, 248],
+    lineAlpha: 0.34,
+    cursorLineColor: [129, 140, 248],
+    cursorLineAlpha: 0.62,
+    haloColor: [56, 189, 248],
+    haloAlpha: 0.45,
+    rippleColor: [56, 189, 248],
+    nodeAlpha: 0.9,
+    shape: "circle",
+    sizeScale: 1.0,
+    lineWidth: 1,
+    densityDivisor: 11500
+  }
+};
+
+let activeBgPreset = neuronPresets.cli;
+
 function createNeuronNode() {
   const speed = 0.25 + Math.random() * 0.55;
   const angle = Math.random() * Math.PI * 2;
-  const palette = [
-    [56, 189, 248],
-    [129, 140, 248],
-    [192, 132, 252]
-  ];
   return {
     x: Math.random() * neuronWidth,
     y: Math.random() * neuronHeight,
@@ -1052,7 +1202,7 @@ function createNeuronNode() {
     vy: Math.sin(angle) * speed,
     baseRadius: 1.5 + Math.random() * 2.1,
     phase: Math.random() * Math.PI * 2,
-    color: palette[Math.floor(Math.random() * palette.length)]
+    colorIndex: Math.floor(Math.random() * 12)
   };
 }
 
@@ -1065,7 +1215,8 @@ function resizeNeuronCanvas() {
   neuronCanvas.height = Math.round(neuronHeight * dpr);
   neuronCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const targetCount = Math.max(48, Math.min(130, Math.round((neuronWidth * neuronHeight) / 11500)));
+  const divisor = activeBgPreset.densityDivisor || 13000;
+  const targetCount = Math.max(40, Math.min(130, Math.round((neuronWidth * neuronHeight) / divisor)));
   if (neuronNodes.length < targetCount) {
     while (neuronNodes.length < targetCount) neuronNodes.push(createNeuronNode());
   } else if (neuronNodes.length > targetCount) {
@@ -1075,10 +1226,12 @@ function resizeNeuronCanvas() {
 
 function renderNeuronFrame(time, staticOnly = false) {
   if (!neuronCtx) return;
+  const preset = activeBgPreset;
   neuronCtx.clearRect(0, 0, neuronWidth, neuronHeight);
 
   const linkDist = neuronWidth < 760 ? 105 : 135;
   const cursorRadius = neuronWidth < 760 ? 150 : 220;
+  const snap = preset.shape === "pixel" ? (v) => Math.round(v / 4) * 4 : (v) => v;
 
   if (!staticOnly) {
     for (let i = neuronRipples.length - 1; i >= 0; i -= 1) {
@@ -1126,76 +1279,110 @@ function renderNeuronFrame(time, staticOnly = false) {
     }
   }
 
-  // Draw synaptic connections between nearby nodes
-  neuronCtx.lineWidth = 1;
+  const [lr, lg, lb] = preset.lineColor;
+  const [cr, cg, cb] = preset.cursorLineColor;
+  const px = snap(neuronPointer.x);
+  const py = snap(neuronPointer.y);
+
+  // Draw connections between nearby nodes
+  neuronCtx.lineWidth = preset.lineWidth;
   for (let i = 0; i < neuronNodes.length; i += 1) {
     const a = neuronNodes[i];
+    const ax = snap(a.x);
+    const ay = snap(a.y);
+
     for (let j = i + 1; j < neuronNodes.length; j += 1) {
       const b = neuronNodes[j];
       const dx = a.x - b.x;
       const dy = a.y - b.y;
       const dist = Math.hypot(dx, dy);
       if (dist < linkDist) {
-        const alpha = (1 - dist / linkDist) * 0.34;
-        neuronCtx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+        const alpha = (1 - dist / linkDist) * preset.lineAlpha;
+        neuronCtx.strokeStyle = `rgba(${lr}, ${lg}, ${lb}, ${alpha.toFixed(3)})`;
         neuronCtx.beginPath();
-        neuronCtx.moveTo(a.x, a.y);
-        neuronCtx.lineTo(b.x, b.y);
+        neuronCtx.moveTo(ax, ay);
+        neuronCtx.lineTo(snap(b.x), snap(b.y));
         neuronCtx.stroke();
       }
     }
 
-    // Draw bright synaptic web to active cursor
+    // Draw cursor-to-node links
     if (neuronPointer.active) {
       const dx = neuronPointer.x - a.x;
       const dy = neuronPointer.y - a.y;
       const dist = Math.hypot(dx, dy);
       if (dist < cursorRadius) {
-        const alpha = (1 - dist / cursorRadius) * 0.62;
-        neuronCtx.strokeStyle = `rgba(129, 140, 248, ${alpha.toFixed(3)})`;
+        const alpha = (1 - dist / cursorRadius) * preset.cursorLineAlpha;
+        neuronCtx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
         neuronCtx.beginPath();
-        neuronCtx.moveTo(a.x, a.y);
-        neuronCtx.lineTo(neuronPointer.x, neuronPointer.y);
+        neuronCtx.moveTo(ax, ay);
+        neuronCtx.lineTo(px, py);
         neuronCtx.stroke();
       }
     }
   }
 
-  // Draw click ripples
+  // Draw click ripples (square for pixel/brutalist/win95, circular for others)
+  const [rr, rg, rb] = preset.rippleColor;
+  const squareRipple = preset.shape === "pixel" || preset.shape === "square";
   for (const ripple of neuronRipples) {
-    neuronCtx.strokeStyle = `rgba(56, 189, 248, ${ripple.alpha.toFixed(3)})`;
-    neuronCtx.lineWidth = 1.5;
-    neuronCtx.beginPath();
-    neuronCtx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
-    neuronCtx.stroke();
+    neuronCtx.strokeStyle = `rgba(${rr}, ${rg}, ${rb}, ${ripple.alpha.toFixed(3)})`;
+    neuronCtx.lineWidth = preset.lineWidth + 0.5;
+    if (squareRipple) {
+      const size = snap(ripple.radius * 2);
+      neuronCtx.strokeRect(snap(ripple.x - ripple.radius), snap(ripple.y - ripple.radius), size, size);
+    } else {
+      neuronCtx.beginPath();
+      neuronCtx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+      neuronCtx.stroke();
+    }
   }
 
-  // Draw glowing neuron dots
+  // Draw themed nodes
+  const palette = preset.palette;
   for (const node of neuronNodes) {
-    const pulse = staticOnly ? 1 : 0.8 + 0.28 * Math.sin(time * 0.0024 + node.phase);
-    const radius = node.baseRadius * pulse;
-    const [r, g, b] = node.color;
-    neuronCtx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.9)`;
-    neuronCtx.beginPath();
-    neuronCtx.arc(node.x, node.y, radius, 0, Math.PI * 2);
-    neuronCtx.fill();
+    const pulse = staticOnly ? 1 : 0.82 + 0.26 * Math.sin(time * 0.0024 + node.phase);
+    const radius = node.baseRadius * preset.sizeScale * pulse;
+    const [r, g, b] = palette[node.colorIndex % palette.length];
+    const nx = snap(node.x);
+    const ny = snap(node.y);
+
+    if (preset.shape === "pixel" || preset.shape === "square") {
+      const size = preset.shape === "pixel" ? Math.max(4, Math.round((radius * 2) / 2) * 2) : radius * 2;
+      neuronCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${preset.nodeAlpha})`;
+      neuronCtx.fillRect(nx - size / 2, ny - size / 2, size, size);
+    } else if (preset.shape === "ring") {
+      neuronCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(preset.nodeAlpha * 0.22).toFixed(3)})`;
+      neuronCtx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${preset.nodeAlpha})`;
+      neuronCtx.lineWidth = 1.2;
+      neuronCtx.beginPath();
+      neuronCtx.arc(nx, ny, radius, 0, Math.PI * 2);
+      neuronCtx.fill();
+      neuronCtx.stroke();
+    } else {
+      neuronCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${preset.nodeAlpha})`;
+      neuronCtx.beginPath();
+      neuronCtx.arc(nx, ny, radius, 0, Math.PI * 2);
+      neuronCtx.fill();
+    }
   }
 
-  // Subtle glowing cursor halo
-  if (neuronPointer.active) {
+  // Subtle glowing cursor halo (only for glow-friendly themes)
+  if (neuronPointer.active && preset.haloAlpha > 0) {
+    const [hr, hg, hb] = preset.haloColor;
     const glow = neuronCtx.createRadialGradient(
       neuronPointer.x,
       neuronPointer.y,
       0,
       neuronPointer.x,
       neuronPointer.y,
-      26
+      28
     );
-    glow.addColorStop(0, "rgba(56, 189, 248, 0.45)");
-    glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+    glow.addColorStop(0, `rgba(${hr}, ${hg}, ${hb}, ${preset.haloAlpha})`);
+    glow.addColorStop(1, `rgba(${hr}, ${hg}, ${hb}, 0)`);
     neuronCtx.fillStyle = glow;
     neuronCtx.beginPath();
-    neuronCtx.arc(neuronPointer.x, neuronPointer.y, 26, 0, Math.PI * 2);
+    neuronCtx.arc(neuronPointer.x, neuronPointer.y, 28, 0, Math.PI * 2);
     neuronCtx.fill();
   }
 }
@@ -1208,15 +1395,9 @@ function animateNeuron(time) {
 
 function syncNeuronBackground(themeKey) {
   if (!neuronCanvas || !neuronCtx) return;
-  const shouldRun = themeKey === "neuron";
-  if (!shouldRun) {
-    neuronRunning = false;
-    window.cancelAnimationFrame(neuronFrameId);
-    neuronCtx.clearRect(0, 0, neuronWidth, neuronHeight);
-    return;
-  }
-
+  activeBgPreset = neuronPresets[themeKey] || neuronPresets.cli;
   resizeNeuronCanvas();
+
   if (reducedMotion.matches) {
     neuronRunning = false;
     window.cancelAnimationFrame(neuronFrameId);
@@ -1231,10 +1412,8 @@ function syncNeuronBackground(themeKey) {
 }
 
 window.addEventListener("resize", () => {
-  if (getCurrentTheme() === "neuron") {
-    resizeNeuronCanvas();
-    if (reducedMotion.matches) renderNeuronFrame(performance.now(), true);
-  }
+  resizeNeuronCanvas();
+  if (reducedMotion.matches) renderNeuronFrame(performance.now(), true);
 });
 
 window.addEventListener("pointermove", (event) => {
@@ -1248,8 +1427,8 @@ window.addEventListener("pointerleave", () => {
 });
 
 window.addEventListener("pointerdown", (event) => {
-  if (getCurrentTheme() !== "neuron" || reducedMotion.matches) return;
-  neuronRipples.push({ x: event.clientX, y: event.clientY, radius: 6, alpha: 0.65 });
+  if (reducedMotion.matches) return;
+  neuronRipples.push({ x: event.clientX, y: event.clientY, radius: 6, alpha: 0.55 });
   for (const node of neuronNodes) {
     const dx = node.x - event.clientX;
     const dy = node.y - event.clientY;
